@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<meta name="theme-color" content="#150826" />
+<meta name="theme-color" content="#f5eddc" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Wordglint" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Yol" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="icon" href="icons/icon-192.png" />
-<title>Wordglint — Academic & Everyday English Vocabulary</title>
-<meta name="description" content="Learn academic and everyday English vocabulary in 60-second rounds. Built on the Academic Word List, the New General Service List and the New Academic Word List. Works offline." />
+<title>Yol — dil, adım adım</title>
+<meta name="description" content="Yol — adım adım dil öğren. Kelime, dinleme, cümle ve ünite testleriyle günlük dersler; çevrimdışı çalışır." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -103,6 +103,7 @@
   .btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line)}
   .btn.cool{background:linear-gradient(180deg,#9a8cff,#6f5cff);color:#0e0724}
   .btn:active{transform:translateY(1px) scale(.995)}
+  .btn:disabled{opacity:.45;box-shadow:none;cursor:default;transform:none}
   .goalchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;align-self:center;margin-top:2px}
   .goalchip b{font-family:var(--disp);color:var(--spark1)}
 
@@ -404,12 +405,12 @@
   .drow .ds{display:none;font-size:12px;color:var(--ink3);font-style:italic;margin-top:6px;line-height:1.4}
   .drow.open .ds{display:block}
   .stb{font-family:var(--disp);font-size:9.5px;font-weight:600;letter-spacing:.4px;padding:3px 8px;border-radius:99px;flex:0 0 auto}
-  .stb.new{background:rgba(122,110,160,.18);color:var(--ink3)}
-  .stb.study{background:rgba(139,124,255,.16);color:#b9aeff}
-  .stb.weak{background:rgba(255,84,112,.16);color:#ff92a5}
-  .stb.learned{background:rgba(57,226,154,.16);color:#7ff0bd}
-  .fstar{font-size:17px;flex:0 0 auto;opacity:.35;filter:grayscale(1);padding:2px 0 2px 6px;cursor:pointer}
-  .fstar.on{opacity:1;filter:none}
+  .stb.new{background:#efe3cd;color:var(--ink3)}
+  .stb.study{background:#f4e2c2;color:#8a5a1f}
+  .stb.weak{background:#f6ddd5;color:var(--miss)}
+  .stb.learned{background:#e3edda;color:var(--mint)}
+  .fstar{flex:0 0 auto;color:var(--ink3);opacity:.55;padding:2px 0 2px 6px;cursor:pointer;display:inline-flex}
+  .fstar.on{opacity:1;color:var(--spark1)}
 
   /* ---------- v7: mini deneme 📝 + karne ---------- */
   .daily.exam{background:linear-gradient(140deg,#16244e,#20305e 60%,#2a1650)}
@@ -425,6 +426,343 @@
 
   /* ---------- v7: hedef 🎯 ---------- */
   .goalopts{display:flex;flex-direction:column;gap:9px;width:100%;max-width:320px}
+</style>
+<style>
+  /* ============ v8: Duolingo-style path + lesson ============ */
+  .pathcard{background:linear-gradient(140deg,#1f2a5e,#2a1a52 55%,#3a1550);border-color:#3a2a6e}
+  .pathcard .badge{background:rgba(57,226,154,.16);color:#7ef0bf}
+  .pathchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:12px -2px 0;scrollbar-width:none}
+  .pathchips::-webkit-scrollbar{display:none}
+  .pchip{flex:0 0 auto;padding:9px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-family:var(--disp);font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:.15s}
+  .pchip.sel{background:linear-gradient(180deg,var(--spark1),var(--spark2));color:#2a0a10;border-color:transparent}
+  .pchip.locked{opacity:.55}
+  .pchip svg{width:13px;height:13px;vertical-align:-2px;margin-left:3px;opacity:.75}
+  .pathsub{font-size:12px;color:var(--ink2);opacity:.82;margin:8px 3px 0;line-height:1.45}
+  .pathmap{padding:14px 4px 60px;display:flex;flex-direction:column;align-items:center}
+  .pchapter{width:100%;font-family:var(--disp);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin:18px 0 30px;text-align:center}
+  .pchapter b{color:var(--ink2)}
+  .prow{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;margin:10px 0}
+  .prow.nowrow{margin-top:30px}
+  .pnode{position:relative;width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:22px;cursor:pointer;border:none;color:#2a0a10;
+    background:linear-gradient(180deg,#ffd27a,var(--spark1));box-shadow:0 10px 24px -10px rgba(255,178,62,.7),inset 0 -6px 0 rgba(0,0,0,.12);transition:transform .15s}
+  .pnode.side1{transform:translateX(-52px)} .pnode.side2{transform:translateX(52px)}
+  .pnode.done{background:linear-gradient(180deg,#6ff3b8,var(--mint));box-shadow:0 10px 24px -10px rgba(57,226,154,.6),inset 0 -6px 0 rgba(0,0,0,.12)}
+  .pnode.lock{background:var(--card2);color:var(--ink3);box-shadow:none;border:1px solid var(--line);cursor:default}
+  .pnode.now{animation:pnodepulse 2s ease-in-out infinite}
+  @keyframes pnodepulse{0%,100%{box-shadow:0 0 0 0 rgba(255,178,62,.45),0 10px 24px -10px rgba(255,178,62,.7)}50%{box-shadow:0 0 0 13px rgba(255,178,62,0),0 10px 24px -10px rgba(255,178,62,.7)}}
+  .pnode .pbest{position:absolute;bottom:-4px;right:-6px;background:var(--bg);border:1px solid var(--line);border-radius:99px;font-size:9.5px;color:var(--ink2);padding:2px 6px;font-weight:700;font-family:var(--disp)}
+  .pnode .pstart{position:absolute;top:-17px;font-size:9.5px;letter-spacing:2px;color:var(--spark1);font-weight:700;background:var(--bg);padding:2px 7px;border-radius:99px;font-family:var(--disp)}
+  .plabel{margin-top:7px;font-size:11.5px;color:var(--ink3);text-align:center;max-width:170px;line-height:1.35}
+  .plabel b{color:var(--ink2);font-weight:600;font-family:var(--disp);font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+
+  #lesson{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .lbar{height:10px;border-radius:6px;background:#170a2b;overflow:hidden;margin-top:10px}
+  .lbar>i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--mint),#7ef0bf);transition:width .35s cubic-bezier(.2,.7,.3,1)}
+  .lmeta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-family:var(--disp);font-size:12px;color:var(--ink3)}
+  .lhearts{letter-spacing:2px;font-size:14px}
+  .lbody{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 2px;overflow-y:auto}
+  .lbody::-webkit-scrollbar{display:none}
+  .lq{font-family:var(--disp);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-bottom:14px;text-align:center}
+  .lword{font-family:var(--disp);font-weight:700;font-size:min(11vw,44px);text-align:center;line-height:1.05;overflow-wrap:anywhere;margin:6px 0 4px}
+  .lword .piv{color:var(--spark1)}
+  .lmean{text-align:center;color:var(--ink2);font-size:16px;line-height:1.45;margin:6px auto 0;max-width:32ch}
+  .lsent{text-align:center;color:var(--ink2);font-size:16px;line-height:1.6;margin:8px 0;overflow-wrap:anywhere}
+  .lsent .blank{display:inline-block;min-width:74px;border-bottom:2px dashed var(--spark1);color:var(--spark1);font-weight:700;font-family:var(--disp);text-align:center}
+  .lopts{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+  .lopt{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 16px;font-size:15px;color:var(--ink);cursor:pointer;transition:.12s;text-align:left;width:100%;font-family:inherit}
+  .lopt .k{font-family:var(--disp);font-size:11px;color:var(--ink3);border:1px solid var(--line);border-radius:7px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .lopt.sel{border-color:var(--spark1);box-shadow:0 0 0 1px var(--spark1);background:var(--card2)}
+  .lopt.ok{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint);background:rgba(57,226,154,.08)}
+  .lopt.no{border-color:var(--miss);box-shadow:0 0 0 1px var(--miss);background:rgba(255,84,112,.08)}
+  .lopt:disabled{cursor:default}
+  .ltype{display:flex;gap:9px;margin-top:18px}
+  .ltype input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-size:16px;color:var(--ink);outline:none;font-family:inherit}
+  .ltype input:focus{border-color:var(--spark1)}
+  .ltype button{width:58px;flex:0 0 58px;border:none;border-radius:14px;background:linear-gradient(180deg,var(--spark1),var(--spark2));font-size:20px;cursor:pointer}
+  .lspeaker{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 0 4px}
+  .lspeaker button{width:96px;height:96px;border-radius:50%;border:1px solid var(--line);background:var(--card2);font-size:38px;cursor:pointer;transition:transform .12s}
+  .lspeaker button:active{transform:scale(.94)}
+  .lfoot{padding-top:10px}
+  .lfb{font-family:var(--disp);font-size:14px;font-weight:600;min-height:22px;margin-bottom:10px;text-align:center;line-height:1.35}
+  .lfb.lf-ok{color:var(--mint)} .lfb.lf-no{color:var(--miss);background:none}
+  .lfail{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;z-index:5}
+  .lfail.on{display:flex}
+
+  /* ---------- v8.1: yol/ ders görsel yükseltme ---------- */
+  .pathmap{position:relative}
+  .ptrail{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+  .prow{position:relative;z-index:1;height:124px;display:flex;align-items:center;justify-content:center;margin:8px 0}
+  .pnode.side1{transform:translateX(-56px)} .pnode.side2{transform:translateX(56px)}
+  .pchapter{display:flex;align-items:center;gap:12px;width:100%;justify-content:center;font-size:10px;letter-spacing:2.6px;color:var(--ink3);margin:30px 0 26px;text-transform:uppercase}
+  .pchapter::before,.pchapter::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line))}
+  .pchapter::after{background:linear-gradient(90deg,var(--line),transparent)}
+  .pchapter b{color:var(--spark1);font-weight:700}
+  .pnode{width:78px;height:78px;font-size:20px;background:linear-gradient(180deg,#ffd27a,var(--spark1));box-shadow:0 12px 26px -14px rgba(255,178,62,.75),inset 0 -7px 0 rgba(0,0,0,.14)}
+  .pnode.lock{width:72px;height:72px;background:#241240;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+  .pnode.now{width:94px;height:94px;font-size:26px}
+  .pnode.done{width:78px;height:78px}
+  .pnode:not(.lock)::after{content:"";position:absolute;inset:7px 7px 46% 7px;border-radius:50% 50% 44% 44%;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0));pointer-events:none}
+  .pnode.now::before{content:"";position:absolute;inset:-13px;border-radius:50%;border:1.6px dashed rgba(201,72,42,.6);background:none;animation:spinring 22s linear infinite;pointer-events:none}
+  @keyframes spinring{to{transform:rotate(360deg)}}
+  .pnode.now::after{inset:8px 8px 46% 8px}
+  @keyframes nowring{0%{transform:scale(.9);opacity:.85}75%,100%{transform:scale(1.22);opacity:0}}
+  .plabel{position:absolute;top:50%;transform:translateY(-50%);width:124px;margin:0;text-align:left}
+  .plabel.labR{left:calc(50% + 44px)}
+  .plabel.labL{right:calc(50% + 44px);text-align:right}
+  .plabel .pw{margin-top:3px;font-size:11px;color:var(--ink2);opacity:.75;letter-spacing:0;text-transform:none;max-width:124px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+  .lmeta .lunit{font-size:10.5px;letter-spacing:2px;color:var(--ink3);text-transform:uppercase}
+  .lbar>i{background:linear-gradient(90deg,var(--spark1),var(--mint))}
+  .lhearts.hit{animation:heartHit .4s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes heartHit{30%{transform:scale(1.18)}60%{transform:scale(.94)}}
+  .lfoot{border-radius:18px;padding:12px 10px 2px;margin:0 -4px;transition:background .25s ease}
+  .lfoot.lf-ok{background:linear-gradient(180deg,rgba(57,226,154,.15),rgba(57,226,154,.03))}
+  .lfoot.lf-no{background:linear-gradient(180deg,rgba(255,84,112,.15),rgba(255,84,112,.03))}
+  .lfb{display:flex;align-items:center;justify-content:center;gap:9px}
+  .lfb .ico{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--mint);color:#05251a;flex:0 0 auto}
+  .lfb.lf-no .ico{background:var(--miss);color:#fff}
+  .lopt.ok::after{content:"✓";margin-left:auto;color:var(--mint);font-weight:700;font-family:var(--disp)}
+  .lopt.no::after{content:"✗";margin-left:auto;color:var(--miss);font-weight:700;font-family:var(--disp)}
+  .lspeaker button{position:relative}
+  .lreveal{font-size:11.5px;color:var(--ink2);cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+  .lreveal:active{transform:scale(.97)}
+  .lspeaker button.playing{animation:spk .7s ease-in-out infinite alternate}
+  @keyframes spk{to{transform:scale(1.07);box-shadow:0 0 0 12px rgba(255,178,62,.07)}}
+
+  /* ---------- v9: üniteler, ders adımları, ünite sayfası ---------- */
+  .pathmeta{display:flex;gap:7px;margin:12px 2px 0;font-family:var(--disp);font-size:12px;color:var(--ink2);flex-wrap:wrap}
+  .pathmeta span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+  .pathmeta b{color:var(--ink);font-weight:700}
+  .pathmeta .pm-go{margin-left:auto;color:var(--spark1);border-color:transparent;background:transparent;letter-spacing:1px}
+  .uswords{display:flex;flex-wrap:wrap;gap:6px;max-height:104px;overflow:auto;padding:2px 0}
+  .uswords span{font-size:11.5px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--ink2);white-space:nowrap}
+  .uswords b{color:var(--ink);font-weight:600}
+  .ussteps{display:flex;flex-direction:column;gap:8px}
+  .usrow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:var(--ink)}
+  .usrow.lock{opacity:.5;cursor:default}
+  .usrow .usi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-family:var(--disp);font-weight:700;background:var(--card2);color:var(--ink2);flex:0 0 auto}
+  .usrow.done .usi{background:rgba(57,226,154,.16);color:var(--mint)}
+  .usrow .ust{flex:1;min-width:0}
+  .usrow .ust b{display:block;font-size:14px}
+  .usrow .ust small{font-size:11.5px;color:var(--ink3)}
+  .usrow .usp{font-family:var(--disp);font-size:11px;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 8px;flex:0 0 auto}
+  .usrow.done .usp{color:var(--mint);border-color:rgba(57,226,154,.3)}
+
+  /* ============================================================
+     v10 — Yol: kâğıt + mürekkep + rota kırmızısı
+     ============================================================ */
+  @font-face{font-family:"Fraunces";src:url("fonts/fraunces-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+  @font-face{font-family:"Fraunces";src:url("fonts/fraunces-latin-ext.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+  @font-face{font-family:"Schibsted Grotesk";src:url("fonts/schibsted-latin.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+  @font-face{font-family:"Schibsted Grotesk";src:url("fonts/schibsted-latin-ext.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+
+  :root{
+    --bg:#f5eddc; --bg2:#efe3cc; --card:#fffaf0; --card2:#f8efdd; --line:#dccdad;
+    --ink:#211d16; --ink2:#514839; --ink3:#756a57;
+    --spark1:#c9482a; --spark2:#8f2b14; --cool:#2f5f5b; --mint:#2f6b45; --miss:#b3392c;
+    --disp:"Schibsted Grotesk",-apple-system,system-ui,sans-serif;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --ui:"Schibsted Grotesk",-apple-system,system-ui,sans-serif;
+    --track:#e9dcc3;
+  }
+  body{
+    font-family:var(--ui);color:var(--ink);
+    background:
+      radial-gradient(rgba(33,29,22,.045) .55px, transparent .65px) 0 0/4px 4px,
+      radial-gradient(900px 520px at 85% -10%, #fff9ec 0%, transparent 60%),
+      radial-gradient(700px 520px at 0% 110%, #efdfc3 0%, transparent 55%),
+      var(--bg);
+  }
+  .orbs{display:none}
+  .screen{color:var(--ink)}
+  .disp{font-family:var(--serif)}
+
+  /* logo */
+  .logo{font-family:var(--serif);font-weight:700;letter-spacing:2.5px;font-size:23px;color:var(--ink);gap:8px}
+  .logo .mark{width:31px;height:31px;border-radius:50%;border:1.6px solid var(--ink);display:grid;place-items:center;color:var(--ink);background:var(--card)}
+  .logo .mark svg{width:19px;height:19px}
+  .logo .spark-text{background:none;-webkit-text-fill-color:currentColor;color:var(--spark1)}
+  .ring .n{font-family:var(--serif);font-size:17px}
+  .ring .n small{font-family:var(--ui);letter-spacing:1.2px}
+  .gear{background:var(--card);border:1.5px solid var(--line);box-shadow:0 1px 0 rgba(33,29,22,.05)}
+
+  /* surfaces */
+  .lvl,.daily,.mode,.pack,.setrow,.dprog,.mcard,.goalchip,.examCard{
+    background:var(--card);border:1.5px solid var(--line);box-shadow:0 1px 0 rgba(33,29,22,.05)
+  }
+  .lvl .track,.fbar,.lbar,.tbar,.dprog .track{background:var(--track)}
+  .lvl .track>i{background:linear-gradient(90deg,#c9482a,#8f2b14)}
+  .daily{background:linear-gradient(180deg,#fffaf0,#f8eeda)}
+  .daily::after{display:none}
+  .daily .badge,.pack .badge{background:#f3e2cc;color:var(--spark2)}
+  .pathcard{background:linear-gradient(180deg,#fffaf0,#f7ecd7)}
+  .pathcard .badge{background:#f0dcae;color:#6b4a12}
+  .mode.sel{animation:none;border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+  .mode.sel::before{display:none}
+  .pack.sel{animation:none;border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+  .seg button{background:var(--card);border:1.5px solid var(--line);color:var(--ink2)}
+  .seg button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .lbl{color:var(--ink3);letter-spacing:2.4px}
+  .eyebrow{color:var(--ink3);letter-spacing:2.4px}
+
+  /* buttons */
+  .btn{font-family:var(--disp);letter-spacing:.3px}
+  .btn.primary{background:linear-gradient(180deg,#d4552f,#c14524);color:#fff6e8;box-shadow:0 12px 26px -16px rgba(143,43,20,.75),inset 0 -3px 0 rgba(0,0,0,.13)}
+  .btn.cool{background:linear-gradient(180deg,#3a716b,#2c5b57);color:#f6efe0;box-shadow:none}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink2)}
+  .btn:disabled{opacity:.42;box-shadow:none}
+
+  /* modals & menus */
+  .modal{background:rgba(33,29,22,.38);backdrop-filter:blur(4px)}
+  .sheet{background:linear-gradient(180deg,#fffaf0,#f4e8d2);border:1.5px solid var(--line);border-bottom:none;border-radius:26px 26px 0 0;box-shadow:0 -24px 60px -30px rgba(33,29,22,.55)}
+  .grab{background:var(--line)}
+  .opt{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+  .opt.best{background:#fdf1df;border-color:var(--spark1);box-shadow:0 0 0 1.5px var(--spark1)}
+  .bpop{background:linear-gradient(160deg,#fffaf0,#f3e7d1);border:1.5px solid var(--line);box-shadow:0 24px 60px -30px rgba(33,29,22,.5)}
+  .bpop .be{filter:none}
+  .bpop .bn{font-family:var(--serif)}
+  .combobadge{background:var(--ink);color:var(--bg);border:1.5px solid var(--ink)}
+  .combobadge.hot{color:#ffd9c7;text-shadow:none}
+
+  /* result */
+  .card-share{background:linear-gradient(160deg,#fffaf0,#f4e7cf);border:1.5px solid var(--line);box-shadow:0 1px 0 rgba(33,29,22,.05)}
+  .card-share .halo{background:radial-gradient(circle,rgba(201,72,42,.16),transparent 65%)}
+  .card-share .cap .lg{font-family:var(--serif);letter-spacing:2px;font-size:18px;color:var(--ink)}
+  .card-share .pct{font-family:var(--serif);color:var(--ink)}
+  .card-share .chip{background:#fffaf0;border:1px solid var(--line);color:var(--ink2)}
+  .card-share .chip .hl{color:var(--spark2)}
+  .xpline{color:var(--cool)}
+  .review .rrow{border-color:var(--line)}
+  .rrow .w{color:var(--ink)}
+
+  /* path */
+  .pathmeta span{background:var(--card);border:1.5px solid var(--line);color:var(--ink3);border-radius:8px;box-shadow:0 1px 0 rgba(33,29,22,.04);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;padding:6px 9px}
+  .pathmeta b{font-family:var(--serif);font-size:15px;color:var(--ink);letter-spacing:0;text-transform:none}
+  .pathsub{color:var(--ink2);opacity:1}
+  .pchip{background:var(--card);border:1.5px solid var(--line);color:var(--ink2)}
+  .pchip.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .pchapter{color:var(--ink3);letter-spacing:3px}
+  .pchapter b{color:var(--spark2)}
+  .pchapter::before,.pchapter::after{background:linear-gradient(90deg,transparent,var(--line))}
+  .pnode{background:var(--card);border:2px solid var(--ink);color:var(--ink);font-family:var(--serif);box-shadow:0 3px 0 rgba(33,29,22,.16)}
+  .pnode.done{background:var(--mint);border-color:var(--mint);color:#f6efdf;box-shadow:0 3px 0 rgba(47,107,69,.35)}
+  .pnode.lock{background:transparent;border:1.6px dashed var(--line);color:var(--ink3);box-shadow:none}
+  .pnode.now{background:var(--spark1);border-color:var(--spark1);color:#fff6e8;box-shadow:0 4px 0 rgba(143,43,20,.85);animation:none}
+  .pnode:not(.lock)::after{display:none}
+  .pnode.now::before{background:radial-gradient(circle,rgba(201,72,42,.22),transparent 70%)}
+  .pnode .pstart{background:var(--ink);color:var(--bg);letter-spacing:2.6px}
+  .pnode .pbest{background:var(--card);border:1px solid var(--line);color:var(--ink2);font-family:var(--ui);font-size:9.5px}
+  .plabel b{color:var(--ink);letter-spacing:1.6px}
+  .plabel .pw{color:var(--ink3);font-family:var(--serif);font-style:italic;font-size:13px;opacity:1}
+  .ptrail path[stroke="#3a2160"]{stroke:#d8c8a8}
+
+  /* unit sheet */
+  .uswords span{background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+  .uswords b{color:var(--ink)}
+  .usrow{background:var(--card);border:1.5px solid var(--line);box-shadow:0 1px 0 rgba(33,29,22,.04)}
+  .usrow .usi{background:var(--bg2);color:var(--ink2);font-family:var(--serif)}
+  .usrow.done .usi{background:#e7efdd;color:var(--mint)}
+  .usrow .ust b{font-family:var(--ui);font-size:14px;color:var(--ink)}
+  .usrow .ust small{color:var(--ink3)}
+  .usrow .usp{background:var(--bg2);border:1px solid var(--line);color:var(--ink2)}
+  .usrow.done .usp{color:var(--mint);border-color:rgba(47,107,69,.35)}
+
+  /* lesson */
+  #lesson{background:transparent}
+  .lbar{background:var(--track)}
+  .lbar>i{background:linear-gradient(90deg,#c9482a,#8f2b14)}
+  .lmeta{color:var(--ink3)}
+  .lheart{letter-spacing:2px}
+  .lhearts{letter-spacing:2px}
+  .lq{color:var(--ink3);letter-spacing:2.6px}
+  .lword{font-family:var(--serif);font-weight:600;color:var(--ink)}
+  .lword .piv{color:var(--spark1)}
+  .lmean{color:var(--ink2);font-size:17px}
+  .lsent{color:var(--ink)}
+  .lsent .blank{color:var(--spark2);border-color:var(--spark1)}
+  .lopt{background:var(--card);border:1.5px solid var(--line);color:var(--ink);box-shadow:0 1px 0 rgba(33,29,22,.05)}
+  .lopt .k{background:var(--bg2);border:1px solid var(--line);color:var(--ink3)}
+  .lopt.sel{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+  .lopt.ok{border-color:var(--mint);background:#eaf1e0;box-shadow:0 0 0 1.5px var(--mint)}
+  .lopt.no{border-color:var(--miss);background:#f8e6e1;box-shadow:0 0 0 1.5px var(--miss)}
+  .ltype input{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+  .ltype input::placeholder{color:var(--ink3)}
+  .ltype button{background:var(--spark1);color:#fff6e8}
+  .lspeaker button{background:var(--card);border:1.5px solid var(--line);color:var(--spark2)}
+  .lreveal{background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+  .sentbtn{border-color:var(--line);color:var(--ink2)}
+  .msent{color:var(--ink3)}
+  .lfb{color:var(--ink)}
+  .lfoot.lf-ok{background:linear-gradient(180deg,#e7f0dc,#f3f7ea)}
+  .lfoot.lf-no{background:linear-gradient(180deg,#f8e4de,#fbf0ec)}
+  .lfail{background:var(--bg)}
+  .lfail .disp{font-family:var(--serif)}
+
+  /* dictionary, settings, stats */
+  .dsearch{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+  .dsearch::placeholder{color:var(--ink3)}
+  .setrow{border-color:var(--line);color:var(--ink)}
+  .mcard{background:var(--card);border:1.5px solid var(--line)}
+  .sw{background:var(--bg2);border:1.5px solid var(--line)}
+  .sw.on{background:var(--mint);border-color:var(--mint)}
+
+  /* misc text/gradients */
+  .spark-text{background:none;-webkit-text-fill-color:currentColor;color:var(--spark1)}
+  .backrow h2{font-family:var(--serif);font-size:26px;letter-spacing:.2px;color:var(--ink)}
+  .bk{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+  .quit{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+  .k,.d,.muted{color:var(--ink2)}
+  ::selection{background:#f0cfc4;color:var(--ink)}
+  input,textarea{caret-color:var(--spark1)}
+
+  .daily.exam{background:linear-gradient(180deg,#edf1e4,#e4ead8);border-color:#cdd6be}
+  .daily.exam .badge{background:var(--cool);color:#f2f5e8}
+  .pack .badge{color:var(--spark2)}
+  .pack .lockbadge{background:#efe2cb;color:var(--ink3)}
+  .btn.primary:disabled{background:var(--card);color:var(--ink3);border:1.5px solid var(--line);box-shadow:none;opacity:1}
+  .lhearts{display:inline-flex;gap:4px;align-items:center;color:var(--miss)}
+  .lhearts .hh{display:inline-flex;opacity:.2}
+  .lhearts .hh.on{opacity:1}
+  .lhearts .hh svg{width:17px;height:17px}
+  #unitSheet .uEmo{width:46px;height:46px;border-radius:50%;border:1.6px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:700;background:var(--card);color:var(--ink)}
+  .usrow .usi svg{width:17px;height:17px}
+  .gear svg{width:20px;height:20px}
+  .mode .e svg{width:24px;height:24px}
+  .pack .emo svg{width:22px;height:22px}
+  .daily .emo svg{width:24px;height:24px}
+  .pack .emo{color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+  .daily .emo,.pathcard .emo{display:inline-flex;align-items:center;justify-content:center;color:var(--spark2)}
+  .gear{color:var(--ink)}
+  .badge svg{width:12px;height:12px;vertical-align:-2px;margin-right:2px}
+  #unlock .uEmo svg{width:32px;height:32px}
+  .fstar svg{width:18px;height:18px}
+  #dictProg svg{width:18px;height:18px;vertical-align:-3px}
+  .hico svg{width:22px;height:22px;vertical-align:-3px}
+  .hico{display:inline-flex;color:var(--ink)}
+  .card-share .chip svg{width:15px;height:15px;vertical-align:-2px}
+  .card-share .chip{display:inline-flex;align-items:center;gap:5px}
+  .pnode>svg{width:26px;height:26px;opacity:.7}
+  .ob .big{filter:none;font-size:inherit}
+  .ob .big svg{width:150px;height:150px}
+  .ob .obplane{display:inline-flex;color:var(--ink)}
+  .ob h1{font-family:var(--serif);font-weight:600;font-size:32px;letter-spacing:.2px}
+  .ob .opt .oi svg{width:24px;height:24px}
+  .ob .opt .oi{color:var(--ink2)}
+  .pstart svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+  .capPlane svg{width:17px;height:17px;vertical-align:-3px;margin-left:4px;color:var(--spark1)}
+  .usdone{display:none;align-items:center;justify-content:space-between;gap:8px;border:1.5px dashed var(--mint);color:var(--mint);border-radius:10px;padding:7px 11px;font-family:var(--disp);font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;transform:rotate(-1.2deg)}
+  .usdone b{font-family:var(--serif);font-size:17px;letter-spacing:0;text-transform:none}
+  .lslots{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;min-height:50px;border-bottom:1.5px dashed var(--line);padding:8px 4px 10px;margin:8px 0 14px}
+  .lph{font-size:12px;color:var(--ink3);font-style:italic;font-family:var(--serif)}
+  .lslot{font-family:var(--ui);font-size:14px;padding:8px 11px;border:1.5px solid var(--ink);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer}
+  .lslot.ok{border-color:var(--mint);background:#eaf1e0}
+  .lslot.no{border-color:var(--miss);background:#f8e6e1}
+  .ltokens{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+  .ltok{font-family:var(--ui);font-size:14px;padding:8px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--card2);color:var(--ink);cursor:pointer;box-shadow:0 1px 0 rgba(33,29,22,.05)}
+  .ltok:active{transform:translateY(1px)}
+  .lfb .fbm{flex:1;min-width:0;text-align:left;font-size:12.5px;line-height:1.35;font-weight:500;color:var(--ink2)}
+  .ltype button svg{width:20px;height:20px}
+  .ltype button{color:#fff6e8}
 </style>
 </head>
 <body>
@@ -444,17 +782,17 @@
   <section id="home" class="screen">
     <div class="top">
       <div class="ring" title="Streak">
-        <svg width="52" height="52"><circle cx="26" cy="26" r="22" stroke="#170a2b" stroke-width="5" fill="none"/>
+        <svg width="52" height="52"><circle cx="26" cy="26" r="22" stroke="#e9dcc3" stroke-width="5" fill="none"/>
           <circle id="ringArc" cx="26" cy="26" r="22" stroke="url(#g1)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="138"/>
-          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb23e"/><stop offset="1" stop-color="#ff5470"/></linearGradient></defs>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9482a"/><stop offset="1" stop-color="#8f2b14"/></linearGradient></defs>
         </svg>
         <div class="n"><span id="streakN">0</span><small>STREAK</small></div>
       </div>
-      <div class="logo"><span class="b"><svg class="wsmark" viewBox="150 170 800 600" aria-hidden="true"><defs><linearGradient id="wsG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb23e"/><stop offset="1" stop-color="#ff5470"/></linearGradient></defs><polyline points="215,340 362,712 512,452 662,712 760,464" fill="none" stroke="url(#wsG)" stroke-width="112" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M810 196C822 286 838 302 928 314C838 326 822 342 810 432C798 342 782 326 692 314C782 302 798 286 810 196Z" fill="#ffb23e"/></svg></span><span>WORD<span class="spark-text">GLINT</span></span></div>
+      <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5 L12 13 L19 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13 C 11.6 16.6, 13.8 18.6, 17.6 19.2" fill="none" stroke="var(--spark1)" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.8" cy="19.2" r="1.5" fill="var(--spark1)"/></svg></span><span>YOL</span></div>
       <div style="display:flex;gap:8px">
-        <div class="gear" onclick="go('dict')" title="Dictionary">📖</div>
-        <div class="gear" onclick="go('badges')" title="Badges">🏅</div>
-        <div class="gear" onclick="go('settings')">⚙</div>
+        <div class="gear" data-yi="book" onclick="go('dict')" title="Dictionary"></div>
+        <div class="gear" data-yi="medal" onclick="go('badges')" title="Badges"></div>
+        <div class="gear" data-yi="gear" onclick="go('settings')"></div>
       </div>
     </div>
 
@@ -464,6 +802,7 @@
     </div>
 
     <div class="scroll">
+      <div class="daily pathcard" id="pathCard" onclick="openPath()"></div>
       <div class="daily" id="dailyCard" onclick="startDaily()"></div>
 
       <div class="lbl"><span>Mode</span></div>
@@ -496,7 +835,7 @@
         <span class="goalchip" id="goalChip" style="display:none;cursor:pointer" onclick="go('settings')"></span>
         <span class="goalchip" data-i18n="goalchip">Today's goal <b><span id="goalNow">0</span>/<span id="goalMax">3</span></b> rounds</span>
       </div>
-      <button class="btn primary" onclick="start()">Start ⚡</button>
+      <button class="btn primary" onclick="start()">Start</button>
     </div>
   </section>
 
@@ -583,7 +922,7 @@
     <div class="result-scroll">
       <div class="card-share" id="shareCard">
         <div class="halo"></div>
-        <div class="cap"><span class="lg">WORD<span class="spark-text">GLINT</span></span><span class="eyebrow" id="scMode"></span></div>
+        <div class="cap"><span class="lg">YOL <span class="capPlane" data-yi="plane"></span></span><span class="eyebrow" id="scMode"></span></div>
         <div class="pct" id="scPct">0%</div>
         <div class="sub" id="scSub"></div>
         <div class="chips" id="scChips"></div>
@@ -594,16 +933,16 @@
       <div class="review" id="review" data-noloc></div>
     </div>
     <div class="cta" style="display:flex;gap:10px">
-      <button class="btn cool" style="flex:1" onclick="share()">Share 📤</button>
-      <button class="btn cool" style="flex:1" id="duelBtn" onclick="duelShare()">Duel ⚔️</button>
+      <button class="btn cool" style="flex:1" onclick="share()">Share</button>
+      <button class="btn cool" style="flex:1" id="duelBtn" onclick="duelShare()">Duel</button>
     </div>
-    <button class="btn primary" style="margin-top:8px" onclick="start()">Again ⚡</button>
-    <button class="btn ghost" style="margin-top:8px" onclick="go('home')">Home</button>
+    <button class="btn primary" style="margin-top:8px" onclick="againRun()">Again</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="resultHome()">Home</button>
   </section>
 
   <!-- SÖZLÜK & İLERLEME (v7) -->
   <section id="dict" class="screen">
-    <div class="backrow"><div class="bk" onclick="go('home')">‹</div><h2>📖 Dictionary</h2></div>
+    <div class="backrow"><div class="bk" onclick="go('home')">‹</div><h2><span class="hico" data-yi="book"></span>Dictionary</h2></div>
     <div class="seg" id="dictSeg" style="margin-top:8px"></div>
     <div class="dprog" id="dictProg"></div>
     <input id="dictSearch" class="dsearch" type="text" autocapitalize="off" autocomplete="off" placeholder="search word or meaning…" oninput="dictSearch(this.value)" />
@@ -658,13 +997,13 @@
     <div class="setrow">Haptics <div class="sw" id="swHaptic" onclick="toggleHaptic()"><i></i></div></div>
     <div class="setrow">Sound <div class="sw" id="swSound" onclick="toggleSound()"><i></i></div></div>
     <div class="setrow">Show meanings <div class="sw" id="swMean" onclick="toggleMean()"><i></i></div></div>
-    <div class="setrow" onclick="cycleLang()" style="cursor:pointer">Language 🌐 <span class="faint"><span id="setLang">English</span> ›</span></div>
-    <div class="setrow" onclick="cycleGoal()" style="cursor:pointer">Your goal 🎯 <span class="faint"><span id="setGoal">—</span> ›</span></div>
-    <div class="setrow" onclick="go('dict')" style="cursor:pointer">Dictionary & progress <span class="faint">📖 ›</span></div>
+    <div class="setrow" onclick="cycleLang()" style="cursor:pointer">Language <span class="faint"><span id="setLang">English</span> ›</span></div>
+    <div class="setrow" onclick="cycleGoal()" style="cursor:pointer">Your goal <span class="faint"><span id="setGoal">—</span> ›</span></div>
+    <div class="setrow" onclick="go('dict')" style="cursor:pointer">Dictionary & progress <span class="faint">›</span></div>
     <div class="setrow" onclick="go('badges')" style="cursor:pointer">My badges <span class="faint"><span id="setBadgeN"></span> ›</span></div>
     <div class="setrow" onclick="go('stats')" style="cursor:pointer">My stats <span class="faint">›</span></div>
     <div class="setrow" onclick="resetAll()" style="cursor:pointer;color:var(--miss)">Reset all data <span class="faint">›</span></div>
-    <div style="text-align:center;color:var(--ink3);font-size:12px;margin-top:20px">Wordglint · works offline · v1</div>
+    <div style="text-align:center;color:var(--ink3);font-size:12px;margin-top:20px">Yol · çevrimdışı çalışır · v2</div>
     <div class="cta" style="margin-top:auto"><button class="btn primary" onclick="go('home')">Close</button></div>
   </section>
 
@@ -690,7 +1029,7 @@
       </button>
       <button class="opt best" onclick="buyPro()">
         <span class="oi">⚡</span>
-        <span class="ot"><b>Wordglint Pro</b><span>Every pack, no ads, for good</span></span>
+        <span class="ot"><b>Yol Pro</b><span>Every pack, no ads, for good</span></span>
         <span class="op">$9.99</span>
       </button>
 
@@ -722,6 +1061,53 @@
       <button class="btn ghost" onclick="closeDuelIntro()">Later</button>
     </div>
   </div>
+
+  <!-- ÜNİTE SAYFASI (v9) -->
+  <div id="unitSheet" class="modal">
+    <div class="sheet">
+      <div class="grab"></div>
+      <div class="uHead">
+        <div class="uEmo" id="usEmo">📘</div>
+        <div><div class="uName disp" id="usName">Unit 1</div><div class="uDesc" id="usDesc"></div></div>
+      </div>
+      <div class="usdone" id="usDone"></div>
+      <div class="uswords" id="usWords"></div>
+      <div class="ussteps" id="usSteps"></div>
+      <button class="btn ghost" onclick="closeUnit()">Close</button>
+    </div>
+  </div>
+
+  <!-- YOL (v8) -->
+  <section id="path" class="screen">
+    <div class="backrow">
+      <h2 id="pathTitle">Your path</h2>
+      <div class="pchip" id="pathPractice" style="margin-left:auto;padding:7px 12px" onclick="go('home')">⚡ Practice</div>
+    </div>
+    <div class="pathmeta" id="pathMeta"></div>
+    <div class="pathchips" id="pathChips"></div>
+    <div class="pathsub" id="pathSub"></div>
+    <div class="scroll"><div class="pathmap" id="pathMap"></div></div>
+    <div class="cta" id="pathCta"><button class="btn primary" id="pathCtaBtn" onclick="continuePath()"></button></div>
+  </section>
+
+  <!-- DERS (v8) -->
+  <section id="lesson" class="screen">
+    <div class="quit" onclick="lessonQuit()">✕</div>
+    <div class="lbar"><i id="lBar"></i></div>
+    <div class="lmeta"><span class="lhearts" id="lHearts">❤️❤️❤️</span><span class="lunit" id="lUnit"></span><span id="lCount"></span></div>
+    <div class="lbody" id="lBody"></div>
+    <div class="lfoot" id="lFoot">
+      <div class="lfb" id="lFb"></div>
+      <button class="btn primary" id="lBtn" onclick="lessonCheck()">Check</button>
+    </div>
+    <div class="lfail" id="lFail">
+      <div class="big">💔</div>
+      <div class="disp" id="lFailTitle" style="font-size:22px;font-weight:700">Out of hearts</div>
+      <p class="faint" id="lFailSub" style="margin:8px 0 22px;line-height:1.45"></p>
+      <button class="btn primary" onclick="lessonRetry()">Try again</button>
+      <button class="btn ghost" style="margin-top:8px" onclick="lessonQuit()">Back to path</button>
+    </div>
+  </section>
 
 </div>
 
@@ -861,7 +1247,7 @@ async function loadPacks(){
   res.forEach((r,i)=>{
     if(r.status==="fulfilled" && Array.isArray(r.value) && r.value.length){ PACKS[keys[i]].words=r.value; any=true; }
   });
-  if(any){ applyMeaningLang(); rebuildMix(); refreshHome(); if($("#dict").classList.contains("on")) renderDict(); } // kart sayıları + sözlük tazelensin
+  if(any){ applyMeaningLang(); rebuildMix(); refreshHome(); if($("#dict").classList.contains("on")) renderDict(); if($("#path").classList.contains("on") && typeof renderPath==="function") renderPath(); } // kart sayıları + sözlük + yol tazelensin
 }
 /* mix'i paketler yüklenince yeniden üret: SABİT tohumlu deterministik seçim.
    Günlük Kelimşek mix'ten dağıttığı için liste her cihazda AYNI olmalı —
@@ -937,7 +1323,7 @@ function effShowMean(k){ k=k||pack; if(S.showMean!==null) return S.showMean; ret
    83 çağrı noktasına dokunmaya gerek kalmıyor.
    [data-noloc] taşıyan ağaçlar ATLANIR — kelime, anlam ve örnek cümleler oraya girer. */
 const I18N_TR={
- "Continue":"Devam","Skip":"Atla","Start ⚡":"Başla ⚡","Again ⚡":"Tekrar ⚡","Home":"Ana Sayfa",
+ "Continue":"Devam","Skip":"Atla","Start":"Başla","Start ⚡":"Başla ⚡","Again":"Tekrar","Again ⚡":"Tekrar ⚡","Home":"Ana Sayfa","Share":"Paylaş","Duel":"Düello","Rematch":"Rövanş",
  "Close":"Kapat","Show more":"Daha fazla","Undo":"Geri Al","Not now":"Vazgeç","Later":"Sonra",
  "Accept ⚡":"Kabul et ⚡","Share 📤":"Paylaş 📤","Duel ⚔️":"Düello ⚔️","Rematch ⚔️":"Rövanş ⚔️","Rematch":"Rövanş",
  "STREAK":"SERİ","Streak":"Seri","Level":"Seviye","Mode":"Mod","Mock test":"Deneme","Word pack":"Kelime Paketi",
@@ -945,7 +1331,7 @@ const I18N_TR={
  "Words per round":"Kelime Sayısı","Speed":"Hız","Easy":"Rahat","Normal":"Normal","Lightning":"Şimşek",
  "Stats":"İstatistik","Badges":"Rozetler","Settings":"Ayarlar","Dictionary":"Sözlük","📖 Dictionary":"📖 Sözlük",
  "Best %":"En iyi %","Rounds":"Toplam tur","Average %":"Ortalama %","Total XP":"Toplam XP",
- "Haptics":"Titreşim","Sound":"Ses","Show meanings":"Anlamları göster","Language":"Dil",
+ "Haptics":"Titreşim","Sound":"Ses","Show meanings":"Anlamları göster","Language":"Dil","Your goal":"Hedefin","Dictionary & progress":"Sözlük & ilerleme",
  "My badges":"Rozetlerim","My stats":"İstatistiklerim","Reset all data":"Verileri sıfırla",
  "Recall the Order":"Sırayı Hatırla","Was It There?":"Tanıdın mı?","Pick the Meaning":"Anlamı Seç",
  "Type It Out":"Yaz Bakalım","Beat the Clock":"Zamana Karşı","Mock Test":"Mini Deneme","Daily Spark":"Günlük Kıvılcım",
@@ -961,7 +1347,7 @@ const I18N_TR={
  "IELTS & TOEFL":"IELTS & TOEFL","Weak Words":"Zayıf Kelimeler","Starred":"Favorilerim",
  "New badge!":"Yeni Rozet!","tap to continue":"dokun → devam","Duel!":"Düello!","Pack":"Paket",
  "Choose how to unlock this pack:":"Bu paketi açmak için birini seç:",
- "Watch an ad":"Reklam izle","Buy this pack":"Tek seferlik aç","Wordglint Pro":"Wordglint Pro",
+ "Watch an ad":"Reklam izle","Buy this pack":"Tek seferlik aç","Yol Pro":"Yol Pro",
  "Which is the meaning?":"Bu kelimenin anlamı hangisi?",
  "This is the meaning — what is the word?":"Anlamı bu — kelime ne?",
  "💡 sentence hint":"💡 cümle ipucu","type the word…":"kelimeyi yaz…",
@@ -972,7 +1358,7 @@ const I18N_TR={
  "What are you working towards?":"Hangi hedefe çalışıyorsun?",
  "University study":"Üniversite","Just everyday English":"Sadece günlük İngilizce",
  "Academic band verbs":"Akademik kelime","No exam, just fluency":"Sınavsız, keyfine",
- "Wordglint · works offline · v1":"Wordglint · çevrimdışı çalışır · v1",
+ "Yol · works offline · v2":"Yol · çevrimdışı çalışır · v2",
 };
 function detectLang(){
   // Yalnızca kullanıcı Ayarlar'dan açıkça seçtiyse o dil; yoksa İngilizce.
@@ -1333,10 +1719,35 @@ const MODES=[
   {id:"write", emo:"✍️", t:"Type It Out",      d:"Meaning in, word out", tTr:"Yaz Bakalım", dTr:"Anlamdan kelimeyi yaz"},
   {id:"time",  emo:"⏱", t:"Beat the Clock",   d:"How many in 60 seconds?", tTr:"Zamana Karşı", dTr:"60 sn'de kaç doğru?"},
 ];
+const YI={
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.4C4 4.1 5 3 6.3 3H11v17H6.3A2.3 2.3 0 0 1 4 17.7z"/><path d="M20 5.4C20 4.1 19 3 17.7 3H13v17h4.7a2.3 2.3 0 0 0 2.3-2.3z"/></svg>',
+  medal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.4" r="5.2"/><path d="M9.3 13.9 8 21l4-2.2L16 21l-1.3-7.1"/><path d="M12 7.4l.8 1.6 1.8.2-1.3 1.2.4 1.8-1.7-1-1.7 1 .4-1.8-1.3-1.2 1.8-.2z"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg>',
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L18.5 8.5a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  speech:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z"/><path d="M8 9h8M8 12h5"/></svg>',
+  cap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg>',
+  books:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v15H4zM9 5h5v15H9z"/><path d="M15.5 6.5 20 5.5 21 19l-4.5 1z"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13h5l-1 8 8-10h-5z"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
+  repeat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a7 7 0 0 1 12-3l3 3"/><path d="M19 4v5h-5"/><path d="M20 15a7 7 0 0 1-12 3l-3-3"/><path d="M5 20v-5h5"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>',
+  layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg>',
+  brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-1 5.8A3 3 0 0 0 8 18a3 3 0 0 0 4 .4V6a2 2 0 0 0-3-2z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 1 5.8A3 3 0 0 1 16 18a3 3 0 0 1-4 .4V6a2 2 0 0 1 3-2z"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  paper:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5V8h4"/><path d="M9 12h6M9 15.5h4"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.2" width="14" height="9.8" rx="2.6"/><path d="M8.6 10.2V7.6a3.4 3.4 0 0 1 6.8 0v2.6"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg>',
+  plane:'<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 58 106 18 80 104 56 74Z" fill="#fffaf0"/><path d="M14 58 56 74 106 18"/><path d="M56 74 52 94"/><path d="M19 82c16 12 36 16 54 12" stroke="#c9482a" stroke-width="2" stroke-dasharray="2 5"/><circle cx="74" cy="94" r="2.8" fill="#c9482a" stroke="none"/></svg>'
+};
+const MODE_ICON={order:"layers",recog:"eye",mean:"brain",write:"pen",time:"clock",exam:"paper"};
+function packIcon(k){ return ({core:YI.speech,academic:YI.cap,exam:YI.books,mix:YI.bolt,fav:YI.star,weak:YI.repeat})[k]||""; }
+
 function renderModes(){
   $("#modes").innerHTML=MODES.map((m,i)=>`
     <div class="mode ${m.id===mode?'sel':''}" style="--i:${i}" onclick="pickMode('${m.id}')">
-      <div class="e">${m.emo}</div><div class="t">${S.lang==="tr"&&m.tTr?m.tTr:m.t}</div><div class="d">${S.lang==="tr"&&m.dTr?m.dTr:m.d}</div>
+      <div class="e">${YI[MODE_ICON[m.id]]||m.emo}</div><div class="t">${S.lang==="tr"&&m.tTr?m.tTr:m.t}</div><div class="d">${S.lang==="tr"&&m.dTr?m.dTr:m.d}</div>
     </div>`).join("");
 }
 function pickMode(id){ mode=id; renderModes(); buzz(6); }
@@ -1351,10 +1762,10 @@ function renderPacks(){
     const open=isUnlocked(k);
     const right = open
       ? `<span class="badge">${k===gp?'🎯 Your goal':(p.free?'Free':'Unlocked')}</span>`
-      : `<span class="badge lockbadge">🔒 ${k===gp?'Your goal':'Locked'}</span>`;
+      : `<span class="badge lockbadge">${YI.lock} ${k===gp?'Your goal':'Locked'}</span>`;
     const cnt = k==="weak" ? p.words.length+(S.lang==="tr"?" zayıf kelime":" weak words") : p.words.length+(S.lang==="tr"?" kelime":" words");
     return `<div class="pack ${k===pack?'sel':''} ${open?'':'locked'}" style="--i:${i}" onclick="pickPack('${k}')">
-      <span class="emo">${p.emo}</span>
+      <span class="emo">${packIcon(k)||p.emo}</span>
       <span class="t"><b>${p.name}</b><div class="d">${p.desc} · ${cnt}</div></span>
       ${right}
     </div>`;
@@ -1373,7 +1784,7 @@ function pickPack(k){
 let pending=null;
 function openUnlock(k){
   pending=k; const p=PACKS[k];
-  $("#uEmo").textContent=p.emo; $("#uName").textContent=p.name;
+  $("#uEmo").innerHTML=packIcon(k)||p.emo; $("#uName").textContent=p.name;
   $("#uDesc").textContent=p.words.length+(S.lang==="tr"?" kelime · premium paket":" words · premium pack");
   $("#uPrice").textContent="₺"+p.price;
   $("#unlock").classList.add("on"); buzz(6);
@@ -1411,7 +1822,7 @@ function refreshHome(){
 /* v7: mini deneme kartı — modlardan AYRI giriş, seçili paketten 20 soruluk karışık sınav */
 function renderExamCard(){
   const el=$("#examCard"); if(!el) return;
-  el.innerHTML=`<span class="emo">📝</span>
+  el.innerHTML=`<span class="emo">${YI.paper}</span>
     <span class="t"><b>Mock Test</b><div class="d">${S.lang==="tr"?"20 soru · anlam + tanıma + yazma":"20 questions · meaning + recognition + typing"} · ${PACKS[pack].name}</div></span>
     <span class="badge">Start</span>`;
 }
@@ -1423,9 +1834,9 @@ function renderDaily(){
   const el=$("#dailyCard"); if(!el) return;
   const t=today(), dt=t.slice(8,10)+"."+t.slice(5,7);
   const played=(S.dailyDone===t);
-  el.innerHTML=`<span class="emo">🗓️</span>
+  el.innerHTML=`<span class="emo">${YI.cal}</span>
     <span class="t"><b>Daily Spark</b><div class="d">${dt} · ${dailyModeLabel()} · ${S.lang==="tr"?"herkese aynı deste":"same deck for everyone"}</div></span>
-    <span class="badge ${played?'done':''}">${played?('played ✓ '+(S.dailyPct||0)+'%'):'Play ⚡'}</span>`;
+    <span class="badge ${played?'done':''}">${played?('played ✓ '+(S.dailyPct||0)+'%'):(S.lang==="tr"?"Oyna":"Play")}</span>`;
 }
 
 /* ============ BAŞLA / FLASH ============ */
@@ -1921,17 +2332,19 @@ function finish(g){
     const opp=runDuel.score, win=pct>opp, tie=pct===opp;
     dc.style.display="block";
     dc.innerHTML=`⚔️ ${S.lang==="tr"?"Sen":"You"} <span class="${win?'win':(tie?'':'lose')}">%${pct}${win?' 🏆':''}</span> — ${S.lang==="tr"?"Rakip":"Opponent"}${runDuel.name?' '+esc(runDuel.name):''} %${opp}${(!win&&!tie)?' 🏆':''}${tie?(S.lang==="tr"?' · Berabere!':' · Draw!'):''}`;
-    $("#duelBtn").textContent="Rematch ⚔️";
-  } else { dc.style.display="none"; dc.innerHTML=""; $("#duelBtn").textContent=S.lang==="tr"?"Düello ⚔️":"Duel ⚔️"; }
+    $("#duelBtn").textContent=S.lang==="tr"?"Rövanş":"Rematch";
+  } else { dc.style.display="none"; dc.innerHTML=""; $("#duelBtn").textContent=S.lang==="tr"?"Düello":"Duel"; }
   $("#scChips").innerHTML=`
-    ${rMode==="time"?`<span class="chip">⏱ <span class="hl">${g.ok}</span> ${S.lang==="tr"?"kelime":"words"}</span>`:""}
-    <span class="chip">🔥 <span class="hl">${effStreak()}</span> streak</span>
-    <span class="chip">⚡ Lv <span class="hl">${levelInfo().lvl}</span></span>
-    ${bestCombo>=2?`<span class="chip">🔗 <span class="hl">${bestCombo}x</span> combo</span>`:""}
+    ${rMode==="time"?`<span class="chip">${YI.clock} <span class="hl">${g.ok}</span> ${S.lang==="tr"?"kelime":"words"}</span>`:""}
+    <span class="chip">${S.lang==="tr"?"SERİ":"STREAK"} <span class="hl">${effStreak()}</span></span>
+    <span class="chip">${S.lang==="tr"?"SV":"LV"} <span class="hl">${levelInfo().lvl}</span></span>
+    ${bestCombo>=2?`<span class="chip"><span class="hl">${bestCombo}x</span> ${S.lang==="tr"?"KOMBO":"COMBO"}</span>`:""}
     <span class="chip">+<span class="hl">${gained}</span> XP</span>
-    ${newBadges.map(b=>`<span class="chip">🏅 <span class="hl">${b.e} ${b.n}</span></span>`).join("")}`;
-  $("#xpGain").textContent = (pct>=80 ? `Nice! +${gained} XP` : `+${gained} XP · 80%+ keeps your daily streak`)
-    + (comboXP>0 ? ` (${comboXP} ${S.lang==="tr"?"kombo bonusu":"combo bonus"})` : "");
+    ${newBadges.map(b=>`<span class="chip">${YI.medal} <span class="hl">${b.n}</span></span>`).join("")}`;
+  const xpMsg = pct>=80
+    ? (S.lang==="tr" ? `Harika! +${gained} XP` : `Nice! +${gained} XP`)
+    : (S.lang==="tr" ? `+${gained} XP · %80+ seriyi korur` : `+${gained} XP · 80%+ keeps your daily streak`);
+  $("#xpGain").textContent = xpMsg + (comboXP>0 ? ` (${comboXP} ${S.lang==="tr"?"kombo bonusu":"combo bonus"})` : "");
   // v7: Deneme Karnesi — soru tipi bazlı kırılım (rows[].qt üzerinden)
   const eb=$("#examBreak");
   if(g.exam){
@@ -1993,10 +2406,10 @@ function parseDuel(q){
 async function duelShare(){
   const r=lastResult; if(!r) return;
   const url=duelLink(r); if(!url) return;
-  const txt=`Beat me ⚡ I scored ${r.pct}% on Wordglint`;
+  const txt=`Beat me ⚡ I scored ${r.pct}% on Yol`;
   buzz(8);
   try{
-    if(navigator.share){ await navigator.share({title:"Wordglint Duel ⚔️", text:txt, url}); }
+    if(navigator.share){ await navigator.share({title:"Yol Duel", text:txt, url}); }
     else { await navigator.clipboard.writeText(txt+" "+url); alert(S.lang==="tr"?"Düello linki kopyalandı ⚔️ — rakibine gönder":"Duel link copied ⚔️ — send it to a friend"); }
   }catch(e){}
 }
@@ -2015,56 +2428,54 @@ function closeDuelIntro(){
 function roundRect(ctx,px,py,w,h,r){ ctx.beginPath(); ctx.moveTo(px+r,py); ctx.arcTo(px+w,py,px+w,py+h,r); ctx.arcTo(px+w,py+h,px,py+h,r); ctx.arcTo(px,py+h,px,py,r); ctx.arcTo(px,py,px+w,py,r); ctx.closePath(); }
 async function scoreCardBlob(){
   const r=lastResult; if(!r) return null;
-  const F='"Space Grotesk",-apple-system,system-ui,sans-serif';
-  try{ await document.fonts.load('700 300px "Space Grotesk"'); }catch(e){}
+  const UI='"Schibsted Grotesk",-apple-system,system-ui,sans-serif';
+  const SER='Fraunces, Georgia, "Times New Roman", serif';
+  try{ await document.fonts.load('700 320px "Fraunces"'); await document.fonts.load('600 40px "Schibsted Grotesk"'); }catch(e){}
   const c=document.createElement("canvas"); c.width=1080; c.height=1350;
   const x=c.getContext("2d"); if(!x) return null;
-  // koyu mor degrade zemin
-  const g=x.createLinearGradient(0,0,1080,1350);
-  g.addColorStop(0,"#1e0b38"); g.addColorStop(.55,"#2a1150"); g.addColorStop(1,"#421344");
-  x.fillStyle=g; x.fillRect(0,0,1080,1350);
-  const halo=x.createRadialGradient(900,140,0,900,140,520);
-  halo.addColorStop(0,"rgba(255,178,62,.30)"); halo.addColorStop(1,"rgba(255,178,62,0)");
-  x.fillStyle=halo; x.fillRect(0,0,1080,1350);
-  const halo2=x.createRadialGradient(80,1250,0,80,1250,460);
-  halo2.addColorStop(0,"rgba(139,124,255,.22)"); halo2.addColorStop(1,"rgba(139,124,255,0)");
-  x.fillStyle=halo2; x.fillRect(0,0,1080,1350);
-  // şimşek
-  x.save(); x.translate(96,110); x.scale(1.7,1.7);
-  x.beginPath(); x.moveTo(62,0); x.lineTo(8,98); x.lineTo(46,98); x.lineTo(16,182); x.lineTo(96,72); x.lineTo(54,72); x.closePath();
-  const bg=x.createLinearGradient(0,0,96,182); bg.addColorStop(0,"#ffb23e"); bg.addColorStop(1,"#ff5470");
-  x.fillStyle=bg; x.shadowColor="rgba(255,150,70,.85)"; x.shadowBlur=46; x.fill(); x.restore();
-  x.shadowBlur=0; x.textAlign="left"; x.textBaseline="alphabetic";
-  // üst etiket
-  x.fillStyle="rgba(183,171,218,.9)"; x.font="600 40px "+F;
+  // kâğıt
+  x.fillStyle="#f5eddc"; x.fillRect(0,0,1080,1350);
+  x.fillStyle="rgba(33,29,22,.05)";
+  for(let yy=40; yy<1350; yy+=40) for(let xx=40; xx<1080; xx+=40){ x.beginPath(); x.arc(xx,yy,1.5,0,Math.PI*2); x.fill(); }
+  x.strokeStyle="#dccdad"; x.lineWidth=3; roundRect(x,54,54,972,1242,42); x.stroke();
+  // uçak maskot
+  x.save(); x.translate(102,98); x.scale(1.95,1.95);
+  const p=new Path2D();
+  p.moveTo(14,58); p.lineTo(106,18); p.lineTo(80,104); p.lineTo(56,74); p.closePath();
+  x.fillStyle="#fffaf0"; x.strokeStyle="#211d16"; x.lineWidth=3; x.lineJoin="round";
+  x.fill(p); x.stroke(p);
+  x.beginPath(); x.moveTo(14,58); x.lineTo(56,74); x.lineTo(106,18); x.stroke();
+  x.beginPath(); x.moveTo(56,74); x.lineTo(52,94); x.stroke();
+  x.strokeStyle="#c9482a"; x.lineWidth=2.4; x.lineCap="round"; x.setLineDash([3,8]);
+  x.beginPath(); x.moveTo(20,84); x.bezierCurveTo(40,104,68,110,96,104); x.stroke(); x.setLineDash([]);
+  x.restore();
+  x.textAlign="left"; x.textBaseline="alphabetic";
+  // etiket
+  x.fillStyle="#756a57"; x.font="600 38px "+UI;
   const lbl=(r.daily?"DAILY · ":"")+modeTitle(r.mode);
-  x.fillText(lbl,96,560);
-  // dev yüzde
-  x.fillStyle = r.pct>=80 ? "#39e29a" : r.pct>=50 ? "#ffb23e" : "#ff5470";
-  x.font="700 320px "+F;
-  x.fillText("%"+r.pct,80,880);
+  x.fillText(lbl,96,540);
+  // yüzde
+  x.fillStyle = r.pct>=80 ? "#2f6b45" : r.pct>=50 ? "#a5651b" : "#b3392c";
+  x.font="700 300px "+SER;
+  x.fillText("%"+r.pct,88,846);
   // alt bilgi
-  x.fillStyle="#f7f2ff"; x.font="600 48px "+F;
-  x.fillText(r.ok+" / "+r.total+(S.lang==="tr"?" doğru · ":" correct · ")+PACKS[r.pack].name,96,960);
+  x.fillStyle="#211d16"; x.font="600 46px "+UI;
+  x.fillText(r.ok+" / "+r.total+(S.lang==="tr"?" doğru · ":" correct · ")+PACKS[r.pack].name,96,946);
   // çipler
-  const chips=["🔥 "+r.streak+" streak","⚡ Lv "+r.lvl].concat(r.bestCombo>=2?["🔗 "+r.bestCombo+"x combo"]:[]);
-  let cx=96; const cy=1030;
-  x.font="600 38px "+F;
+  const chips=[(S.lang==="tr"?"SERİ ":"STREAK ")+r.streak,(S.lang==="tr"?"SV ":"LV ")+r.lvl].concat(r.bestCombo>=2?[(r.bestCombo+"x "+(S.lang==="tr"?"KOMBO":"COMBO"))]:[]);
+  let cx=96; const cy=1012;
+  x.font="600 36px "+UI;
   chips.forEach(t=>{
-    const w=x.measureText(t).width+64;
-    x.fillStyle="rgba(255,255,255,.08)"; roundRect(x,cx,cy,w,84,42); x.fill();
-    x.strokeStyle="rgba(255,255,255,.14)"; x.lineWidth=2; roundRect(x,cx,cy,w,84,42); x.stroke();
-    x.fillStyle="#f7f2ff"; x.fillText(t,cx+32,cy+56);
-    cx+=w+22;
+    const w=x.measureText(t).width+56;
+    x.fillStyle="#fffaf0"; roundRect(x,cx,cy,w,84,42); x.fill();
+    x.strokeStyle="#dccdad"; x.lineWidth=2; roundRect(x,cx,cy,w,84,42); x.stroke();
+    x.fillStyle="#514839"; x.fillText(t,cx+28,cy+54);
+    cx+=w+20;
   });
-  // wordmark: WORD + GLINT (degrade)
-  x.font="700 64px "+F;
-  x.fillStyle="#f7f2ff"; x.fillText("WORD",96,1260);
-  const kw=x.measureText("WORD").width;
-  const wg=x.createLinearGradient(96+kw,1200,96+kw+220,1260); wg.addColorStop(0,"#ffb23e"); wg.addColorStop(1,"#ff5470");
-  x.fillStyle=wg; x.fillText("GLINT",96+kw,1260);
-  x.fillStyle="rgba(150,138,190,.95)"; x.font="500 34px "+F; x.textAlign="right";
-  x.fillText("vocabulary at spark speed ⚡",984,1256);
+  // kelime işareti
+  x.font="700 84px "+SER; x.fillStyle="#211d16"; x.fillText("YOL",96,1262);
+  x.textAlign="right"; x.fillStyle="#756a57"; x.font="600 34px "+UI;
+  x.fillText(S.lang==="tr"?"dil, adım adım":"language, step by step",984,1252);
   x.textAlign="left";
   return new Promise(res=>c.toBlob(res,"image/png"));
 }
@@ -2074,9 +2485,9 @@ function shareText(){
   const r=lastResult||{pct:0};
   if(r.daily){
     const t=today(); const dt=t.slice(8,10)+"."+t.slice(5,7);
-    return {txt:`Wordglint Daily ${dt} ⚡ ${r.pct}% 🔥${effStreak()}-day streak`, url:duelLink(r)};
+    return {txt:`Yol Daily ${dt} ⚡ ${r.pct}% 🔥${effStreak()}-day streak`, url:duelLink(r)};
   }
-  return {txt:`I scored ${r.pct}% on Wordglint ⚡ 🔥 ${effStreak()}-day streak, level ${levelInfo().lvl}. Try it:`, url:null};
+  return {txt:`I scored ${r.pct}% on Yol ⚡ 🔥 ${effStreak()}-day streak, level ${levelInfo().lvl}. Try it:`, url:null};
 }
 async function share(){
   const {txt,url}=shareText();
@@ -2085,7 +2496,7 @@ async function share(){
     if(navigator.share && navigator.canShare){
       const blob=await scoreCardBlob();
       if(blob){
-        const file=new File([blob],"wordglint-score.png",{type:"image/png"});
+        const file=new File([blob],"yol-score.png",{type:"image/png"});
         if(navigator.canShare({files:[file]})){
           const data={files:[file], text:txt+(url?" "+url:"")};
           await navigator.share(data); return;
@@ -2095,7 +2506,7 @@ async function share(){
   }catch(e){ if(e && e.name==="AbortError") return; }
   // 2) metin paylaşımı / pano
   try{
-    if(navigator.share){ await navigator.share(Object.assign({title:"Wordglint ⚡", text:txt}, url?{url}:{})); }
+    if(navigator.share){ await navigator.share(Object.assign({title:"Yol ⚡", text:txt}, url?{url}:{})); }
     else { await navigator.clipboard.writeText(txt+(url?" "+url:"")); alert("Score copied — paste it in your story ⚡"); }
   }catch(e){}
 }
@@ -2113,7 +2524,7 @@ function renderDict(){
   const pr=packProgress(dPk);
   const pctW=pr.total?Math.round(pr.studied/pr.total*100):0;
   const L=S.lang==="tr";
-  $("#dictProg").innerHTML=`${PACKS[dPk].emo} <b>${PACKS[dPk].name}</b>: <b>${pr.studied}</b>/${pr.total} ${L?"çalışıldı":"studied"} · <b>${pr.learned}</b> ${L?"öğrenildi":"learned"} · <b>${pr.weak}</b> ${L?"zayıf":"weak"}
+  $("#dictProg").innerHTML=`${packIcon(dPk)||PACKS[dPk].emo} <b>${PACKS[dPk].name}</b>: <b>${pr.studied}</b>/${pr.total} ${L?"çalışıldı":"studied"} · <b>${pr.learned}</b> ${L?"öğrenildi":"learned"} · <b>${pr.weak}</b> ${L?"zayıf":"weak"}
     <div class="track"><i style="width:${pctW}%"></i></div>`;
   renderDictList();
 }
@@ -2133,10 +2544,10 @@ function renderDictList(){
 
 /* ============ ONBOARDING ============ */
 const OB=[
-  {e:'<svg class="wsmark big-mark" viewBox="150 170 800 600" aria-hidden="true"><defs><linearGradient id="wsG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb23e"/><stop offset="1" stop-color="#ff5470"/></linearGradient></defs><polyline points="215,340 362,712 512,452 662,712 760,464" fill="none" stroke="url(#wsG)" stroke-width="112" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M810 196C822 286 838 302 928 314C838 326 822 342 810 432C798 342 782 326 692 314C782 302 798 286 810 196Z" fill="#ffb23e"/></svg>',h:"Vocabulary at spark speed",p:"Academic and everyday English words flash past — you catch them. One hand, no internet, sixty-second rounds.",hTr:"Kelime ezberi, şimşek hızında",pTr:"Akademik ve günlük İngilizce kelimeler şimşek gibi akar, sen yakalarsın. Tek elle, internetsiz, 60 saniyelik turlar.",demo:true},
-  {e:"🧠",h:"Remember what you saw",p:"Words go by fast; put them in order, recognise them, or pick the meaning. Memory and vocabulary sharpen together.",hTr:"Gördüğünü hatırla",pTr:"Kelimeler hızla geçer; sırala, tanı ya da anlamını bul. Hafızan ve kelime dağarcığın birlikte keskinleşir.",demo:false},
-  {e:"⚔️",h:"Build a streak, beat a friend",p:"Everyone gets the same deck in the Daily Spark. Share your score, send a duel link, climb levels on combos.",hTr:"Seri yap, arkadaşını geç",pTr:"Günlük Kıvılcım'da herkes aynı desteyi çözer. Skorunu paylaş, düello linki gönder, komboyla seviye atla."},
-  {e:"🎯",h:"What are you working towards?",p:"We will put the right pack up front and set your daily goal.",hTr:"Hangi hedefe çalışıyorsun?",pTr:"Sana uygun paketi öne çıkarıp günlük hedefini ayarlayalım.",goal:true},
+  {e:`<span class="obplane">${YI.plane}</span>`,h:"Language, one stop at a time",p:"Every unit is four stops: words, listening, sentences and a unit test. Ten minutes a day, offline.",hTr:"Dil, adım adım",pTr:"Her ünite dört durak: kelime, dinleme, cümle ve ünite testi. Günde on dakika, çevrimdışı."},
+  {e:YI.brain,h:"Words in use, not in lists",p:"Meet the word, type it, hear it, then fill it into a real sentence. Recognition turns into use.",hTr:"Liste değil, kullanım",pTr:"Kelimeyi tanı, yaz, duy, sonra gerçek bir cümlede yerleştir. Tanıma, kullanıma dönüşür."},
+  {e:YI.bolt,h:"Build a streak, beat a friend",p:"Keep your daily goal, collect XP, send a duel link. Progress is saved on your device.",hTr:"Seri yap, arkadaşını geç",pTr:"Günlük hedefini tut, XP topla, düello linki gönder. İlerleme cihazında saklanır."},
+  {e:YI.map,h:"What are you working towards?",p:"We will put the right pack up front and set your daily goal.",hTr:"Hangi hedefe çalışıyorsun?",pTr:"Sana uygun paketi öne çıkarıp günlük hedefini ayarlayalım.",goal:true}
 ];
 let obI=0, obDemoT=null;
 const OB_DEMO=["coherent","threshold","viable"];
@@ -2151,10 +2562,10 @@ function obDemoStart(){
 function renderOb(){
   const o=OB[obI];
   const goalHtml = o.goal ? `<div class="goalopts">
-    <button class="opt" onclick="obGoal('ielts')"><span class="oi">🇬🇧</span><span class="ot"><b>IELTS</b><span>Academic band vocabulary</span></span></button>
-    <button class="opt" onclick="obGoal('toefl')"><span class="oi">🎓</span><span class="ot"><b>TOEFL</b><span>Academic reading & writing</span></span></button>
-    <button class="opt" onclick="obGoal('study')"><span class="oi">📚</span><span class="ot"><b>University study</b><span>The Academic Word List</span></span></button>
-    <button class="opt" onclick="obGoal('daily')"><span class="oi">⚡</span><span class="ot"><b>Just everyday English</b><span>No exam, just fluency</span></span></button>
+    <button class="opt" onclick="obGoal('ielts')"><span class="oi">${YI.paper}</span><span class="ot"><b>IELTS</b><span>Academic band vocabulary</span></span></button>
+    <button class="opt" onclick="obGoal('toefl')"><span class="oi">${YI.cap}</span><span class="ot"><b>TOEFL</b><span>Academic reading & writing</span></span></button>
+    <button class="opt" onclick="obGoal('study')"><span class="oi">${YI.books}</span><span class="ot"><b>University study</b><span>The Academic Word List</span></span></button>
+    <button class="opt" onclick="obGoal('daily')"><span class="oi">${YI.speech}</span><span class="ot"><b>Just everyday English</b><span>No exam, just fluency</span></span></button>
   </div>` : "";
   $("#obBody").innerHTML=`<div class="big">${o.e}</div><h1>${S.lang==="tr"&&o.hTr?o.hTr:o.h}</h1><p>${S.lang==="tr"&&o.pTr?o.pTr:o.p}</p>${o.demo?'<div class="obdemo" id="obDemo" data-noloc></div>':''}${goalHtml}`;
   $("#obDots").innerHTML=OB.map((_,i)=>`<i class="${i===obI?'on':''}"></i>`).join("");
@@ -2237,6 +2648,556 @@ function fillStats(){
   loadPacks(); // v5: JSON paketleri (SW precache → offline'da da başarılı); inline listeler anlık fallback
   if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 })();
+</script>
+<script>
+/* ============ v8: Duolingo-style path + lessons ============
+   Aynı kelime paketlerinden ünite yolu üretir. Her ünite 8 kelime,
+   8-10 karışık egzersiz: anlam → yazma → dinleme → cümle boşluğu.
+   İlerleme wspk_path altında: {pack:{best:{unitIdx:pct}}}. */
+const PTH_PACKS=["core","academic","exam","mix"];
+const PTH_UNIT=8, PTH_PASS=60;
+let PTH=LS.get("path",{});
+if(!PTH || typeof PTH!=="object" || Array.isArray(PTH)) PTH={};
+let pthPack=LS.get("pathPack","core");
+if(!PACKS[pthPack]) pthPack="core";
+let LES=null, __lastLesson=null;
+
+function T(en,tr){ return S.lang==="tr"?tr:en; }
+Array.from(document.querySelectorAll("[data-yi]")).forEach(el=>{ el.innerHTML=YI[el.dataset.yi]||""; });
+function pthSave(){ LS.set("path",PTH); }
+const PTH_STEPS=["a","b","c","t"];
+const PTH_LOCK=YI.lock;
+const PTH_STEP_INFO={
+  a:{t:"Word intro",tTr:"Kelime tanıtımı",d:"Meanings + typing",dTr:"Anlam + yazma",e:"📖"},
+  b:{t:"Listen & build",tTr:"Dinle & kur",d:"Listening + sentence building",dTr:"Dinleme + cümle kurma",e:"🎧"},
+  c:{t:"Mixed review",tTr:"Karışık tekrar",d:"All exercise types",dTr:"Tüm egzersiz tipleri",e:"🔁"},
+  t:{t:"Unit test",tTr:"Ünite testi",d:"Mixed test, 60%+ to pass",dTr:"Karışık test, geçmek için %60+",e:"🏁"}
+};
+function pthState(pk){
+  if(!PTH[pk] || typeof PTH[pk]!=="object") PTH[pk]={};
+  const st=PTH[pk];
+  if(!st.steps || typeof st.steps!=="object") st.steps={};
+  if(st.best && !st._mig){
+    Object.keys(st.best).forEach(u=>{
+      const p=st.best[u]||0, cur=st.steps[u]||{}, nw=Object.assign({},cur);
+      if(p>=PTH_PASS){ nw.a=Math.max(nw.a||0,p); nw.b=Math.max(nw.b||0,p); nw.c=Math.max(nw.c||0,p); nw.t=Math.max(nw.t||0,p); }
+      else if(!nw.a) nw.a=p;
+      st.steps[u]=nw;
+    });
+    st._mig=1;
+  }
+  return st;
+}
+function pthUnits(pk){
+  const words=(PACKS[pk]&&PACKS[pk].words)||[];
+  const out=[];
+  for(let i=0;i<words.length;i+=PTH_UNIT) out.push({i:out.length, from:i, words:words.slice(i,i+PTH_UNIT)});
+  return out;
+}
+function pthStep(pk,i,key){ const st=pthState(pk); const u=st.steps[i]; return (u&&u[key])||0; }
+function pthSet(pk,i,key,p){ const st=pthState(pk); const u=st.steps[i]||(st.steps[i]={}); u[key]=Math.max(u[key]||0,p); }
+function pthBest(pk,i){ return pthStep(pk,i,"t"); }
+function pthDone(pk,i){ return pthStep(pk,i,"t")>=PTH_PASS; }
+function pthOpenQ(pk,i){ return i===0 || pthDone(pk,i-1); }
+function pthProg(pk,i){ return PTH_STEPS.filter(k=>pthStep(pk,i,k)>=PTH_PASS).length; }
+function pthStepOpen(pk,i,key){
+  if(!pthOpenQ(pk,i)) return false;
+  const k=PTH_STEPS.indexOf(key);
+  return k===0 || pthStep(pk,i,PTH_STEPS[k-1])>=PTH_PASS;
+}
+function pthNextStep(pk,i){
+  for(const k of PTH_STEPS){ if(pthStep(pk,i,k)<PTH_PASS && pthStepOpen(pk,i,k)) return k; }
+  return null;
+}
+function pthNext(pk){
+  const u=pthUnits(pk);
+  for(let i=0;i<u.length;i++){ if(!pthDone(pk,i)) return pthOpenQ(pk,i)?i:-1; }
+  return -1;
+}
+
+/* ---------- home kartı ---------- */
+function renderPathCard(){
+  const el=$("#pathCard"); if(!el) return;
+  const pk=isUnlocked(pthPack)?pthPack:"core";
+  const u=pthUnits(pk), nxt=pthNext(pk);
+  const done=u.filter(x=>pthDone(pk,x.i)).length;
+  const w=(nxt>=0&&u[nxt])?u[nxt].words.length:0;
+  const pr=nxt>=0?pthProg(pk,nxt):0;
+  const label=nxt<0?T("All units complete ✓","Tüm üniteler bitti ✓")
+                   :T("Unit "+(nxt+1)+" · "+pr+"/4 steps","Ünite "+(nxt+1)+" · "+pr+"/4 adım");
+  el.innerHTML=`<span class="emo">${YI.map}</span>
+    <span class="t"><b>${T("Your path","Yolun")}</b><div class="d">${label} · ${done}/${u.length} ${T("units","ünite")}</div></span>
+    <span class="badge">${nxt<0?"✓":T("Continue","Devam")}</span>`;
+}
+
+/* ---------- yol haritası ---------- */
+function openPath(){ renderPath(); }
+function renderPathChips(){
+  const el=$("#pathChips"); if(!el) return;
+  el.innerHTML=PTH_PACKS.map(k=>{
+    const p=PACKS[k]; if(!p) return "";
+    const unl=isUnlocked(k);
+    return `<div class="pchip ${k===pthPack?'sel':''} ${unl?'':'locked'}" onclick="pathPick('${k}')">${p.emo} ${esc(p.name)}${unl?"":" "+PTH_LOCK}</div>`;
+  }).join("");
+}
+function pathPick(k){
+  if(!PACKS[k]) return;
+  if(!isUnlocked(k)){ openUnlock(k); return; }
+  pthPack=k; LS.set("pathPack",k); renderPath(); buzz(6);
+}
+function renderPath(){
+  if(!PACKS[pthPack] || !isUnlocked(pthPack)) pthPack="core";
+  const pk=pthPack, u=pthUnits(pk), nxt=pthNext(pk);
+  const done=u.filter(x=>pthDone(pk,x.i)).length;
+  const stepsDone=u.reduce((a,x)=>a+pthProg(pk,x.i),0);
+  $("#pathTitle").textContent=T("Your path","Yolun");
+  const pp=$("#pathPractice"); if(pp) pp.textContent=T("Practice","Pratik");
+  const pm=$("#pathMeta");
+  if(pm) pm.innerHTML=`<span>${T("Streak","Seri")} <b>${effStreak()}</b></span><span>${T("Level","Sv")} <b>${levelInfo().lvl}</b> · <b>${S.xp}</b> XP</span><span>${T("Steps","Adım")} <b>${stepsDone}</b>/${u.length*4}</span>`;
+  $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite")} · ${T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime")}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam")} · ${done}/${u.length} ${T("units done","ünite bitti")} · ${T("60%+ unlocks the next","%60+ açar")}`;
+  renderPathChips();
+  let html="";
+  u.forEach(x=>{
+    if(x.i%5===0){
+      html+=`<div class="pchapter"><span><b>${T("Chapter","Bölüm")} ${Math.floor(x.i/5)+1}</b> · ${T("words","kelime")} ${x.from+1}–${x.from+x.words.length}</span></div>`;
+    }
+    const d=pthDone(pk,x.i), op=pthOpenQ(pk,x.i), best=pthBest(pk,x.i), prog=pthProg(pk,x.i);
+    let cls=op?"":"lock"; if(d) cls="done"; if(op&&!d&&x.i===nxt) cls+=" now";
+    const side=(x.i%2)?"side2":"side1";
+    const inner=!op?PTH_LOCK:(d?"✓":String(x.i+1));
+    const badge=d?("%"+best):(op?prog+"/4":"");
+    const prev=x.words.slice(0,3).map(w=>w.w).join(" · ");
+    html+=`<div class="prow ${(op&&!d&&x.i===nxt)?"nowrow":""}">
+      <button class="pnode ${cls} ${side}" data-unit="${x.i}" onclick="pathOpen(${x.i})" ${op?"":"disabled"}>
+        ${inner}
+        ${badge?`<span class="pbest">${badge}</span>`:""}
+        ${(op&&!d&&x.i===nxt)?`<span class="pstart">${T("START","BAŞLA")}</span>`:""}
+      </button>
+      <div class="plabel ${(x.i%2)?"labL":"labR"}"><b>${T("Unit","Ünite")} ${x.i+1}</b><div class="pw">${esc(prev)}</div></div>
+    </div>`;
+  });
+  const cbtn=$("#pathCtaBtn");
+  if(cbtn){
+    if(nxt<0){ cbtn.textContent=T("All units complete 🎉","Tüm üniteler bitti 🎉"); cbtn.disabled=true; }
+    else {
+      const key=pthNextStep(pk,nxt), info=PTH_STEP_INFO[key]||{};
+      cbtn.textContent=T("Continue","Devam et")+" · "+T("Unit","Ünite")+" "+(nxt+1)+" · "+T(info.t||"",info.tTr||"");
+      cbtn.disabled=false;
+    }
+  }
+  $("#pathMap").innerHTML='<svg class="ptrail" id="pathTrail" aria-hidden="true"></svg>'+html;
+  go("path");
+  requestAnimationFrame(()=>drawTrail(pk));
+  setTimeout(()=>{ const n=$("#pathMap .pnode.now"); if(n) n.scrollIntoView({block:"center"}); },60);
+}
+function drawTrail(pk){
+  const map=$("#pathMap"), svg=$("#pathTrail");
+  if(!map||!svg) return;
+  const nodes=Array.from($$("#pathMap .pnode"));
+  if(nodes.length<2){ svg.innerHTML=""; return; }
+  const mb=map.getBoundingClientRect(), st=map.scrollTop||0;
+  const W=map.clientWidth, H=map.scrollHeight;
+  const pts=nodes.map(n=>{ const r=n.getBoundingClientRect();
+    return { x:r.left-mb.left+r.width/2, y:r.top-mb.top+st+r.height/2, done:n.classList.contains("done") }; });
+  svg.setAttribute("width",W); svg.setAttribute("height",H);
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  const d=list=>{ if(list.length<2) return ""; let out="M "+list[0].x.toFixed(1)+" "+list[0].y.toFixed(1);
+    for(let i=1;i<list.length;i++){ const p=list[i-1],q=list[i],my=(p.y+q.y)/2;
+      out+=" C "+p.x.toFixed(1)+" "+my.toFixed(1)+", "+q.x.toFixed(1)+" "+my.toFixed(1)+", "+q.x.toFixed(1)+" "+q.y.toFixed(1); }
+    return out; };
+  const full=d(pts);
+  const next=pthNext(pk);
+  const upto=next<0?pts.length-1:Math.min(next,pts.length-1);
+  const prog=d(pts.slice(0,upto+1));
+  svg.innerHTML='<defs><linearGradient id="ptg" x1="0" y1="0" x2="0" y2="1">'
+    +'<stop offset="0" stop-color="#c9482a"/><stop offset="1" stop-color="#8f2b14"/></linearGradient></defs>'
+    +'<path d="'+full+'" fill="none" stroke="#d8c8a8" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 16" opacity=".6"/>'
+    +(prog?'<path class="pfill" d="'+prog+'" fill="none" stroke="url(#ptg)" stroke-width="7" stroke-linecap="round" opacity=".95"/>':'');
+  const pf=svg.querySelector(".pfill");
+  if(pf && !RM){
+    try{ const L=pf.getTotalLength(); pf.style.strokeDasharray=L; pf.style.strokeDashoffset=L;
+      pf.getBoundingClientRect(); pf.style.transition="stroke-dashoffset 1s cubic-bezier(.2,.7,.3,1)"; pf.style.strokeDashoffset=0; }catch(e){}
+  }
+}
+window.addEventListener("resize",()=>{ if($("#path") && $("#path").classList.contains("on")) drawTrail(pthPack); });
+let US=null;
+function pathOpen(i){ if(!pthOpenQ(pthPack,i)) return; openUnit(pthPack,i); }
+function continuePath(){
+  const pk=pthPack, i=pthNext(pk);
+  if(i<0){ return; }
+  const key=pthNextStep(pk,i);
+  if(!key){ openUnit(pk,i); return; }
+  startLesson(pk,i,key);
+}
+function openUnit(pk,i){
+  if(!pthOpenQ(pk,i)) return;
+  US={pk,i}; renderUnit(); $("#unitSheet").classList.add("on"); buzz(6);
+}
+function closeUnit(){ $("#unitSheet").classList.remove("on"); }
+function renderUnit(){
+  if(!US) return;
+  const {pk,i}=US, u=pthUnits(pk)[i]; if(!u) return;
+  const prog=pthProg(pk,i), done=pthDone(pk,i), best=pthBest(pk,i);
+  $("#usEmo").textContent=done?"✓":String(i+1);
+  $("#usName").textContent=T("Unit "+(i+1),"Ünite "+(i+1));
+  $("#usDesc").textContent=(PACKS[pk].name)+" · "+u.words.length+" "+T("words","kelime")+" · "+prog+"/4 "+T("steps","adım");
+  const ud=$("#usDone");
+  if(ud){
+    if(done){ ud.style.display="flex"; ud.innerHTML=`<span>${T("Unit completed","Ünite tamamlandı")}</span><b>%${best}</b>`; }
+    else { ud.style.display="none"; ud.innerHTML=""; }
+  }
+  const wl=$("#usWords");
+  if(wl) wl.innerHTML=u.words.map(o=>`<span><b>${esc(o.w)}</b>${o.m?" · "+esc(o.m):""}</span>`).join("");
+  const host=$("#usSteps");
+  if(!host) return;
+  host.innerHTML=PTH_STEPS.map((key,idx)=>{
+    const info=PTH_STEP_INFO[key];
+    const pct=pthStep(pk,i,key), open=pthStepOpen(pk,i,key), dn=pct>=PTH_PASS;
+    const cls=dn?"done":(open?"":"lock");
+    const icon=dn?"✓":(open?String(idx+1):PTH_LOCK);
+    const right=dn?"%"+pct:(open?T("Start","Başla"):"");
+    return `<button class="usrow ${cls}" ${open?`onclick="startStep('${key}')"`:"disabled"}>
+      <span class="usi">${icon}</span>
+      <span class="ust"><b>${esc(T(info.t,info.tTr))}</b><small>${esc(T(info.d,info.dTr))}</small></span>
+      ${right?`<span class="usp">${right}</span>`:""}
+    </button>`;
+  }).join("");
+}
+function startStep(key){
+  if(!US) return;
+  if(!pthStepOpen(US.pk,US.i,key)) return;
+  const pk=US.pk, ui=US.i; closeUnit();
+  startLesson(pk,ui,key);
+}
+
+/* ---------- ders üretimi ---------- */
+function lesShuffle(a){
+  a=a.slice();
+  for(let i=a.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function gapOf(o){
+  const s=o.s||""; if(!s) return null;
+  const w=(o.w||"").toLowerCase(); if(!w) return null;
+  const stem=w.slice(0, Math.max(3, w.length-2));
+  const escStem=stem.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  let re; try{ re=new RegExp("\\b("+escStem+"[a-z]*)","i"); }catch(e){ return null; }
+  const m=s.match(re); if(!m) return null;
+  return {a:s.slice(0,m.index), word:m[1], b:s.slice(m.index+m[1].length)};
+}
+const LES_PLAN={
+  a:{mean:4, write:2, listen:0, order:0, dict:0, gap:2},
+  b:{mean:1, write:1, listen:2, order:2, dict:0, gap:2},
+  c:{mean:2, write:1, listen:1, order:2, dict:1, gap:2},
+  t:{mean:3, write:2, listen:1, order:2, dict:2, gap:2}
+};
+function lesBuild(pk, words, step){
+  const plan=LES_PLAN[step]||LES_PLAN.c;
+  const mix=lesShuffle(words);
+  let idx=0;
+  const take=()=>mix[(idx++)%mix.length];
+  const ex=[];
+  for(let k=0;k<plan.mean;k++) ex.push({t:"mean", o:take()});
+  for(let k=0;k<plan.write;k++) ex.push({t:"write", o:take()});
+  for(let k=0;k<plan.listen;k++) ex.push({t:"listen", o:take()});
+  const sentPool=lesShuffle(words.filter(sentOk));
+  let si=0;
+  for(let k=0;k<plan.order && sentPool.length;k++){ const o=sentPool[si++%sentPool.length]; ex.push({t:"order", o}); }
+  for(let k=0;k<plan.dict && sentPool.length;k++){ const o=sentPool[si++%sentPool.length]; ex.push({t:"dictation", o}); }
+  const used=new Set(ex.map(e=>e.o));
+  const gapAll=words.filter(gapOk);
+  const gaps=lesShuffle(gapAll.filter(o=>!used.has(o))).concat(lesShuffle(gapAll.filter(o=>used.has(o))));
+  let gi=0;
+  for(let k=0;k<plan.gap && gaps.length;k++){ const o=gaps[gi++%gaps.length]; ex.push({t:"gap", o, sen:gapOf(o)}); }
+  if(!ex.length) words.slice(0,4).forEach(o=>ex.push({t:"mean", o}));
+  const first=ex.shift();
+  return [first].concat(lesShuffle(ex));
+}
+function lesDistract(pk,o,n,key){
+  const pool=((PACKS[pk]&&PACKS[pk].words)||[]).filter(x=>x&&x.w&&x[key]&&x!==o&&x[key]!==o[key]);
+  if(!pool.length) return [];
+  const scored=pool.map(x=>({x, s:(x.z===o.z?0:3)+Math.abs((x[key].length||0)-(o[key].length||0))}));
+  scored.sort((a,b)=>a.s-b.s);
+  const top=scored.slice(0, Math.max(n*10, 36));
+  const out=[], seen=new Set([o[key]]);
+  for(let k=0;k<400 && out.length<n;k++){
+    const c=top[(Math.random()*top.length)|0];
+    if(!c||seen.has(c.x[key])) continue;
+    seen.add(c.x[key]); out.push(c.x);
+  }
+  return out;
+}
+const GAP_SKIP=new Set(("more much many very should would could shall will must have has had does did doing been being were was are is am the and but for with from this that these those their there they them then than when where which what who whom whose your yours our ours his her hers its him she not can may might also just only even still such same own other some any each both few most less least here before after over under down through again once about against between into during without within himself herself itself themselves myself yourself ourselves").split(" "));
+function gapOk(o){
+  if(!o.w || o.w.length<4 || GAP_SKIP.has(o.w.toLowerCase())) return false;
+  return !!gapOf(o);
+}
+function lesTok(o){ return (o.s||"").replace(/[.,!?;:"'’]/g,"").split(/\s+/).filter(Boolean); }
+function lesNorm(str){ return (str||"").replace(/[.,!?;:"'’]/g,"").replace(/\s+/g," ").trim().toLowerCase(); }
+function sentOk(o){ const t=lesTok(o); return t.length>=4 && t.length<=10; }
+
+/* ---------- ders akışı ---------- */
+function startLesson(pk, ui, step){
+  const units=pthUnits(pk), u=units[ui];
+  if(!u||!u.words.length) return;
+  step=step||"c";
+  ac();
+  LES={pack:pk, unit:ui, step, ex:lesBuild(pk,u.words,step), i:0, ok:0, hearts:3, sel:-1, answered:false, opts:[], rows:[]};
+  const lu=$("#lUnit"); if(lu) lu.textContent=T("Unit "+(ui+1),"Ünite "+(ui+1))+" · "+T((PTH_STEP_INFO[step]||{}).t||"", (PTH_STEP_INFO[step]||{}).tTr||"");
+  __lastLesson={pack:pk, unit:ui, step};
+  pthPack=pk; LS.set("pathPack",pk);
+  const f=$("#lFail"); if(f) f.classList.remove("on");
+  go("lesson");
+  renderLesEx();
+}
+function lesOptsHTML(){
+  const keys=["A","B","C","D"];
+  return `<div class="lopts">`+LES.opts.map((o,i)=>
+    `<button class="lopt" data-i="${i}" onclick="lessonPick(${i})"><span class="k">${keys[i]||i+1}</span><span>${esc(o.t)}</span></button>`
+  ).join("")+`</div>`;
+}
+const LES_SPK='<svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19h7l9-7v24l-9-7H8z"/><path d="M29 18.5a7 7 0 0 1 0 11"/><path d="M33.5 14.5a13 13 0 0 1 0 19"/></svg>';
+const LES_HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.6-9.1-9.1A5.2 5.2 0 0 1 12 6.7a5.2 5.2 0 0 1 9.1 4.2C19.2 15.4 12 20 12 20Z" fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+function lesHearts(){
+  const el=$("#lHearts"); if(!el) return;
+  el.innerHTML=[0,1,2].map(i=>`<span class="hh ${i<LES.hearts?'on':''}">${LES_HEART}</span>`).join("");
+}
+function renderLesEx(){
+  const ex=LES.ex[LES.i];
+  if(!ex) return lesFinish();
+  LES.sel=-1; LES.answered=false; LES.opts=[]; LES.tokens=[]; LES.bank=[]; LES.slots=[];
+  $("#lBar").style.width=(LES.i/LES.ex.length*100)+"%";
+  $("#lCount").textContent=(LES.i+1)+" / "+LES.ex.length;
+  lesHearts();
+  const fb=$("#lFb"); fb.textContent=""; fb.className="lfb";
+  const foot=$("#lFoot"); if(foot) foot.className="lfoot";
+  const btn=$("#lBtn"); btn.textContent=T("Check","Kontrol"); btn.disabled=false;
+  const body=$("#lBody");
+  if(ex.t==="mean"){
+    const opts=lesShuffle([ex.o].concat(lesDistract(LES.pack,ex.o,3,"m")));
+    LES.opts=opts.map(x=>({t:x.m, ok:x===ex.o}));
+    body.innerHTML=`<div class="lq">${T("What does this word mean?","Bu kelimenin anlamı ne?")}</div>
+      <div class="lword">${pivot(ex.o.w)}</div>${lesOptsHTML()}`;
+  } else if(ex.t==="listen"){
+    const opts=lesShuffle([ex.o].concat(lesDistract(LES.pack,ex.o,3,"m")));
+    LES.opts=opts.map(x=>({t:x.m, ok:x===ex.o}));
+    body.innerHTML=`<div class="lq">${T("Listen and choose the meaning","Dinle ve anlamını seç")}</div>
+      <div class="lspeaker"><button onclick="lessonSay()" aria-label="Listen">${LES_SPK}</button>
+      <div class="faint" style="font-size:12px">${T("Tap to hear it again","Tekrar dinlemek için dokun")}</div>
+      <div class="lreveal" onclick="lessonReveal()">${T("show the word","kelimeyi göster")}</div>
+      <div id="lRevealWord" class="disp" style="font-size:22px;font-weight:700;min-height:0"></div></div>${lesOptsHTML()}`;
+    setTimeout(()=>{ if(LES&&LES.ex[LES.i]===ex&&S.sound) lessonSay(); },260);
+  } else if(ex.t==="order"){
+    LES.tokens=lesTok(ex.o);
+    LES.bank=lesShuffle(LES.tokens.map((w,i)=>({w,i})));
+    LES.slots=[];
+    body.innerHTML=`<div class="lq">${T("Listen and build the sentence","Dinle ve cümleyi kur")}</div>
+      <div class="lspeaker" style="margin-top:0"><button onclick="lessonSaySentence()" aria-label="Listen">${LES_SPK}</button>
+      <div class="faint" style="font-size:12px">${T("Tap to hear it again","Tekrar dinlemek için dokun")}</div></div>
+      <div class="lslots" id="lSlots"></div><div class="ltokens" id="lTokens"></div>`;
+    lesRenderOrder();
+    setTimeout(()=>{ if(LES&&LES.ex[LES.i]===ex&&S.sound) lessonSaySentence(); },260);
+  } else if(ex.t==="dictation"){
+    body.innerHTML=`<div class="lq">${T("Listen and type the sentence","Dinle ve cümleyi yaz")}</div>
+      <div class="lspeaker"><button onclick="lessonSaySentence()" aria-label="Listen">${LES_SPK}</button>
+      <div class="faint" style="font-size:12px">${T("Tap to hear it again","Tekrar dinlemek için dokun")}</div></div>
+      <div class="ltype"><input id="lInp" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${T("type the sentence…","cümleyi yaz…")}" oninput="lesUpdateBtn()" onkeydown="if(event.key==='Enter')lessonCheck()"><button onclick="lessonCheck()" aria-label="Check">${YI.arrow}</button></div>`;
+    setTimeout(()=>{ if(LES&&LES.ex[LES.i]===ex&&S.sound) lessonSaySentence(); },260);
+  } else if(ex.t==="write"){
+    body.innerHTML=`<div class="lq">${T("Type the word","Kelimeyi yaz")}</div>
+      <div class="lmean">${esc(ex.o.m)}</div>
+      <button class="sentbtn" onclick="lesHint()">${T("hint","ipucu")}</button>
+      <div class="msent" id="lHint"></div>
+      <div class="ltype"><input id="lInp" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${T("type the word…","kelimeyi yaz…")}" oninput="lesUpdateBtn()" onkeydown="if(event.key==='Enter')lessonCheck()"><button onclick="lessonCheck()" aria-label="Check">${YI.arrow}</button></div>`;
+    setTimeout(()=>{ const el=$("#lInp"); if(el) el.focus(); },80);
+  } else if(ex.t==="gap"){
+    const opts=lesShuffle([ex.o].concat(lesDistract(LES.pack,ex.o,3,"w")));
+    LES.opts=opts.map(x=>({t:x.w, ok:x===ex.o}));
+    body.innerHTML=`<div class="lq">${T("Fill in the blank","Boşluğu doldur")}</div>
+      <div class="lsent">${esc(ex.sen.a)}<span class="blank" id="lBlank">____</span>${esc(ex.sen.b)}</div>${lesOptsHTML()}`;
+  }
+  lesUpdateBtn();
+}
+function lessonPick(i){
+  if(!LES||LES.answered) return;
+  LES.sel=i; buzz(6);
+  $$("#lBody .lopt").forEach((b,j)=>b.classList.toggle("sel", j===i));
+  lesUpdateBtn();
+}
+function lesRenderOrder(){
+  const s=$("#lSlots"), b=$("#lTokens");
+  if(s) s.innerHTML=LES.slots.length?LES.slots.map((t,i)=>`<button class="lslot" onclick="lesSlotTap(${i})">${esc(t.w)}</button>`).join(""):`<span class="lph">${T("tap the words below","aşağıdaki kelimelere dokun")}</span>`;
+  if(b) b.innerHTML=LES.bank.map((t,i)=>`<button class="ltok" onclick="lesTokenTap(${i})">${esc(t.w)}</button>`).join("");
+  lesUpdateBtn();
+}
+function lesTokenTap(i){
+  if(!LES||LES.answered) return;
+  const t=LES.bank.splice(i,1)[0]; if(!t) return;
+  LES.slots.push(t); lesRenderOrder(); buzz(6);
+}
+function lesSlotTap(i){
+  if(!LES||LES.answered) return;
+  const t=LES.slots.splice(i,1)[0]; if(!t) return;
+  LES.bank.push(t); lesRenderOrder(); buzz(6);
+}
+function lesUpdateBtn(){
+  if(!LES||!LES.ex[LES.i]) return;
+  const btn=$("#lBtn"); if(!btn) return;
+  if(LES.answered){ btn.disabled=false; return; }
+  const ex=LES.ex[LES.i];
+  if(ex.t==="write"||ex.t==="dictation"){ const inp=$("#lInp"); btn.disabled=!inp||!inp.value.trim(); }
+  else if(ex.t==="order"){ btn.disabled=!LES.slots || LES.slots.length<(LES.tokens||[]).length; }
+  else { btn.disabled=LES.sel<0; }
+}
+function lessonReveal(){
+  if(!LES) return;
+  const ex=LES.ex[LES.i]; if(!ex) return;
+  const el=$("#lRevealWord"); if(el) el.textContent=ex.o.w;
+}
+function lesHint(){
+  if(!LES) return;
+  const ex=LES.ex[LES.i]; if(!ex) return;
+  const el=$("#lHint"); if(!el) return;
+  let s=ex.o.s||"";
+  try{
+    const w=(ex.o.w||""); const stem=w.slice(0,Math.max(3,w.length-2)).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    s=s.replace(new RegExp("\\b"+stem+"[a-z]*","ig"),"____");
+  }catch(e){}
+  el.textContent=(ex.o.w?ex.o.w[0]+"…":"")+" · "+s; el.classList.add("on");
+}
+function lesSpeak(text,rate){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US"; u.rate=rate||.9; u.pitch=1;
+    const b=document.querySelector(".lspeaker button");
+    if(b){ b.classList.add("playing"); setTimeout(()=>b.classList.remove("playing"),900); }
+    window.speechSynthesis.speak(u);
+    buzz(6);
+  }catch(e){}
+}
+function lessonSay(){
+  if(!LES) return;
+  const ex=LES.ex[LES.i]; if(!ex) return;
+  lesSpeak(ex.o.w,.85);
+}
+function lessonSaySentence(){
+  if(!LES) return;
+  const ex=LES.ex[LES.i]; if(!ex||!ex.o.s) return;
+  lesSpeak(ex.o.s,.92);
+}
+const LES_PRAISE_EN=["Nice!","Correct!","Yes!","Great!","Exactly!"];
+const LES_PRAISE_TR=["Harika!","Doğru!","Evet!","Süper!","Tam isabet!"];
+function lesPraise(){ const a=S.lang==="tr"?LES_PRAISE_TR:LES_PRAISE_EN; return a[(Math.random()*a.length)|0]; }
+function lessonCheck(){
+  if(!LES) return;
+  if(LES.answered) return lessonAdvance();
+  const ex=LES.ex[LES.i]; if(!ex) return;
+  let ok=false, given="";
+  if(ex.t==="write"||ex.t==="dictation"){
+    const inp=$("#lInp"); given=inp?inp.value.trim():"";
+    if(!given){ shake("lesson"); return; }
+    ok = ex.t==="write" ? writeMatch(given, ex.o.w) : (lesNorm(given)===lesNorm(ex.o.s));
+    if(inp){ inp.disabled=true; inp.style.borderColor=ok?"var(--mint)":"var(--miss)"; }
+  } else if(ex.t==="order"){
+    if(!LES.slots || LES.slots.length<(LES.tokens||[]).length){ shake("lesson"); return; }
+    given=LES.slots.map(t=>t.w).join(" ");
+    ok=lesNorm(given)===lesNorm(ex.o.s);
+    const sl=$("#lSlots"); if(sl) sl.querySelectorAll(".lslot").forEach(b=>{ b.disabled=true; b.classList.add(ok?"ok":"no"); });
+  } else {
+    if(LES.sel<0){ shake("lesson"); return; }
+    ok=!!(LES.opts[LES.sel]&&LES.opts[LES.sel].ok);
+    given=LES.opts[LES.sel]?LES.opts[LES.sel].t:"";
+  }
+  LES.answered=true;
+  if(ok){ LES.ok++; onCorrect(); } else { LES.hearts--; onWrong("lesson"); }
+  srsTouch(ex.o, ok);
+  LES.rows.push({w:ex.o.w, m:ex.o.m, s:ex.o.s, c:ok, qt:ex.t, a:given});
+  $$("#lBody .lopt").forEach((b,j)=>{
+    b.disabled=true;
+    if(LES.opts[j]&&LES.opts[j].ok) b.classList.add("ok");
+    else if(j===LES.sel) b.classList.add("no");
+    b.classList.remove("sel");
+  });
+  if(ex.t==="gap"){
+    const bl=$("#lBlank");
+    if(bl){ bl.textContent=ex.sen.word; bl.style.borderBottomStyle="solid"; bl.style.color=ok?"var(--mint)":"var(--miss)"; }
+  }
+  lesHearts();
+  const fb=$("#lFb"), foot=$("#lFoot");
+  if(ok){
+    fb.className="lfb lf-ok"; fb.innerHTML='<span class="ico">✓</span><span>'+esc(lesPraise())+'</span>';
+    if(foot) foot.className="lfoot lf-ok";
+  } else {
+    const long=(ex.t==="order"||ex.t==="dictation");
+    const msg=long ? T("Correct sentence: ","Doğru cümle: ")+ex.o.s : T("Correct answer: "+ex.o.w, "Doğru cevap: "+ex.o.w);
+    fb.className="lfb lf-no"; fb.innerHTML='<span class="ico">✗</span><span class="'+(long?"fbm":"")+'">'+esc(msg)+'</span>';
+    if(foot) foot.className="lfoot lf-no";
+    const hs=$("#lHearts"); if(hs){ hs.classList.remove("hit"); void hs.offsetWidth; hs.classList.add("hit"); }
+  }
+  $("#lBar").style.width=((LES.i+1)/LES.ex.length*100)+"%";
+  $("#lBtn").textContent=T("Continue","Devam"); $("#lBtn").disabled=false;
+  if(LES.hearts<=0) setTimeout(()=>{ if(LES&&LES.hearts<=0) showLesFail(); }, 900);
+}
+function lessonAdvance(){
+  if(!LES) return;
+  if(LES.hearts<=0) return showLesFail();
+  LES.i++;
+  if(LES.i>=LES.ex.length) lesFinish(); else renderLesEx();
+}
+function lesFinish(){
+  const total=LES.rows.length||1;
+  const ok=LES.rows.filter(r=>r.c).length;
+  const pct=Math.round(ok/total*100);
+  pthSet(LES.pack, LES.unit, LES.step||"c", pct);
+  pthSave();
+  const units=pthUnits(LES.pack);
+  const seq=(units[LES.unit]&&units[LES.unit].words)||[];
+  const rows=LES.rows.slice();
+  const sinfo=PTH_STEP_INFO[LES.step]||{};
+  MODE_TITLE.lesson=T("Lesson","Ders")+" · "+T(sinfo.t||"",sinfo.tTr||"");
+  MODE_TITLE_TR.lesson="Ders · "+(sinfo.tTr||sinfo.t||"");
+  rMode="lesson"; rPack=LES.pack; rN=seq.length||total; runDaily=false; runDuel=null;
+  runSeed=(Math.random()*4294967296)>>>0; sequence=seq;
+  finish({ok, total, rows});
+  requestAnimationFrame(()=>{
+    $$("#review .rrow").forEach((el,idx)=>{
+      const r=rows[idx];
+      if(r && !r.c){ const sp=el.querySelector(".no"); if(sp) sp.textContent=r.w; }
+    });
+  });
+}
+function showLesFail(){
+  if(!LES) return;
+  $("#lFailTitle").textContent=T("Out of hearts","Canın bitti");
+  $("#lFailSub").textContent=T("This unit is still here — try it again, nothing is lost.","Ünite yerinde duruyor — tekrar dene, hiçbir şey kaybolmadı.");
+  $("#lFail").classList.add("on");
+}
+function lessonRetry(){ if(!LES) return; $("#lFail").classList.remove("on"); startLesson(LES.pack, LES.unit); }
+function lessonQuit(){
+  LES=null;
+  const f=$("#lFail"); if(f) f.classList.remove("on");
+  try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
+  openPath();
+}
+function resultHome(){ if(__lastLesson){ __lastLesson=null; openPath(); } else go("home"); }
+function againRun(){ if(__lastLesson) startLesson(__lastLesson.pack, __lastLesson.unit, __lastLesson.step||"c"); else start(); }
+
+/* ---------- mevcut akışa bağlan ---------- */
+const __refreshHome=refreshHome;
+refreshHome=function(){ try{ __refreshHome.apply(null,arguments); }catch(e){} renderPathCard(); };
+const __startRun=startRun;
+startRun=function(o){ __lastLesson=null; return __startRun(o); };
+if(INGAME.indexOf("lesson")<0) INGAME.push("lesson");
+MODE_TITLE.lesson="LESSON"; MODE_TITLE_TR.lesson="DERS";
+const __obFinish=obFinish;
+obFinish=function(){ __obFinish(); openPath(); };
+renderPathCard();
+if(S.seenOnb && !duelPending && !/[?&]d=/.test(location.search)){
+  const homeOn=$("#home") && $("#home").classList.contains("on");
+  if(homeOn) openPath();
+}
 </script>
 </body>
 </html>

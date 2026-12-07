@@ -1,15 +1,17 @@
-# Wordglint ⚡
+# Yol — dil, adım adım
 
 **Live:** https://yigiterturk-dev.github.io/wordglint/
 
-Academic and everyday English vocabulary, at spark speed. A single-file offline PWA
-(fork of Kelimşek, retargeted from Turkish exam vocabulary to English vocabulary for
-a global audience) plus a Capacitor Android wrapper in `../wordglint-app`.
+A paper-and-ink language course, offline. A path of 339 units built on the
+NGSL, AWL and NAWL word lists; every unit has four stops — word intro,
+listen & build, mixed review, and a unit test — using six exercise types:
+meaning, typing, listening, gap fill, sentence building and dictation.
 
 - **Bilingual.** Interface and word meanings switch between English and Turkish
   (Settings → Language). Defaults to English; Turkish is opt-in.
-- **Offline.** Service worker precaches everything including the word packs.
+- **Offline.** Service worker precaches the app, fonts and word packs.
 - **No backend.** Duels, the daily deck and all progress are local + seeded RNG.
+- **Single file.** `index.html` is the whole app; fonts and word packs sit beside it.
 
 ## Word packs — where the data comes from
 
