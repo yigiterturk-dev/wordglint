@@ -775,6 +775,13 @@
   .lfb .fbm{flex:1;min-width:0;text-align:left;font-size:12.5px;line-height:1.35;font-weight:500;color:var(--ink2)}
   .ltype button svg{width:20px;height:20px}
   .ltype button{color:#fff6e8}
+  .reviewcard{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:100%;background:linear-gradient(180deg,#fffaf0,#f8eeda);border:1.5px dashed var(--spark1);border-radius:14px;padding:12px 14px;margin:8px 0 18px;cursor:pointer}
+  .reviewcard .ric{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--spark1);color:var(--spark1);display:grid;place-items:center;flex:0 0 auto}
+  .reviewcard .ric svg{width:20px;height:20px}
+  .reviewcard .rt{flex:1;min-width:0}
+  .reviewcard .rt b{display:block;font-family:var(--serif);font-size:17px;font-weight:600}
+  .reviewcard .rt small{font-size:11.5px;color:var(--ink3)}
+  .reviewcard .rgo{font-family:var(--disp);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--spark2);flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -1767,7 +1774,7 @@ function pickMode(id){ mode=id; renderModes(); buzz(6); }
 function renderPacks(){
   syncWeakPack(); // v5: zayıf deste ≥8 kelimeyse listenin sonunda görünür
   syncFavPack();  // v7: favori deste ≥8 kelimeyse görünür (zayıf kalıbının aynısı)
-  let ents=Object.entries(PACKS);
+  let ents=Object.entries(PACKS).filter(([k])=>k!=="review");
   // v7 vitrin: hedef sınav paketi kilitliyse bile listenin BAŞINA alınır (kilit sistemine dokunmadan)
   const gp=(GOALS[S.goal]||{}).pack; if(gp && PACKS[gp]) ents.sort((a,b)=>((b[0]===gp)-(a[0]===gp)));
   $("#packs").innerHTML=ents.map(([k,p],i)=>{
@@ -2777,6 +2784,14 @@ function renderPath(){
   $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite")} · ${T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime")}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam")} · ${done}/${u.length} ${T("units done","ünite bitti")} · ${T("60%+ unlocks the next","%60+ açar")}`;
   renderPathChips();
   let html="";
+  const weak=weakList();
+  if(weak.length>=8){
+    html+=`<div class="reviewcard" onclick="startReview()">
+      <span class="ric">${YI.repeat}</span>
+      <span class="rt"><b>${T("Review weak words","Zayıf kelimeleri tekrarla")}</b><small>${weak.length} ${T("words","kelime")} · ${T("mixed practice","karışık pratik")}</small></span>
+      <span class="rgo">${T("Start","Başla")}</span>
+    </div>`;
+  }
   u.forEach(x=>{
     if(x.i%5===0){
       html+=`<div class="pchapter"><span><b>${T("Chapter","Bölüm")} ${Math.floor(x.i/5)+1}</b> · ${T("words","kelime")} ${x.from+1}–${x.from+x.words.length}</span></div>`;
@@ -2842,6 +2857,19 @@ function drawTrail(pk){
 window.addEventListener("resize",()=>{ if($("#path") && $("#path").classList.contains("on")) drawTrail(pthPack); });
 let US=null;
 function pathOpen(i){ if(!pthOpenQ(pthPack,i)) return; openUnit(pthPack,i); }
+function startReview(){
+  const list=weakList();
+  if(list.length<8) return;
+  PACKS.review={emo:"", name:"Review", nameTr:"Tekrar", desc:"Weak words", descTr:"Zayıf kelimeler", free:true, price:0, words:list};
+  applyPackLabels();
+  ac();
+  LES={pack:"review", unit:0, step:"c", review:true, ex:lesBuild("review",list,"c"), i:0, ok:0, hearts:3, sel:-1, answered:false, opts:[], rows:[]};
+  const lu=$("#lUnit"); if(lu) lu.textContent=T("Review","Tekrar");
+  __lastLesson={pack:"review", unit:0, step:"c", review:true};
+  const f=$("#lFail"); if(f) f.classList.remove("on");
+  go("lesson");
+  renderLesEx();
+}
 function continuePath(){
   const pk=pthPack, i=pthNext(pk);
   if(i<0){ return; }
@@ -3170,14 +3198,17 @@ function lesFinish(){
   const total=LES.rows.length||1;
   const ok=LES.rows.filter(r=>r.c).length;
   const pct=Math.round(ok/total*100);
-  pthSet(LES.pack, LES.unit, LES.step||"c", pct);
-  pthSave();
+  if(!LES.review){ pthSet(LES.pack, LES.unit, LES.step||"c", pct); pthSave(); }
   const units=pthUnits(LES.pack);
   const seq=(units[LES.unit]&&units[LES.unit].words)||[];
   const rows=LES.rows.slice();
-  const sinfo=PTH_STEP_INFO[LES.step]||{};
-  MODE_TITLE.lesson=T("Lesson","Ders")+" · "+T(sinfo.t||"",sinfo.tTr||"");
-  MODE_TITLE_TR.lesson="Ders · "+(sinfo.tTr||sinfo.t||"");
+  if(LES.review){
+    MODE_TITLE.lesson="Review"; MODE_TITLE_TR.lesson="Tekrar";
+  } else {
+    const sinfo=PTH_STEP_INFO[LES.step]||{};
+    MODE_TITLE.lesson=T("Lesson","Ders")+" · "+T(sinfo.t||"",sinfo.tTr||"");
+    MODE_TITLE_TR.lesson="Ders · "+(sinfo.tTr||sinfo.t||"");
+  }
   rMode="lesson"; rPack=LES.pack; rN=seq.length||total; runDaily=false; runDuel=null;
   runSeed=(Math.random()*4294967296)>>>0; sequence=seq;
   finish({ok, total, rows});
@@ -3202,7 +3233,10 @@ function lessonQuit(){
   openPath();
 }
 function resultHome(){ if(__lastLesson){ __lastLesson=null; openPath(); } else go("home"); }
-function againRun(){ if(__lastLesson) startLesson(__lastLesson.pack, __lastLesson.unit, __lastLesson.step||"c"); else start(); }
+function againRun(){
+  if(__lastLesson && __lastLesson.review){ startReview(); return; }
+  if(__lastLesson) startLesson(__lastLesson.pack, __lastLesson.unit, __lastLesson.step||"c"); else start();
+}
 
 /* ---------- mevcut akışa bağlan ---------- */
 const __refreshHome=refreshHome;
