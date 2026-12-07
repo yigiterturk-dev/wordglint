@@ -13,6 +13,18 @@
 <link rel="icon" href="icons/icon-192.png" />
 <title>Yol — dil, adım adım</title>
 <meta name="description" content="Yol — adım adım dil öğren. Kelime, dinleme, cümle ve ünite testleriyle günlük dersler; çevrimdışı çalışır." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Yol" />
+<meta property="og:title" content="Yol — dil, adım adım" />
+<meta property="og:description" content="339 ünite, 4 adım: kelime, dinleme, cümle, test. Çevrimdışı dil kursu." />
+<meta property="og:url" content="https://yigiterturk-dev.github.io/wordglint/" />
+<meta property="og:image" content="https://yigiterturk-dev.github.io/wordglint/brand/og-yol.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Yol — dil, adım adım" />
+<meta name="twitter:description" content="339 ünite, 4 adım: kelime, dinleme, cümle, test. Çevrimdışı dil kursu." />
+<meta name="twitter:image" content="https://yigiterturk-dev.github.io/wordglint/brand/og-yol.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -509,7 +521,7 @@
   .plabel{position:absolute;top:50%;transform:translateY(-50%);width:124px;margin:0;text-align:left}
   .plabel.labR{left:calc(50% + 44px)}
   .plabel.labL{right:calc(50% + 44px);text-align:right}
-  .plabel .pw{margin-top:3px;font-size:11px;color:var(--ink2);opacity:.75;letter-spacing:0;text-transform:none;max-width:124px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .plabel .pw{margin-top:3px;font-size:11.5px;color:var(--ink2);opacity:.75;letter-spacing:0;text-transform:none;max-width:124px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 
   .lmeta .lunit{font-size:10.5px;letter-spacing:2px;color:var(--ink3);text-transform:uppercase}
   .lbar>i{background:linear-gradient(90deg,var(--spark1),var(--mint))}
@@ -2688,8 +2700,16 @@ function pthState(pk){
   }
   return st;
 }
+const PTH_STARTER_CORE=["ability","achieve","afford","borrow","careful","crowd","decide","enough","familiar","gather","honest","improve","journey","manage","neighbor","obvious","prepare","quiet","realize","suggest","useful","weather"];
+function pthOrder(pk, words){
+  if(pk!=="core") return words;
+  const by=new Map(); words.forEach(o=>by.set(o.w,o));
+  const seen=new Set(), head=[];
+  PTH_STARTER_CORE.forEach(w=>{ const o=by.get(w); if(o&&!seen.has(w)){ seen.add(w); head.push(o); } });
+  return head.concat(words.filter(o=>!seen.has(o.w)));
+}
 function pthUnits(pk){
-  const words=(PACKS[pk]&&PACKS[pk].words)||[];
+  const words=pthOrder(pk,(PACKS[pk]&&PACKS[pk].words)||[]);
   const out=[];
   for(let i=0;i<words.length;i+=PTH_UNIT) out.push({i:out.length, from:i, words:words.slice(i,i+PTH_UNIT)});
   return out;
@@ -2766,7 +2786,7 @@ function renderPath(){
     const side=(x.i%2)?"side2":"side1";
     const inner=!op?PTH_LOCK:(d?"✓":String(x.i+1));
     const badge=d?("%"+best):(op?prog+"/4":"");
-    const prev=x.words.slice(0,3).map(w=>w.w).join(" · ");
+    const prev=x.words.slice(0,2).map(w=>w.w).join(" · ")+(x.words.length>2?" +"+(x.words.length-2):"");
     html+=`<div class="prow ${(op&&!d&&x.i===nxt)?"nowrow":""}">
       <button class="pnode ${cls} ${side}" data-unit="${x.i}" onclick="pathOpen(${x.i})" ${op?"":"disabled"}>
         ${inner}
