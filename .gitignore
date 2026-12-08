@@ -2,3 +2,10 @@ node_modules/
 .DS_Store
 data/*.failed.json
 data/*.missing.json
+
+# yerel üretim/veri (repoya girmesin)
+data/source/
+data/cefr-gen/entries.json
+data/cefr-gen/rejects.json
+data/cefr-gen/tr.json
+data/cefr-gen/*.txt
