@@ -1,9 +1,10 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v18"; // v18: seri/XP vitrini + çok dilli CEFR
+const CACHE = "yol-v19"; // v19: A1 kurs motoru (gramer + cümle + diyalog)
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./packs/course-a1.json",
   "./packs/cefr.json",
   "./packs/core.json",
   "./packs/academic.json",

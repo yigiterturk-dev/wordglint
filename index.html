@@ -833,6 +833,19 @@
   .chart .bar i{width:100%;max-width:26px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--spark1),#e8b48f);min-height:6px;transition:height .6s cubic-bezier(.2,.7,.3,1)}
   .chart .bar.zero i{background:#e9dcc3}
   .chart .bar span{font-family:var(--disp);font-size:8.5px;color:var(--ink3)}
+  /* ---------- v19: kurs ders tipleri (gramer / çeviri / diyalog) ---------- */
+  .lnote{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;font-size:15px;line-height:1.55;color:var(--ink2);margin-top:6px}
+  .lexs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .lex{background:linear-gradient(180deg,#fdf7e9,#f8efdd);border:1px solid var(--line);border-radius:13px;padding:11px 13px}
+  .lex b{display:block;font-family:var(--disp);font-size:14.5px;color:var(--ink)}
+  .lex span{display:block;margin-top:3px;font-size:12.5px;color:var(--ink3)}
+  .ldlg{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  .ldline{display:flex;gap:9px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .ldline.b{background:#f6ecd8;margin-left:18px}
+  .ldline .ldplay{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fffaf0;font-size:13px;cursor:pointer}
+  .ldline b{display:block;font-family:var(--disp);font-size:14px;color:var(--ink)}
+  .ldline span{display:block;margin-top:2px;font-size:12.5px;color:var(--ink3)}
+  .ldline>div{min-width:0}
 </style>
 </head>
 <body>
@@ -1212,6 +1225,7 @@ const W=s=>s.trim().split("\n").map(l=>{
   return {w, tr:(tr||"").trim(), d:(d||"").trim(), s:(sen||"").trim(), z:+(z||2)};
 });
 const PACKS = {
+  course: { emo:"📘", name:"A1 Course", desc:"Grammar, sentences and dialogues", nameTr:"A1 Kursu", descTr:"Gramer, cümle ve diyalog", nameAr:"دورة A1", descAr:"قواعد وجمل وحوار", free:true, price:0, src:"CEFR-J", words:[], units:[] },
   cefr: { emo:"🛤️", name:"English A1–C1", desc:"CEFR path · A1 to C1, step by step", nameTr:"İngilizce A1–C1", descTr:"CEFR yolu · A1'den C1'e adım adım", nameAr:"الإنجليزية A1–C1", descAr:"مسار CEFR · من A1 إلى C1", free:true, price:0, src:"CEFR-J", words:[] },
   core: { emo:"🗣", name:"Everyday English", desc:"The words you meet every day", nameTr:"Günlük İngilizce", descTr:"Her gün karşına çıkan kelimeler", nameAr:"الإنجليزية اليومية", descAr:"كلمات تلقاها كل يوم", free:true, price:29, src:"NGSL", words:W(`
 ability=yetenek, beceri|the power or skill to do something|She has a rare ability to calm a nervous crowd.|1
@@ -1330,13 +1344,20 @@ function emo(o){
    ~300KB JSON'u LS'e kopyalamak kotayı şişirir, SW zaten aynı garantiyi veriyor.
    Yukarıdaki inline listeler yalnızca fetch sonuçlanana kadarki ilk milisaniyeler ve
    SW'siz uç durumlar için anlık fallback olarak kalır. */
-const PACK_URLS={cefr:"packs/cefr.json", core:"packs/core.json", academic:"packs/academic.json", exam:"packs/exam.json"};
+const PACK_URLS={course:"packs/course-a1.json", cefr:"packs/cefr.json", core:"packs/core.json", academic:"packs/academic.json", exam:"packs/exam.json"};
 async function loadPacks(){
   const keys=Object.keys(PACK_URLS);
   const res=await Promise.allSettled(keys.map(k=>fetch(PACK_URLS[k]).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })));
   let any=false;
   res.forEach((r,i)=>{
-    if(r.status==="fulfilled" && Array.isArray(r.value) && r.value.length){ PACKS[keys[i]].words=r.value; any=true; }
+    if(r.status!=="fulfilled") return;
+    const k=keys[i];
+    if(k==="course" && r.value && Array.isArray(r.value.units)){
+      PACKS.course.units=r.value.units;
+      PACKS.course.words=r.value.units.flatMap(u=>u.words||[]);
+      any=true; return;
+    }
+    if(Array.isArray(r.value) && r.value.length){ PACKS[k].words=r.value; any=true; }
   });
   if(any){ applyMeaningLang(); rebuildMix(); refreshHome(); if(typeof renderPacks==="function") renderPacks(); if($("#dict").classList.contains("on")) renderDict(); if($("#path").classList.contains("on") && typeof renderPath==="function") renderPath(); } // kart sayıları + sözlük + yol tazelensin
 }
@@ -1381,7 +1402,7 @@ const GOALS={
   ielts:  {e:"\ud83c\uddec\ud83c\udde7", name:"IELTS",   chip:"IELTS \u00b7 academic vocabulary", chipTr:"IELTS \u00b7 akademik kelime", goal:3, pack:"exam"},
   toefl:  {e:"\ud83c\udf93", name:"TOEFL",   chip:"TOEFL \u00b7 academic vocabulary", chipTr:"TOEFL \u00b7 akademik kelime", goal:3, pack:"exam"},
   study:  {e:"\ud83d\udcda", name:"University", nameTr:"Üniversite", chip:"academic reading & writing", chipTr:"akademik okuma & yazma", goal:3, pack:"academic"},
-  daily:  {e:"\u26a1", name:"Everyday", nameTr:"Günlük", chip:"everyday English", chipTr:"günlük İngilizce", goal:1, pack:"cefr"},
+  daily:  {e:"\u26a1", name:"Everyday", nameTr:"Günlük", chip:"everyday English", chipTr:"günlük İngilizce", goal:1, pack:"course"},
 };
 /* Çoklu dil / kurs seçimi — Duolingo mantığı: konuştuğun dil → öğrenebileceğin diller. */
 const COURSE_LANGS={
@@ -1894,7 +1915,7 @@ function renderPacks(){
     const right = open
       ? `<span class="badge">${k===gp?'🎯 Your goal':(p.free?'Free':'Unlocked')}</span>`
       : `<span class="badge lockbadge">${YI.lock} ${k===gp?'Your goal':'Locked'}</span>`;
-    const cnt = k==="weak" ? p.words.length+(S.lang==="tr"?" zayıf kelime":" weak words") : p.words.length+(S.lang==="tr"?" kelime":" words");
+    const cnt = k==="course" ? ((p.units||[]).length+" "+(S.lang==="ar"?"وحدة":S.lang==="tr"?"ünite":"units")) : k==="weak" ? p.words.length+(S.lang==="tr"?" zayıf kelime":" weak words") : p.words.length+(S.lang==="tr"?" kelime":" words");
     return `<div class="pack ${k===pack?'sel':''} ${open?'':'locked'}" style="--i:${i}" onclick="pickPack('${k}')">
       <span class="emo">${packIcon(k)||p.emo}</span>
       <span class="t"><b>${p.name}</b><div class="d">${p.desc} · ${cnt}</div></span>
@@ -2470,7 +2491,8 @@ function gradeExam(){ const rows=exRows; exRows=[]; return {ok:exOk, total:seque
 /* ============ SONUÇ ============ */
 const MODE_TITLE={order:"RECALL THE ORDER", recog:"WAS IT THERE?", mean:"PICK THE MEANING", write:"TYPE IT OUT", time:"BEAT THE CLOCK", exam:"MOCK TEST"};
 const MODE_TITLE_TR={order:"SIRALI HATIRLAMA", recog:"TANIDIN MI?", mean:"ANLAMI SEÇ", write:"YAZ BAKALIM", time:"ZAMANA KARŞI", exam:"MİNİ DENEME"};
-function modeTitle(m){ return (S.lang==="tr" && MODE_TITLE_TR[m]) || MODE_TITLE[m]; }
+const MODE_TITLE_AR={order:"تذكّر الترتيب", recog:"هل كان موجودًا؟", mean:"اختر المعنى", write:"اكتبها", time:"اضغط في الوقت", exam:"اختبار تجريبي", lesson:"درس"};
+function modeTitle(m){ return (S.lang==="ar" && MODE_TITLE_AR[m]) || (S.lang==="tr" && MODE_TITLE_TR[m]) || MODE_TITLE[m]; }
 function finish(g){
   const pct=Math.round(g.ok/g.total*100);
   // XP + kombo bonusu + streak + günlük
@@ -2498,7 +2520,7 @@ function finish(g){
   const cls=pct>=80?"good":pct>=50?"mid":"low";
   $("#scMode").textContent=(runDaily?"DAILY · ":"")+modeTitle(rMode);
   $("#scPct").className="pct "+cls; countUp($("#scPct"),pct);
-  $("#scSub").textContent=g.ok+" / "+g.total+(S.lang==="tr"?" doğru · ":" correct · ")+PACKS[rPack].name;
+  $("#scSub").textContent=g.ok+" / "+g.total+(S.lang==="ar"?" صحيح · ":S.lang==="tr"?" doğru · ":" correct · ")+PACKS[rPack].name;
 
   // Düello karşılaştırması (varsa) — zayıf/favori desteler kişiye özel olduğundan düelloya kapalı
   $("#duelBtn").style.display=((rPack==="weak"||rPack==="fav")?"none":"");
@@ -2511,15 +2533,15 @@ function finish(g){
   } else { dc.style.display="none"; dc.innerHTML=""; $("#duelBtn").textContent=S.lang==="tr"?"Düello":"Duel"; }
   $("#scChips").innerHTML=`
     ${rMode==="time"?`<span class="chip">${YI.clock} <span class="hl">${g.ok}</span> ${S.lang==="tr"?"kelime":"words"}</span>`:""}
-    <span class="chip">${S.lang==="tr"?"SERİ":"STREAK"} <span class="hl">${effStreak()}</span></span>
-    <span class="chip">${S.lang==="tr"?"SV":"LV"} <span class="hl">${levelInfo().lvl}</span></span>
-    ${bestCombo>=2?`<span class="chip"><span class="hl">${bestCombo}x</span> ${S.lang==="tr"?"KOMBO":"COMBO"}</span>`:""}
+    <span class="chip">${S.lang==="ar"?"سلسلة":S.lang==="tr"?"SERİ":"STREAK"} <span class="hl">${effStreak()}</span></span>
+    <span class="chip">${S.lang==="ar"?"المستوى":S.lang==="tr"?"SV":"LV"} <span class="hl">${levelInfo().lvl}</span></span>
+    ${bestCombo>=2?`<span class="chip"><span class="hl">${bestCombo}x</span> ${S.lang==="ar"?"كومبو":S.lang==="tr"?"KOMBO":"COMBO"}</span>`:""}
     <span class="chip">+<span class="hl">${gained}</span> XP</span>
     ${newBadges.map(b=>`<span class="chip">${YI.medal} <span class="hl">${b.n}</span></span>`).join("")}`;
   const xpMsg = pct>=80
-    ? (S.lang==="tr" ? `Harika! +${gained} XP` : `Nice! +${gained} XP`)
-    : (S.lang==="tr" ? `+${gained} XP · %80+ seriyi korur` : `+${gained} XP · 80%+ keeps your daily streak`);
-  $("#xpGain").textContent = xpMsg + (comboXP>0 ? ` (${comboXP} ${S.lang==="tr"?"kombo bonusu":"combo bonus"})` : "");
+    ? (S.lang==="ar" ? `أحسنت! +${gained} XP` : S.lang==="tr" ? `Harika! +${gained} XP` : `Nice! +${gained} XP`)
+    : (S.lang==="ar" ? `+${gained} XP · 80%+ يحافظ على سلسلتك` : S.lang==="tr" ? `+${gained} XP · %80+ seriyi korur` : `+${gained} XP · 80%+ keeps your daily streak`);
+  $("#xpGain").textContent = xpMsg + (comboXP>0 ? ` (${comboXP} ${S.lang==="ar"?"مكافأة كومبو":S.lang==="tr"?"kombo bonusu":"combo bonus"})` : "");
   // v7: Deneme Karnesi — soru tipi bazlı kırılım (rows[].qt üzerinden)
   const eb=$("#examBreak");
   if(g.exam){
@@ -2879,12 +2901,12 @@ function fillStats(){
    Aynı kelime paketlerinden ünite yolu üretir. Her ünite 8 kelime,
    8-10 karışık egzersiz: anlam → yazma → dinleme → cümle boşluğu.
    İlerleme wspk_path altında: {pack:{best:{unitIdx:pct}}}. */
-const PTH_PACKS=["cefr","core","academic","exam","mix"];
+const PTH_PACKS=["course","cefr","core","academic","exam","mix"];
 const PTH_UNIT=8, PTH_PASS=60;
 let PTH=LS.get("path",{});
 if(!PTH || typeof PTH!=="object" || Array.isArray(PTH)) PTH={};
-let pthPack=LS.get("pathPack","cefr");
-if(!PACKS[pthPack]) pthPack="cefr";
+let pthPack=LS.get("pathPack","course");
+if(!PACKS[pthPack]) pthPack="course";
 let LES=null, __lastLesson=null;
 
 function T(en,tr,ar){ return S.lang==="ar"?(ar||en):S.lang==="tr"?tr:en; }
@@ -2898,6 +2920,13 @@ const PTH_STEP_INFO={
   c:{t:"Mixed review",tTr:"Karışık tekrar",tAr:"مراجعة مختلطة",d:"All exercise types",dTr:"Tüm egzersiz tipleri",dAr:"كل أنواع التمارين",e:"🔁"},
   t:{t:"Unit test",tTr:"Ünite testi",tAr:"اختبار الوحدة",d:"Mixed test, 60%+ to pass",dTr:"Karışık test, geçmek için %60+",dAr:"اختبار مختلط، النجاح 60%+",e:"🏁"}
 };
+const COURSE_STEP_INFO={
+  a:{t:"Learn",tTr:"Öğren",tAr:"تعلّم",d:"Grammar + examples",dTr:"Gramer + örnekler",dAr:"قواعد + أمثلة"},
+  b:{t:"Build sentences",tTr:"Cümle kur",tAr:"ركّب الجمل",d:"Word order + gaps",dTr:"Sıralama + boşluk",dAr:"ترتيب + فراغ"},
+  c:{t:"Practice words",tTr:"Kelime pratiği",tAr:"تدريب الكلمات",d:"Meanings + typing + listening",dTr:"Anlam + yazma + dinleme",dAr:"معاني + كتابة + استماع"},
+  t:{t:"Unit test",tTr:"Ünite testi",tAr:"اختبار الوحدة",d:"Mixed test, 60%+ to pass",dTr:"Karışık test, %60+",dAr:"اختبار مختلط، 60%+"}
+};
+function stepInfo(pk,key){ return (pk==="course"?COURSE_STEP_INFO:PTH_STEP_INFO)[key]||PTH_STEP_INFO[key]||{}; }
 function pthState(pk){
   if(!PTH[pk] || typeof PTH[pk]!=="object") PTH[pk]={};
   const st=PTH[pk];
@@ -2922,6 +2951,9 @@ function pthOrder(pk, words){
   return head.concat(words.filter(o=>!seen.has(o.w)));
 }
 function pthUnits(pk){
+  if(pk==="course"){
+    return ((PACKS.course&&PACKS.course.units)||[]).map((u,i)=>({i, from:0, words:u.words||[], course:u}));
+  }
   const words=pthOrder(pk,(PACKS[pk]&&PACKS[pk].words)||[]);
   const out=[];
   for(let i=0;i<words.length;i+=PTH_UNIT) out.push({i:out.length, from:i, words:words.slice(i,i+PTH_UNIT)});
@@ -2951,13 +2983,14 @@ function pthNext(pk){
 /* ---------- home kartı ---------- */
 function renderPathCard(){
   const el=$("#pathCard"); if(!el) return;
-  const pk=isUnlocked(pthPack)?pthPack:"cefr";
+  const pk=isUnlocked(pthPack)?pthPack:"course";
   const u=pthUnits(pk), nxt=pthNext(pk);
   const done=u.filter(x=>pthDone(pk,x.i)).length;
   const w=(nxt>=0&&u[nxt])?u[nxt].words.length:0;
   const pr=nxt>=0?pthProg(pk,nxt):0;
+  const nxCard=nxt>=0?u[nxt]:null;
   const label=nxt<0?T("All units complete ✓","Tüm üniteler bitti ✓","اكتملت كل الوحدات ✓")
-                   :T("Unit "+(nxt+1)+" · "+pr+"/4 steps","Ünite "+(nxt+1)+" · "+pr+"/4 adım","الوحدة "+(nxt+1)+" · "+pr+"/4 خطوات");
+                   :(nxCard&&nxCard.course?(nxCard.course.title[S.lang]||nxCard.course.title.en):T("Unit "+(nxt+1)+" · "+pr+"/4 steps","Ünite "+(nxt+1)+" · "+pr+"/4 adım","الوحدة "+(nxt+1)+" · "+pr+"/4 خطوات"));
   el.innerHTML=`<span class="emo">${YI.map}</span>
     <span class="t"><b>${T("Your path","Yolun","مسارك")}</b><div class="d">${label} · ${done}/${u.length} ${T("units","ünite","وحدة")}</div></span>
     <span class="badge">${nxt<0?"✓":T("Continue","Devam","متابعة")}</span>`;
@@ -2979,7 +3012,7 @@ function pathPick(k){
   pthPack=k; LS.set("pathPack",k); renderPath(); buzz(6);
 }
 function renderPath(){
-  if(!PACKS[pthPack] || !isUnlocked(pthPack)) pthPack="cefr";
+  if(!PACKS[pthPack] || !isUnlocked(pthPack)) pthPack="course";
   const pk=pthPack, u=pthUnits(pk), nxt=pthNext(pk);
   const done=u.filter(x=>pthDone(pk,x.i)).length;
   const stepsDone=u.reduce((a,x)=>a+pthProg(pk,x.i),0);
@@ -2987,7 +3020,10 @@ function renderPath(){
   const pp=$("#pathPractice"); if(pp) pp.textContent=T("Practice","Pratik","تدريب");
   const pm=$("#pathMeta");
   if(pm) pm.innerHTML=`<span>${T("Streak","Seri","سلسلة")} <b>${effStreak()}</b></span><span>${T("Level","Sv","المستوى")} <b>${levelInfo().lvl}</b> · <b>${S.xp}</b> XP</span><span>${T("Steps","Adım","خطوات")} <b>${stepsDone}</b>/${u.length*4}</span>`;
-  $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite","وحدة")} · ${T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime",PTH_UNIT+" كلمات لكل وحدة")}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam","خطوة مكتملة")} · ${done}/${u.length} ${T("units done","ünite bitti","وحدة مكتملة")} · ${T("60%+ unlocks the next","%60+ açar","+60% يفتح التالي")}`;
+  const subUnits = pk==="course"
+    ? T("grammar, sentences, dialogues","gramer, cümle, diyalog","قواعد وجمل وحوار")
+    : T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime",PTH_UNIT+" كلمات لكل وحدة");
+  $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite","وحدة")} · ${subUnits}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam","خطوة مكتملة")} · ${done}/${u.length} ${T("units done","ünite bitti","وحدة مكتملة")} · ${T("60%+ unlocks the next","%60+ açar","+60% يفتح التالي")}`;
   renderPathChips();
   let html="";
   const weak=weakList();
@@ -3003,7 +3039,9 @@ function renderPath(){
   const LVL_AR={A1:"مبتدئ",A2:"ابتدائي",B1:"متوسط",B2:"متوسط متقدم",C1:"متقدم"};
   u.forEach(x=>{
     const lvl=x.words[0]&&x.words[0].lvl;
-    if(pk==="cefr" && lvl){
+    if(pk==="course"){
+      if(x.i===0) html+=`<div class="pchapter"><span><b>A1</b> · ${T("Course","Kurs","دورة")}</span></div>`;
+    } else if(pk==="cefr" && lvl){
       if(lvl!==lastLvl){ lastLvl=lvl; html+=`<div class="pchapter"><span><b>${lvl}</b> · ${S.lang==="ar"?(LVL_AR[lvl]||""):(LVL_NAME[lvl]||"")}</span></div>`; }
     } else if(x.i%5===0){
       html+=`<div class="pchapter"><span><b>${T("Chapter","Bölüm","فصل")} ${Math.floor(x.i/5)+1}</b> · ${T("words","kelime","كلمة")} ${x.from+1}–${x.from+x.words.length}</span></div>`;
@@ -3014,21 +3052,25 @@ function renderPath(){
     const inner=!op?PTH_LOCK:(d?"✓":String(x.i+1));
     const badge=d?("%"+best):(op?prog+"/4":"");
     const prev=x.words.slice(0,2).map(w=>w.w).join(" · ")+(x.words.length>2?" +"+(x.words.length-2):"");
+    const uTitle=x.course?(x.course.title[S.lang]||x.course.title.en):(T("Unit","Ünite","الوحدة")+" "+(x.i+1));
+    const uSub=x.course?(x.course.can[S.lang]||x.course.can.en):prev;
     html+=`<div class="prow ${(op&&!d&&x.i===nxt)?"nowrow":""}">
       <button class="pnode ${cls} ${side}" data-unit="${x.i}" onclick="pathOpen(${x.i})" ${op?"":"disabled"}>
         ${inner}
         ${badge?`<span class="pbest">${badge}</span>`:""}
         ${(op&&!d&&x.i===nxt)?`<span class="pstart">${T("START","BAŞLA","ابدأ")}</span>`:""}
       </button>
-      <div class="plabel ${(x.i%2)?"labL":"labR"}"><b>${T("Unit","Ünite","الوحدة")} ${x.i+1}</b><div class="pw">${esc(prev)}</div></div>
+      <div class="plabel ${(x.i%2)?"labL":"labR"}"><b>${esc(uTitle)}</b><div class="pw">${esc(uSub)}</div></div>
     </div>`;
   });
   const cbtn=$("#pathCtaBtn");
   if(cbtn){
     if(nxt<0){ cbtn.textContent=T("All units complete 🎉","Tüm üniteler bitti 🎉","اكتملت كل الوحدات 🎉"); cbtn.disabled=true; }
     else {
-      const key=pthNextStep(pk,nxt), info=PTH_STEP_INFO[key]||{};
-      cbtn.textContent=T("Continue","Devam et","متابعة")+" · "+T("Unit","Ünite","الوحدة")+" "+(nxt+1)+" · "+T(info.t||"",info.tTr||"",info.tAr||"");
+      const key=pthNextStep(pk,nxt), info=stepInfo(pk,key);
+      const nx=u[nxt]||{};
+      const nm=nx.course?(nx.course.title[S.lang]||nx.course.title.en):(T("Unit","Ünite","الوحدة")+" "+(nxt+1));
+      cbtn.textContent=T("Continue","Devam et","متابعة")+" · "+nm+" · "+T(info.t||"",info.tTr||"",info.tAr||"");
       cbtn.disabled=false;
     }
   }
@@ -3099,8 +3141,9 @@ function renderUnit(){
   const {pk,i}=US, u=pthUnits(pk)[i]; if(!u) return;
   const prog=pthProg(pk,i), done=pthDone(pk,i), best=pthBest(pk,i);
   $("#usEmo").textContent=done?"✓":String(i+1);
-  $("#usName").textContent=T("Unit "+(i+1),"Ünite "+(i+1),"الوحدة "+(i+1));
-  $("#usDesc").textContent=(PACKS[pk].name)+" · "+u.words.length+" "+T("words","kelime","كلمة")+" · "+prog+"/4 "+T("steps","adım","خطوات");
+  const cu=u.course;
+  $("#usName").textContent=cu?(cu.title[S.lang]||cu.title.en):T("Unit "+(i+1),"Ünite "+(i+1),"الوحدة "+(i+1));
+  $("#usDesc").textContent=cu?((cu.can[S.lang]||cu.can.en)+" · "+u.words.length+" "+T("words","kelime","كلمة")):((PACKS[pk].name)+" · "+u.words.length+" "+T("words","kelime","كلمة")+" · "+prog+"/4 "+T("steps","adım","خطوات"));
   const ud=$("#usDone");
   if(ud){
     if(done){ ud.style.display="flex"; ud.innerHTML=`<span>${T("Unit completed","Ünite tamamlandı","اكتملت الوحدة")}</span><b>%${best}</b>`; }
@@ -3111,7 +3154,7 @@ function renderUnit(){
   const host=$("#usSteps");
   if(!host) return;
   host.innerHTML=PTH_STEPS.map((key,idx)=>{
-    const info=PTH_STEP_INFO[key];
+    const info=stepInfo(pk,key);
     const pct=pthStep(pk,i,key), open=pthStepOpen(pk,i,key), dn=pct>=PTH_PASS;
     const cls=dn?"done":(open?"":"lock");
     const icon=dn?"✓":(open?String(idx+1):PTH_LOCK);
@@ -3174,7 +3217,8 @@ function lesBuild(pk, words, step){
   return [first].concat(lesShuffle(ex));
 }
 function lesDistract(pk,o,n,key){
-  const pool=((PACKS[pk]&&PACKS[pk].words)||[]).filter(x=>x&&x.w&&x[key]&&x!==o&&x[key]!==o[key]);
+  const src=(pk==="course"&&PACKS.cefr&&PACKS.cefr.words)||(PACKS[pk]&&PACKS[pk].words)||[];
+  const pool=src.filter(x=>x&&x.w&&x[key]&&x!==o&&x[key]!==o[key]);
   if(!pool.length) return [];
   const scored=pool.map(x=>({x, s:(x.z===o.z?0:3)+Math.abs((x[key].length||0)-(o[key].length||0))}));
   scored.sort((a,b)=>a.s-b.s);
@@ -3196,8 +3240,60 @@ function lesTok(o){ return (o.s||"").replace(/[.,!?;:"'’]/g,"").split(/\s+/).f
 function lesNorm(str){ return (str||"").replace(/[.,!?;:"'’]/g,"").replace(/\s+/g," ").trim().toLowerCase(); }
 function sentOk(o){ const t=lesTok(o); return t.length>=4 && t.length<=10; }
 
+/* ---------- kurs (A1 müfredatı) ders akışı ---------- */
+function courseExampleObj(unit, ex, idx){
+  const w=(unit.words&&unit.words[idx%unit.words.length])||{};
+  return { w:w.w, m:w.m, s:ex.en, en:ex.en, ar:ex.ar, tr:ex.tr, nat:(S.lang==="tr"?ex.tr:ex.ar), z:w.z, lvl:w.lvl };
+}
+function courseBuild(unit, step){
+  const words=unit.words||[], exs=(unit.grammar&&unit.grammar.examples)||[];
+  if(!words.length||!exs.length) return [];
+  const out=[];
+  const pushTr=(i)=>out.push({t:"tr", o:courseExampleObj(unit, exs[i%exs.length], i)});
+  const pushOrder=(i)=>out.push({t:"order", o:{ w:words[i%words.length].w, m:words[i%words.length].m, s:exs[i%exs.length].en }});
+  const pushGap=(i)=>{
+    const sen=exs[i%exs.length];
+    let cand=words.find(w=>new RegExp("\\b"+w.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(sen.en));
+    if(!cand){
+      const tok=sen.en.replace(/[.,!?;:]/g,"").split(/\s+/).find(t=>t.length>3 && !GAP_SKIP.has(t.toLowerCase()));
+      if(tok) cand={w:tok.toLowerCase(), m:""};
+    }
+    if(!cand) return;
+    const o={w:cand.w,m:cand.m,s:sen.en}, g=gapOf(o);
+    if(g) out.push({t:"gap", o, sen:g});
+  };
+  if(step==="a"){
+    out.push({t:"note", o:unit});
+    pushTr(0); pushTr(1); pushTr(2);
+    out.push({t:"dialogue", o:unit});
+  } else if(step==="b"){
+    for(let i=0;i<3;i++) pushOrder(i);
+    for(let i=0;i<2;i++) pushGap(i);
+  } else if(step==="c"){
+    return lesBuild("course", words, "c");
+  } else {
+    pushTr(0); pushTr(2); pushOrder(1); pushOrder(3); pushGap(0); pushGap(2);
+    const mix=lesShuffle(words);
+    out.push({t:"mean", o:mix[0]}, {t:"write", o:mix[1]}, {t:"listen", o:mix[2]}, {t:"mean", o:mix[3]});
+  }
+  return out.filter(Boolean);
+}
+function startCourseLesson(ui, step){
+  const unit=((PACKS.course&&PACKS.course.units)||[])[ui]; if(!unit) return;
+  step=step||"a";
+  const ex=courseBuild(unit,step); if(!ex.length) return;
+  ac();
+  LES={pack:"course", unit:ui, step, ex, i:0, ok:0, hearts:3, sel:-1, answered:false, opts:[], rows:[]};
+  const info=stepInfo("course",step);
+  const lu=$("#lUnit"); if(lu) lu.textContent=(unit.title[S.lang]||unit.title.en)+" · "+T(info.t,info.tTr,info.tAr);
+  __lastLesson={pack:"course", unit:ui, step};
+  pthPack="course"; LS.set("pathPack","course");
+  const f=$("#lFail"); if(f) f.classList.remove("on");
+  go("lesson"); renderLesEx();
+}
 /* ---------- ders akışı ---------- */
 function startLesson(pk, ui, step){
+  if(pk==="course") return startCourseLesson(ui, step);
   const units=pthUnits(pk), u=units[ui];
   if(!u||!u.words.length) return;
   step=step||"c";
@@ -3275,6 +3371,23 @@ function renderLesEx(){
     LES.opts=opts.map(x=>({t:x.w, ok:x===ex.o}));
     body.innerHTML=`<div class="lq">${T("Fill in the blank","Boşluğu doldur","أكمل الفراغ")}</div>
       <div class="lsent">${esc(ex.sen.a)}<span class="blank" id="lBlank">____</span>${esc(ex.sen.b)}</div>${lesOptsHTML()}`;
+  } else if(ex.t==="note"){
+    const u=ex.o, note=(u.grammar.note[S.lang]||u.grammar.note.ar);
+    const exs=(u.grammar.examples||[]).slice(0,3);
+    body.innerHTML=`<div class="lq">${T("Grammar","Gramer","القواعد")} · ${esc(u.grammar.name)}</div>
+      <div class="lnote" dir="auto">${esc(note)}</div>
+      <div class="lexs">${exs.map(e=>`<div class="lex"><b>${esc(e.en)}</b><span dir="auto">${esc(S.lang==="tr"?e.tr:e.ar)}</span></div>`).join("")}</div>`;
+    LES.answered=true; btn.textContent=T("Continue","Devam","متابعة"); btn.disabled=false; lesHearts();
+  } else if(ex.t==="tr"){
+    body.innerHTML=`<div class="lq">${T("Translate into English","İngilizceye çevir","ترجم إلى الإنجليزية")}</div>
+      <div class="lmean" dir="auto">${esc(ex.o.nat)}</div>
+      <div class="ltype"><input id="lInp" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${T("type in English…","İngilizce yaz…","اكتب بالإنجليزية…")}" oninput="lesUpdateBtn()" onkeydown="if(event.key==='Enter')lessonCheck()"><button onclick="lessonCheck()" aria-label="Check">${YI.arrow}</button></div>`;
+    setTimeout(()=>{ const el=$("#lInp"); if(el) el.focus(); },80);
+  } else if(ex.t==="dialogue"){
+    const d=ex.o.dialogue||{}, lines=d.lines||[];
+    body.innerHTML=`<div class="lq">${T("Dialogue","Diyalog","حوار")}</div>
+      <div class="ldlg">${lines.map((l,i)=>`<div class="ldline ${l.who==='B'?'b':''}"><button class="ldplay" onclick="lesSpeakLine(${i})" aria-label="Listen">🔊</button><div><b>${esc(l.en)}</b><span dir="auto">${esc(S.lang==="tr"?l.tr:l.ar)}</span></div></div>`).join("")}</div>`;
+    LES.answered=true; btn.textContent=T("Continue","Devam","متابعة"); btn.disabled=false; lesHearts();
   }
   lesUpdateBtn();
 }
@@ -3305,7 +3418,7 @@ function lesUpdateBtn(){
   const btn=$("#lBtn"); if(!btn) return;
   if(LES.answered){ btn.disabled=false; return; }
   const ex=LES.ex[LES.i];
-  if(ex.t==="write"||ex.t==="dictation"){ const inp=$("#lInp"); btn.disabled=!inp||!inp.value.trim(); }
+  if(ex.t==="write"||ex.t==="dictation"||ex.t==="tr"){ const inp=$("#lInp"); btn.disabled=!inp||!inp.value.trim(); }
   else if(ex.t==="order"){ btn.disabled=!LES.slots || LES.slots.length<(LES.tokens||[]).length; }
   else { btn.disabled=LES.sel<0; }
 }
@@ -3347,9 +3460,15 @@ function lessonSaySentence(){
   const ex=LES.ex[LES.i]; if(!ex||!ex.o.s) return;
   lesSpeak(ex.o.s,.92);
 }
+function lesSpeakLine(i){
+  const ex=LES&&LES.ex[LES.i];
+  const l=ex&&ex.o&&ex.o.dialogue&&ex.o.dialogue.lines&&ex.o.dialogue.lines[i];
+  if(l) lesSpeak(l.en,.9);
+}
 const LES_PRAISE_EN=["Nice!","Correct!","Yes!","Great!","Exactly!"];
 const LES_PRAISE_TR=["Harika!","Doğru!","Evet!","Süper!","Tam isabet!"];
-function lesPraise(){ const a=S.lang==="tr"?LES_PRAISE_TR:LES_PRAISE_EN; return a[(Math.random()*a.length)|0]; }
+const LES_PRAISE_AR=["أحسنت!","صحيح!","ممتاز!","بالضبط!","رائع!"];
+function lesPraise(){ const a=S.lang==="ar"?LES_PRAISE_AR:S.lang==="tr"?LES_PRAISE_TR:LES_PRAISE_EN; return a[(Math.random()*a.length)|0]; }
 function lessonCheck(){
   if(!LES) return;
   if(LES.answered) return lessonAdvance();
@@ -3365,6 +3484,11 @@ function lessonCheck(){
     given=LES.slots.map(t=>t.w).join(" ");
     ok=lesNorm(given)===lesNorm(ex.o.s);
     const sl=$("#lSlots"); if(sl) sl.querySelectorAll(".lslot").forEach(b=>{ b.disabled=true; b.classList.add(ok?"ok":"no"); });
+  } else if(ex.t==="tr"){
+    const inp=$("#lInp"); given=inp?inp.value.trim():"";
+    if(!given){ shake("lesson"); return; }
+    ok=lesNorm(given)===lesNorm(ex.o.en);
+    if(inp){ inp.disabled=true; inp.style.borderColor=ok?"var(--mint)":"var(--miss)"; }
   } else {
     if(LES.sel<0){ shake("lesson"); return; }
     ok=!!(LES.opts[LES.sel]&&LES.opts[LES.sel].ok);
@@ -3372,7 +3496,7 @@ function lessonCheck(){
   }
   LES.answered=true;
   if(ok){ LES.ok++; onCorrect(); } else { LES.hearts--; onWrong("lesson"); }
-  srsTouch(ex.o, ok);
+  if(ex.t!=="tr") srsTouch(ex.o, ok);
   LES.rows.push({w:ex.o.w, m:ex.o.m, s:ex.o.s, c:ok, qt:ex.t, a:given});
   $$("#lBody .lopt").forEach((b,j)=>{
     b.disabled=true;
@@ -3417,7 +3541,7 @@ function lesFinish(){
   if(LES.review){
     MODE_TITLE.lesson="Review"; MODE_TITLE_TR.lesson="Tekrar";
   } else {
-    const sinfo=PTH_STEP_INFO[LES.step]||{};
+    const sinfo=stepInfo(LES.pack,LES.step);
     MODE_TITLE.lesson=T("Lesson","Ders","درس")+" · "+T(sinfo.t||"",sinfo.tTr||"",sinfo.tAr||"");
     MODE_TITLE_TR.lesson="Ders · "+(sinfo.tTr||sinfo.t||"");
   }

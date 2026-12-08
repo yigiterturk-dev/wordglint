@@ -9,3 +9,5 @@ data/cefr-gen/entries.json
 data/cefr-gen/rejects.json
 data/cefr-gen/tr.json
 data/cefr-gen/*.txt
+
+data/course/gen-log.txt
