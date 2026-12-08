@@ -3240,6 +3240,7 @@ function gapOk(o){
 }
 function lesTok(o){ return (o.s||"").replace(/[.,!?;:"'’]/g,"").split(/\s+/).filter(Boolean); }
 function lesNorm(str){ return (str||"").replace(/[.,!?;:"'’]/g,"").replace(/\s+/g," ").trim().toLowerCase(); }
+function genderNeutral(str){ return lesNorm(str).replace(/\b(he|she|him|her|his|hers|himself|herself)\b/g,"@"); }
 function sentOk(o){ const t=lesTok(o); return t.length>=4 && t.length<=10; }
 
 /* ---------- kurs (A1 müfredatı) ders akışı ---------- */
@@ -3489,7 +3490,7 @@ function lessonCheck(){
   } else if(ex.t==="tr"){
     const inp=$("#lInp"); given=inp?inp.value.trim():"";
     if(!given){ shake("lesson"); return; }
-    ok=lesNorm(given)===lesNorm(ex.o.en);
+    ok=lesNorm(given)===lesNorm(ex.o.en) || (S.lang==="tr" && genderNeutral(given)===genderNeutral(ex.o.en));
     if(inp){ inp.disabled=true; inp.style.borderColor=ok?"var(--mint)":"var(--miss)"; }
   } else {
     if(LES.sel<0){ shake("lesson"); return; }
@@ -3499,7 +3500,9 @@ function lessonCheck(){
   LES.answered=true;
   if(ok){ LES.ok++; onCorrect(); } else { LES.hearts--; onWrong("lesson"); }
   if(ex.t!=="tr") srsTouch(ex.o, ok);
-  LES.rows.push({w:ex.o.w, m:ex.o.m, s:ex.o.s, c:ok, qt:ex.t, a:given});
+  LES.rows.push(ex.t==="tr"
+    ? {w:ex.o.en, m:ex.o.nat, s:"", c:ok, qt:"tr", a:given}
+    : {w:ex.o.w, m:ex.o.m, s:ex.o.s, c:ok, qt:ex.t, a:given});
   $$("#lBody .lopt").forEach((b,j)=>{
     b.disabled=true;
     if(LES.opts[j]&&LES.opts[j].ok) b.classList.add("ok");
@@ -3516,7 +3519,7 @@ function lessonCheck(){
     fb.className="lfb lf-ok"; fb.innerHTML='<span class="ico">✓</span><span>'+esc(lesPraise())+'</span>';
     if(foot) foot.className="lfoot lf-ok";
   } else {
-    const long=(ex.t==="order"||ex.t==="dictation");
+    const long=(ex.t==="order"||ex.t==="dictation"||ex.t==="tr");
     const msg=long ? T("Correct sentence: ","Doğru cümle: ","الجملة الصحيحة: ")+ex.o.s : T("Correct answer: "+ex.o.w, "Doğru cevap: "+ex.o.w, "الإجابة الصحيحة: "+ex.o.w);
     fb.className="lfb lf-no"; fb.innerHTML='<span class="ico">✗</span><span class="'+(long?"fbm":"")+'">'+esc(msg)+'</span>';
     if(foot) foot.className="lfoot lf-no";
