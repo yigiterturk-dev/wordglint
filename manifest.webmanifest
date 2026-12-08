@@ -1,8 +1,8 @@
 {
-  "name": "Yol — dil, adım adım",
+  "name": "Yol — English, step by step",
   "short_name": "Yol",
-  "description": "Yol — adım adım dil öğren. Kelime, dinleme, cümle ve ünite testleriyle günlük dersler. Çevrimdışı çalışır.",
-  "lang": "tr",
+  "description": "Learn English step by step: an A1–C1 CEFR path with words, listening, sentences and unit tests. Works offline.",
+  "lang": "en",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",

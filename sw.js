@@ -1,9 +1,10 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v14"; // v14: zayıf kelime tekrar durağı
+const CACHE = "yol-v18"; // v18: seri/XP vitrini + çok dilli CEFR
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./packs/cefr.json",
   "./packs/core.json",
   "./packs/academic.json",
   "./packs/exam.json",

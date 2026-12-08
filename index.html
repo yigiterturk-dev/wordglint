@@ -11,19 +11,19 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="icon" href="icons/icon-192.png" />
-<title>Yol — dil, adım adım</title>
-<meta name="description" content="Yol — adım adım dil öğren. Kelime, dinleme, cümle ve ünite testleriyle günlük dersler; çevrimdışı çalışır." />
+<title>Yol — English, step by step</title>
+<meta name="description" content="Yol — learn English step by step. CEFR A1–C1 vocabulary, listening, sentences and unit tests. Works offline." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Yol" />
-<meta property="og:title" content="Yol — dil, adım adım" />
-<meta property="og:description" content="339 ünite, 4 adım: kelime, dinleme, cümle, test. Çevrimdışı dil kursu." />
+<meta property="og:title" content="Yol — English, step by step" />
+<meta property="og:description" content="A1–C1 English path: words, listening, sentences and unit tests. Works offline." />
 <meta property="og:url" content="https://yigiterturk-dev.github.io/wordglint/" />
 <meta property="og:image" content="https://yigiterturk-dev.github.io/wordglint/brand/og-yol.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Yol — dil, adım adım" />
-<meta name="twitter:description" content="339 ünite, 4 adım: kelime, dinleme, cümle, test. Çevrimdışı dil kursu." />
+<meta name="twitter:title" content="Yol — English, step by step" />
+<meta name="twitter:description" content="A1–C1 English path: words, listening, sentences and unit tests. Works offline." />
 <meta name="twitter:image" content="https://yigiterturk-dev.github.io/wordglint/brand/og-yol.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -782,6 +782,57 @@
   .reviewcard .rt b{display:block;font-family:var(--serif);font-size:17px;font-weight:600}
   .reviewcard .rt small{font-size:11.5px;color:var(--ink3)}
   .reviewcard .rgo{font-family:var(--disp);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--spark2);flex:0 0 auto}
+  /* Arapça anlam katmanı: metin yönü içeriğe göre (LTR/RTL) */
+  .mopt:not(.dispw),.lopt>span:not(.k),.lmean,.wmean,.dm,.rmean,#unitSheet .uw span{unicode-bidi:plaintext}
+  body.mean-ar .mopt:not(.dispw),body.mean-ar .lopt>span:not(.k),body.mean-ar .dm{text-align:right}
+  /* ---------- v18: seri / XP vitrini ---------- */
+  .hero{position:relative;background:linear-gradient(180deg,#fdf7e9,#f6ecd8);border:1.5px solid var(--line);border-radius:20px;padding:14px 16px 12px;margin:9px 0 4px;box-shadow:0 10px 24px -20px rgba(33,29,22,.65);overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-34px;top:-46px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(201,72,42,.14),transparent 66%);pointer-events:none}
+  .heroTop{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+  .streakBox{display:flex;align-items:center;gap:9px}
+  .streakBox .flame{font-size:31px;line-height:1;filter:drop-shadow(0 3px 5px rgba(201,72,42,.35));animation:flamePulse 2.6s ease-in-out infinite}
+  @keyframes flamePulse{50%{transform:scale(1.08) rotate(-2deg)}}
+  .streakNum b{font-family:var(--serif);font-size:38px;line-height:.9;color:var(--spark1);display:block}
+  .streakNum small{display:block;font-family:var(--disp);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-top:3px}
+  .streakBest{font-size:10.5px;color:var(--ink3);text-align:right;line-height:1.4}
+  .streakBest b{display:block;font-family:var(--disp);font-size:19px;color:var(--ink)}
+  .week{display:flex;gap:7px;justify-content:space-between;margin-top:12px;position:relative;z-index:1}
+  .week .wd{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .week .wd span{font-size:8.5px;font-family:var(--disp);color:var(--ink3);letter-spacing:.5px}
+  .week .wd i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:10px;color:var(--ink3);background:var(--card);transition:.2s}
+  .week .wd.on i{background:linear-gradient(180deg,var(--spark1),var(--spark2));border-color:transparent;color:#fff6e8}
+  .week .wd.today i{border-color:var(--spark1);box-shadow:0 0 0 3px rgba(201,72,42,.13)}
+  .week .wd.on.today i{box-shadow:0 0 0 3px rgba(201,72,42,.2)}
+  .heroLvl{margin-top:12px;position:relative;z-index:1}
+  .heroLvl .row{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--disp);font-size:10.5px;color:var(--ink3);letter-spacing:.4px}
+  .heroLvl .row b{color:var(--ink);font-size:12px}
+  .heroLvl .track{height:9px;border-radius:6px;background:#e9dcc3;margin-top:7px;overflow:hidden}
+  .heroLvl .track>i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--spark2),var(--spark1));transition:width .7s cubic-bezier(.2,.7,.3,1)}
+  .heroGoal{display:flex;align-items:center;gap:8px;margin-top:11px;font-family:var(--disp);font-size:10px;color:var(--ink3);letter-spacing:.4px;position:relative;z-index:1}
+  .goalDots{display:flex;gap:4px}
+  .goalDots i{width:7px;height:7px;border-radius:50%;background:#e4d6bd;transition:.2s}
+  .goalDots i.on{background:var(--spark1);box-shadow:0 0 0 2px rgba(201,72,42,.12)}
+  .heroGoal b{margin-left:auto;color:var(--ink);font-size:12px}
+  .statHero{position:relative;background:linear-gradient(180deg,#fdf7e9,#f6ecd8);border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-top:8px;overflow:hidden}
+  .statHero .flameBig{font-size:46px;line-height:1;position:absolute;right:16px;top:12px;filter:drop-shadow(0 4px 6px rgba(201,72,42,.3))}
+  .streakBig b{font-family:var(--serif);font-size:56px;line-height:.85;color:var(--spark1);display:block}
+  .streakBig span{font-family:var(--disp);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3)}
+  .statHero .streakBest{margin-top:8px;text-align:left;display:flex;align-items:center;gap:6px}
+  .statHero .streakBest b{display:inline;font-size:15px}
+  .statHero .week{margin-top:12px}
+  .statCard,.chartCard{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 15px;margin-top:11px}
+  .statCard .row{display:flex;justify-content:space-between;font-family:var(--disp);font-size:11px;color:var(--ink3)}
+  .statCard .row b{color:var(--ink);font-size:13px}
+  .statCard .track{height:9px;border-radius:6px;background:#e9dcc3;margin-top:7px;overflow:hidden}
+  .statCard .track>i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--spark2),var(--spark1));transition:width .6s cubic-bezier(.2,.7,.3,1)}
+  .chartCard .chHead{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--disp);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--ink3)}
+  .chartCard .chHead b{color:var(--spark1);font-size:12px}
+  .chart{display:flex;align-items:flex-end;gap:7px;height:112px;margin-top:12px}
+  .chart .bar{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+  .chart .bar b{font-family:var(--disp);font-size:8.5px;color:var(--ink2);min-height:11px}
+  .chart .bar i{width:100%;max-width:26px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--spark1),#e8b48f);min-height:6px;transition:height .6s cubic-bezier(.2,.7,.3,1)}
+  .chart .bar.zero i{background:#e9dcc3}
+  .chart .bar span{font-family:var(--disp);font-size:8.5px;color:var(--ink3)}
 </style>
 </head>
 <body>
@@ -800,13 +851,6 @@
   <!-- HOME -->
   <section id="home" class="screen">
     <div class="top">
-      <div class="ring" title="Streak">
-        <svg width="52" height="52"><circle cx="26" cy="26" r="22" stroke="#e9dcc3" stroke-width="5" fill="none"/>
-          <circle id="ringArc" cx="26" cy="26" r="22" stroke="url(#g1)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="138"/>
-          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9482a"/><stop offset="1" stop-color="#8f2b14"/></linearGradient></defs>
-        </svg>
-        <div class="n"><span id="streakN">0</span><small>STREAK</small></div>
-      </div>
       <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5 L12 13 L19 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13 C 11.6 16.6, 13.8 18.6, 17.6 19.2" fill="none" stroke="var(--spark1)" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.8" cy="19.2" r="1.5" fill="var(--spark1)"/></svg></span><span>YOL</span></div>
       <div style="display:flex;gap:8px">
         <div class="gear" data-yi="book" onclick="go('dict')" title="Dictionary"></div>
@@ -815,9 +859,24 @@
       </div>
     </div>
 
-    <div class="lvl">
-      <div class="row"><span>Level <b id="lvN">1</b></span><span><b id="xpN">0</b> / <span id="xpNext">200</span> XP</span></div>
-      <div class="track"><i id="xpBar"></i></div>
+    <div class="hero" id="homeHero">
+      <div class="heroTop">
+        <div class="streakBox">
+          <span class="flame">🔥</span>
+          <div class="streakNum"><b id="streakN">0</b><small id="streakLbl">day streak</small></div>
+        </div>
+        <div class="streakBest"><span id="bestLbl">Best</span> <b id="bestStreakN">0</b></div>
+      </div>
+      <div class="week" id="homeWeek"></div>
+      <div class="heroLvl">
+        <div class="row"><span><span id="lvlLbl">Level</span> <b id="lvN">1</b></span><span><b id="xpN">0</b> / <span id="xpNext">200</span> XP</span></div>
+        <div class="track"><i id="xpBar"></i></div>
+      </div>
+      <div class="heroGoal">
+        <span id="homeGoalLbl">Daily goal</span>
+        <div class="goalDots" id="homeGoalDots"></div>
+        <b><span id="hGoalNow">0</span>/<span id="hGoalMax">3</span></b>
+      </div>
     </div>
 
     <div class="scroll">
@@ -912,7 +971,7 @@
     <div class="recogprog" id="writeProg" style="margin-top:4px"></div>
     <div class="meanword">
       <p class="eyebrow" style="margin:0 0 10px">This is the meaning — what is the word?</p>
-      <div class="wmean" id="writeMean" data-noloc></div>
+      <div class="wmean" id="writeMean" dir="auto" data-noloc></div>
       <div class="wletters" id="writeLetters"></div>
       <p class="msent" id="writeSent" data-noloc></p>
       <button class="sentbtn" id="writeSentBtn" onclick="writeShowSent()">💡 sentence hint</button>
@@ -990,13 +1049,25 @@
   <!-- STATS -->
   <section id="stats" class="screen">
     <div class="backrow"><div class="bk" onclick="go('home')">‹</div><h2>Stats</h2></div>
-    <div class="grid2" style="margin-top:8px">
-      <div class="mcard"><div class="k">Streak</div><div class="v spark-text" id="stStreak">0</div></div>
+    <div class="statHero">
+      <span class="flameBig">🔥</span>
+      <div class="streakBig"><b id="stStreak">0</b><span id="stStreakLbl">day streak</span></div>
+      <div class="streakBest"><span id="stBestLbl">Best</span> <b id="stBestStreak">0</b></div>
+      <div class="week" id="stWeek"></div>
+    </div>
+    <div class="statCard">
+      <div class="row"><span><span id="stLvlLbl">Level</span> <b id="stLvl">1</b></span><span><b id="stXp">0</b> XP</span></div>
+      <div class="track"><i id="stXpBar"></i></div>
+    </div>
+    <div class="chartCard">
+      <div class="chHead"><span id="stChartLbl">Last 7 days</span><b id="stChartTotal">0 XP</b></div>
+      <div class="chart" id="stChart"></div>
+    </div>
+    <div class="grid2" style="margin-top:11px">
       <div class="mcard"><div class="k">Best %</div><div class="v" id="stBest">0</div></div>
       <div class="mcard"><div class="k">Rounds</div><div class="v" id="stRuns">0</div></div>
-      <div class="mcard"><div class="k">Level</div><div class="v" id="stLvl">1</div></div>
       <div class="mcard"><div class="k">Average %</div><div class="v" id="stAvg">0</div></div>
-      <div class="mcard"><div class="k">Total XP</div><div class="v" id="stXp">0</div></div>
+      <div class="mcard"><div class="k">Total XP</div><div class="v" id="stXp2">0</div></div>
     </div>
     <div class="dprog" id="stDict" style="cursor:pointer" onclick="go('dict')"></div>
     <div class="cta" style="margin-top:auto"><button class="btn primary" onclick="go('home')">Close</button></div>
@@ -1016,13 +1087,13 @@
     <div class="setrow">Haptics <div class="sw" id="swHaptic" onclick="toggleHaptic()"><i></i></div></div>
     <div class="setrow">Sound <div class="sw" id="swSound" onclick="toggleSound()"><i></i></div></div>
     <div class="setrow">Show meanings <div class="sw" id="swMean" onclick="toggleMean()"><i></i></div></div>
-    <div class="setrow" onclick="cycleLang()" style="cursor:pointer">Language <span class="faint"><span id="setLang">English</span> ›</span></div>
+    <div class="setrow" onclick="openCourseSetup()" style="cursor:pointer"><span id="setLangLabel">Language &amp; course</span> <span class="faint"><span id="setLang">English</span> · <span id="setCourse">—</span> ›</span></div>
     <div class="setrow" onclick="cycleGoal()" style="cursor:pointer">Your goal <span class="faint"><span id="setGoal">—</span> ›</span></div>
     <div class="setrow" onclick="go('dict')" style="cursor:pointer">Dictionary & progress <span class="faint">›</span></div>
     <div class="setrow" onclick="go('badges')" style="cursor:pointer">My badges <span class="faint"><span id="setBadgeN"></span> ›</span></div>
     <div class="setrow" onclick="go('stats')" style="cursor:pointer">My stats <span class="faint">›</span></div>
     <div class="setrow" onclick="resetAll()" style="cursor:pointer;color:var(--miss)">Reset all data <span class="faint">›</span></div>
-    <div style="text-align:center;color:var(--ink3);font-size:12px;margin-top:20px">Yol · çevrimdışı çalışır · v2</div>
+    <div style="text-align:center;color:var(--ink3);font-size:12px;margin-top:20px">Yol · works offline · v2</div>
     <div class="cta" style="margin-top:auto"><button class="btn primary" onclick="go('home')">Close</button></div>
   </section>
 
@@ -1141,7 +1212,8 @@ const W=s=>s.trim().split("\n").map(l=>{
   return {w, tr:(tr||"").trim(), d:(d||"").trim(), s:(sen||"").trim(), z:+(z||2)};
 });
 const PACKS = {
-  core: { emo:"🗣", name:"Everyday English", desc:"The words you meet every day", nameTr:"Günlük İngilizce", descTr:"Her gün karşına çıkan kelimeler", free:true, price:29, src:"NGSL", words:W(`
+  cefr: { emo:"🛤️", name:"English A1–C1", desc:"CEFR path · A1 to C1, step by step", nameTr:"İngilizce A1–C1", descTr:"CEFR yolu · A1'den C1'e adım adım", nameAr:"الإنجليزية A1–C1", descAr:"مسار CEFR · من A1 إلى C1", free:true, price:0, src:"CEFR-J", words:[] },
+  core: { emo:"🗣", name:"Everyday English", desc:"The words you meet every day", nameTr:"Günlük İngilizce", descTr:"Her gün karşına çıkan kelimeler", nameAr:"الإنجليزية اليومية", descAr:"كلمات تلقاها كل يوم", free:true, price:29, src:"NGSL", words:W(`
 ability=yetenek, beceri|the power or skill to do something|She has a rare ability to calm a nervous crowd.|1
 achieve=başarmak, elde etmek|to succeed in reaching a goal after effort|They achieved more in one year than anyone expected.|1
 afford=parası yetmek|to have enough money or time for something|We cannot afford a second car on one salary.|1
@@ -1166,8 +1238,8 @@ suggest=önermek|to put forward an idea for others to consider|I suggest we meet
 tired=yorgun|needing rest or sleep|After the long drive everyone was too tired to cook.|1
 useful=faydalı, işe yarar|helping you do something more easily|A second charger is surprisingly useful when travelling.|1
 weather=hava durumu|the state of the air, such as rain or sun|The weather turned cold the week the festival began.|1`) },
-  mix: { emo:"⚡", name:"Spark Mix", desc:"A little of everything", nameTr:"Karışık", descTr:"Hepsinden biraz", free:true, price:29, words:[] }, // filled below
-  academic: { emo:"🎓", name:"Academic Core", desc:"Coxhead's Academic Word List", nameTr:"Akademik Çekirdek", descTr:"Coxhead Akademik Kelime Listesi", free:false, price:39, src:"AWL", words:W(`
+  mix: { emo:"⚡", name:"Spark Mix", desc:"A little of everything", nameTr:"Karışık", descTr:"Hepsinden biraz", nameAr:"مزيج سبارك", descAr:"قليل من كل شيء", free:true, price:29, words:[] }, // filled below
+  academic: { emo:"🎓", name:"Academic Core", desc:"Coxhead's Academic Word List", nameTr:"Akademik Çekirdek", descTr:"Coxhead Akademik Kelime Listesi", nameAr:"الأساس الأكاديمي", descAr:"قائمة كوكسهد الأكاديمية", free:false, price:39, src:"AWL", words:W(`
 analyse=incelemek, çözümlemek|to study something closely to understand its parts|Researchers analysed ten years of rainfall data.|1
 approach=yaklaşım; yaklaşmak|a particular way of dealing with a problem|Her approach to teaching grammar is unusually practical.|1
 assume=varsaymak|to accept something as true without proof|Do not assume the reader knows your abbreviations.|1
@@ -1192,7 +1264,7 @@ similar=benzer|almost the same but not identical|The two dialects are similar en
 structure=yapı|the way parts are arranged to form a whole|The essay has a clear structure and an unclear argument.|1
 theory=kuram, teori|a set of ideas that explains something|A theory survives only as long as the evidence allows.|1
 vary=değişmek, farklılık göstermek|to be different in different cases|Prices vary considerably between the two regions.|1`) },
-  exam:{ emo:"📚", name:"IELTS & TOEFL", desc:"New Academic Word List", nameTr:"IELTS & TOEFL", descTr:"Yeni Akademik Kelime Listesi", free:false, price:39, src:"NAWL", words:W(`
+  exam:{ emo:"📚", name:"IELTS & TOEFL", desc:"New Academic Word List", nameTr:"IELTS & TOEFL", descTr:"Yeni Akademik Kelime Listesi", nameAr:"آيلتس وتوفل", descAr:"قائمة الكلمات الأكاديمية الجديدة", free:false, price:39, src:"NAWL", words:W(`
 accumulate=biriktirmek|to collect a growing amount over time|Dust accumulates fast in an empty house.|2
 ambiguous=belirsiz, iki anlamlı|open to more than one interpretation|The wording of clause four is dangerously ambiguous.|3
 coherent=tutarlı|clear and logically connected|A coherent argument links every claim to evidence.|2
@@ -1258,7 +1330,7 @@ function emo(o){
    ~300KB JSON'u LS'e kopyalamak kotayı şişirir, SW zaten aynı garantiyi veriyor.
    Yukarıdaki inline listeler yalnızca fetch sonuçlanana kadarki ilk milisaniyeler ve
    SW'siz uç durumlar için anlık fallback olarak kalır. */
-const PACK_URLS={core:"packs/core.json", academic:"packs/academic.json", exam:"packs/exam.json"};
+const PACK_URLS={cefr:"packs/cefr.json", core:"packs/core.json", academic:"packs/academic.json", exam:"packs/exam.json"};
 async function loadPacks(){
   const keys=Object.keys(PACK_URLS);
   const res=await Promise.allSettled(keys.map(k=>fetch(PACK_URLS[k]).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })));
@@ -1266,7 +1338,7 @@ async function loadPacks(){
   res.forEach((r,i)=>{
     if(r.status==="fulfilled" && Array.isArray(r.value) && r.value.length){ PACKS[keys[i]].words=r.value; any=true; }
   });
-  if(any){ applyMeaningLang(); rebuildMix(); refreshHome(); if($("#dict").classList.contains("on")) renderDict(); if($("#path").classList.contains("on") && typeof renderPath==="function") renderPath(); } // kart sayıları + sözlük + yol tazelensin
+  if(any){ applyMeaningLang(); rebuildMix(); refreshHome(); if(typeof renderPacks==="function") renderPacks(); if($("#dict").classList.contains("on")) renderDict(); if($("#path").classList.contains("on") && typeof renderPath==="function") renderPath(); } // kart sayıları + sözlük + yol tazelensin
 }
 /* mix'i paketler yüklenince yeniden üret: SABİT tohumlu deterministik seçim.
    Günlük Kelimşek mix'ten dağıttığı için liste her cihazda AYNI olmalı —
@@ -1299,16 +1371,27 @@ let S = {
   pro:LS.get("pro",false), owned:LS.get("owned",[]),
   sound:LS.get("sound",true), showMean:LS.get("showMean",null), // null = pakete göre otomatik
   goal:LS.get("goal",null), examRuns:LS.get("examRuns",0), lang:null, // v7: hedef sınav + deneme sayacı
+  native:LS.get("native",null), course:LS.get("course",null), // çoklu dil: konuşulan dil → öğrenilen kurs
+  hist:LS.get("hist",{}), bestStreak:LS.get("bestStreak",0), // günlük XP geçmişi + en iyi seri
 };
 if(!Array.isArray(S.owned)) S.owned=[];
-function save(){ ["xp","streak","best","runs","scoreSum","lastDay","dailyDate","daily","dailyDone","dailyPct","wordsSeen","dailyRuns","haptic","seenOnb","pro","owned","sound","showMean","goal","examRuns","lang"].forEach(k=>LS.set(k,S[k])); }
+function save(){ ["xp","streak","best","runs","scoreSum","lastDay","dailyDate","daily","dailyDone","dailyPct","wordsSeen","dailyRuns","haptic","seenOnb","pro","owned","sound","showMean","goal","examRuns","lang","native","course","hist","bestStreak"].forEach(k=>LS.set(k,S[k])); }
 /* v7: hedef sınav (smsk_goal) — günlük tur hedefi hedefe göre: sınav=3, merak=1 */
 const GOALS={
   ielts:  {e:"\ud83c\uddec\ud83c\udde7", name:"IELTS",   chip:"IELTS \u00b7 academic vocabulary", chipTr:"IELTS \u00b7 akademik kelime", goal:3, pack:"exam"},
   toefl:  {e:"\ud83c\udf93", name:"TOEFL",   chip:"TOEFL \u00b7 academic vocabulary", chipTr:"TOEFL \u00b7 akademik kelime", goal:3, pack:"exam"},
   study:  {e:"\ud83d\udcda", name:"University", nameTr:"Üniversite", chip:"academic reading & writing", chipTr:"akademik okuma & yazma", goal:3, pack:"academic"},
-  daily:  {e:"\u26a1", name:"Everyday", nameTr:"Günlük", chip:"everyday English", chipTr:"günlük İngilizce", goal:1, pack:"core"},
+  daily:  {e:"\u26a1", name:"Everyday", nameTr:"Günlük", chip:"everyday English", chipTr:"günlük İngilizce", goal:1, pack:"cefr"},
 };
+/* Çoklu dil / kurs seçimi — Duolingo mantığı: konuştuğun dil → öğrenebileceğin diller. */
+const COURSE_LANGS={
+  en:{name:"English",flag:"🇬🇧",native:"English",ar:"الإنجليزية",tr:"İngilizce"},
+  ar:{name:"Arabic", flag:"🇸🇦",native:"العربية",ar:"العربية",  tr:"Arapça"},
+  tr:{name:"Turkish",flag:"🇹🇷",native:"Türkçe", ar:"التركية", tr:"Türkçe"},
+};
+const COURSE_OFFER={ ar:["en"], tr:["en"], en:[] };          // şu an içeriği hazır kurslar
+const COURSE_SOON ={ ar:["tr"], tr:["ar"], en:["ar","tr"] }; // vitrinde "yakında" görünenler
+function courseName(k){ const c=COURSE_LANGS[k]||{}; return S.lang==="ar"?(c.ar||c.name):S.lang==="tr"?(c.tr||c.name):(c.name||k); }
 function goalMax(){ return (GOALS[S.goal]||{}).goal||3; }
 function setGoal(g,onb){
   S.goal=g;
@@ -1353,16 +1436,16 @@ const I18N_TR={
  "Haptics":"Titreşim","Sound":"Ses","Show meanings":"Anlamları göster","Language":"Dil","Your goal":"Hedefin","Dictionary & progress":"Sözlük & ilerleme",
  "My badges":"Rozetlerim","My stats":"İstatistiklerim","Reset all data":"Verileri sıfırla",
  "Recall the Order":"Sırayı Hatırla","Was It There?":"Tanıdın mı?","Pick the Meaning":"Anlamı Seç",
- "Type It Out":"Yaz Bakalım","Beat the Clock":"Zamana Karşı","Mock Test":"Mini Deneme","Daily Spark":"Günlük Kıvılcım",
- "Rebuild the sequence":"Gördüğün sırayla diz","Swipe seen / not seen":"Vardı / yoktu seç",
- "Four options, one right":"4 şıktan anlamı bul","Meaning in, word out":"Anlamdan kelimeyi yaz",
+ "Type It Out":"Yaz Bakalım","Beat the Clock":"اضغط في الوقت","Mock Test":"Mini Deneme","Daily Spark":"Günlük Kıvılcım",
+ "Rebuild the sequence":"Gördüğün sırayla diz","Swipe seen / not seen":"اسحب: رأيت / لم أرَ",
+ "Four options, one right":"4 şıktan anlamı bul","Meaning in, word out":"المعنى أولًا، ثم اكتب الكلمة",
  "How many in 60 seconds?":"60 sn'de kaç doğru?",
  "Academic band vocabulary":"Akademik band kelimeleri","Academic reading & writing":"Akademik okuma ve yazma","The Academic Word List":"Akademik Kelime Listesi",
  "ORDER":"SIRA","RECOGNITION":"TANIMA","MEANING":"ANLAM","TYPING":"YAZMA","BEAT THE CLOCK":"ZAMANA KARŞI","MOCK TEST":"MİNİ DENEME",
- "Seen":"Vardı","New":"Yoktu","Learning":"Çalışılıyor","Weak":"Zayıf","Learned":"Öğrenildi",
- "✓ Seen":"✓ Vardı","✗ New":"✗ Yoktu","Free":"Ücretsiz","Unlocked":"Açık","Start":"Başla","Play ⚡":"Oyna ⚡",
+ "Seen":"رأيت","New":"Yoktu","Learning":"Çalışılıyor","Weak":"Zayıf","Learned":"Öğrenildi",
+ "✓ Seen":"✓ رأيت","✗ New":"✗ جديد","Free":"Ücretsiz","Unlocked":"Açık","Start":"Başla","Play ⚡":"Oyna ⚡",
  "🎯 Your goal":"🎯 Hedefin","🔒 Your goal":"🔒 Hedefin","🔒 Locked":"🔒 Kilitli","No results":"Sonuç yok",
- "Everyday English":"Günlük İngilizce","Academic Core":"Akademik Çekirdek","Spark Mix":"Karışık",
+ "Everyday English":"Günlük İngilizce","Academic Core":"Akademik Çekirdek","Spark Mix":"مزيج سبارك",
  "IELTS & TOEFL":"IELTS & TOEFL","Weak Words":"Zayıf Kelimeler","Starred":"Favorilerim",
  "New badge!":"Yeni Rozet!","tap to continue":"dokun → devam","Duel!":"Düello!","Pack":"Paket",
  "Choose how to unlock this pack:":"Bu paketi açmak için birini seç:",
@@ -1377,18 +1460,27 @@ const I18N_TR={
  "What are you working towards?":"Hangi hedefe çalışıyorsun?",
  "University study":"Üniversite","Just everyday English":"Sadece günlük İngilizce",
  "Academic band verbs":"Akademik kelime","No exam, just fluency":"Sınavsız, keyfine",
- "Yol · works offline · v2":"Yol · çevrimdışı çalışır · v2",
+ "Yol · works offline · v2":"Yol · يعمل دون اتصال · v2",
 };
+const I18N_AR={"Continue":"متابعة","Skip":"تخطٍ","Start":"ابدأ","Start ⚡":"ابدأ ⚡","Again":"مرة أخرى","Again ⚡":"مرة أخرى ⚡","Home":"الرئيسية","Share":"مشاركة","Duel":"مبارزة","Rematch":"مباراة إعادة","Close":"إغلاق","Show more":"عرض المزيد","Undo":"تراجع","Not now":"ليس الآن","Later":"لاحقًا","Accept ⚡":"قبول ⚡","Share 📤":"مشاركة 📤","Duel ⚔️":"مبارزة ⚔️","Rematch ⚔️":"مباراة إعادة ⚔️","STREAK":"سلسلة","Streak":"سلسلة","Level":"المستوى","Mode":"الوضع","Mock test":"اختبار تجريبي","Word pack":"حزمة كلمات","Difficulty":"الصعوبة","All":"الكل","Basic":"مبتدئ","Mid":"متوسط","Advanced":"متقدم","Words per round":"كلمات لكل جولة","Speed":"السرعة","Easy":"سهل","Normal":"عادي","Lightning":"برق","Stats":"الإحصائيات","Badges":"الشارات","Settings":"الإعدادات","Dictionary":"القاموس","📖 Dictionary":"📖 القاموس","Best %":"أفضل %","Rounds":"الجولات","Average %":"المتوسط %","Total XP":"إجمالي XP","Haptics":"الاهتزاز","Sound":"الصوت","Show meanings":"إظهار المعاني","Language":"اللغة","Your goal":"هدفك","Dictionary & progress":"القاموس والتقدم","My badges":"شاراتي","My stats":"إحصائياتي","Reset all data":"إعادة تعيين جميع البيانات","Recall the Order":"تذكّر الترتيب","Was It There?":"هل كان موجودًا؟","Pick the Meaning":"اختر المعنى","Type It Out":"اكتبها","Beat the Clock":"اضغط في الوقت","Mock Test":"اختبار تجريبي","Daily Spark":"شرارة يومية","Rebuild the sequence":"أعد ترتيب التسلسل","Swipe seen / not seen":"اسحب: رأيت / لم أرَ","Four options, one right":"أربعة خيارات، واحد صحيح","Meaning in, word out":"المعنى أولًا، ثم اكتب الكلمة","How many in 60 seconds?":"كم كلمة في 60 ثانية؟","Academic band vocabulary":"مفردات نطاق أكاديمي","Academic reading & writing":"قراءة وكتابة أكاديمية","The Academic Word List":"قائمة الكلمات الأكاديمية","ORDER":"الترتيب","RECOGNITION":"التعرف","MEANING":"المعنى","TYPING":"الكتابة","BEAT THE CLOCK":"اسبق الوقت","MOCK TEST":"اختبار تجريبي","Seen":"رأيت","New":"جديد","Learning":"قيد التعلم","Weak":"ضعيف","Learned":"متعلم","✓ Seen":"✓ رأيت","✗ New":"✗ جديد","Free":"مجاني","Unlocked":"مفتوح","Play ⚡":"العب ⚡","🎯 Your goal":"🎯 هدفك","🔒 Your goal":"🔒 هدفك","🔒 Locked":"🔒 مقفل","No results":"لا توجد نتائج","Everyday English":"الإنجليزية اليومية","Academic Core":"الأساس الأكاديمي","Spark Mix":"مزيج سبارك","IELTS & TOEFL":"آيلتس وتوفل","Weak Words":"كلمات ضعيفة","Starred":"المفضلة","New badge!":"شارة جديدة!","tap to continue":"انقر للمتابعة","Duel!":"مبارزة!","Pack":"حزمة","Choose how to unlock this pack:":"اختر كيف تريد فتح هذه الحزمة:","Watch an ad":"شاهد إعلانًا","Buy this pack":"اشترِ هذه الحزمة","Yol Pro":"Yol Pro","Which is the meaning?":"ما المعنى الصحيح؟","This is the meaning — what is the word?":"هذا هو المعنى — ما الكلمة؟","💡 sentence hint":"💡 تلميح في جملة","type the word…":"اكتب الكلمة…","search word or meaning…":"ابحث عن كلمة أو معنى…","Vocabulary at spark speed":"مفردات بسرعة الوميض","Remember what you saw":"تذكّر ما رأيت","Build a streak, beat a friend":"بنِ سلسلة يومية وتحدَّ صديقًا","What are you working towards?":"ما الذي تسعى إليه؟","University study":"دراسة جامعية","Just everyday English":"إنجليزية الحياة اليومية فقط","Academic band verbs":"أفعال المستوى الأكاديمي","No exam, just fluency":"بلا امتحان، الطلاقة فقط","Yol · works offline · v2":"Yol · يعمل دون اتصال · v2"};
+
 function detectLang(){
-  // Yalnızca kullanıcı Ayarlar'dan açıkça seçtiyse o dil; yoksa İngilizce.
-  // (Eski sürümlerde cihaz dilinden otomatik "tr" kaydediliyordu — o yüzden ayrı anahtar.)
-  const chosen=LS.get("langUser",null); if(chosen) return chosen;
+  // Konuşulan dil (native) açıkça seçildiyse o. Yoksa cihaz diline bak.
+  const chosen=LS.get("native",null)||LS.get("langUser",null); if(chosen) return chosen;
+  const nav=(navigator.language||"en").toLowerCase();
+  if(nav.startsWith("ar")) return "ar";
+  if(nav.startsWith("tr")) return "tr";
   return "en";
 }
 S.lang=detectLang();
-function tx(t){ const k=t.trim(); if(!k) return t; const v=I18N_TR[k]; return v?t.replace(k,v):t; }
+if(!S.native) S.native=S.lang;
+if(!S.course) S.course=(COURSE_OFFER[S.native]||[])[0]||null;
+if(!S.bestStreak) S.bestStreak=S.streak||0;
+if(!S.hist||typeof S.hist!=="object") S.hist={};
+document.documentElement.dir="ltr";
+function tx(t){ const dict=S.lang==="ar"?I18N_AR:S.lang==="tr"?I18N_TR:null; if(!dict) return t; const k=t.trim(); if(!k) return t; const v=dict[k]; return v?t.replace(k,v):t; }
 function locNode(root){
-  if(S.lang!=="tr") return;
+  if(S.lang==="en") return;
   const wk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
     if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
     for(let e=n.parentElement;e;e=e.parentElement){
@@ -1415,19 +1507,33 @@ const I18N_HTML_TR={
   "#write .meanword .eyebrow":"Anlamı bu — kelime ne?",
   "[data-i18n=goalchip]":"Bugünkü hedef <b><span id=\"goalNow\">0</span>/<span id=\"goalMax\">3</span></b> tur",
 };
+const I18N_HTML_AR={
+  "#recall .rhead h2":"تذكّر الترتيب",
+  "#recall .rhead p":"اضغط حسب <b>الترتيب</b> الذي رأيته",
+  "#recog .recogword p.faint":"اسحب يمينًا = <b>نعم</b> · يسارًا = <b>لا</b>",
+  "#mean .meanword p":"ما هو <b class=\"muted\">معنى</b> هذه الكلمة؟",
+  "#time .meanword p":"ما هو المعنى؟ <b class=\"muted\">صحيح +1ث · خطأ −2ث</b>",
+  "#write .meanword .eyebrow":"هذا هو المعنى — ما الكلمة؟",
+  "[data-i18n=goalchip]":"هدف اليوم <b><span id=\"goalNow\">0</span>/<span id=\"goalMax\">3</span></b> جولات",
+};
 function applyLang(){
   document.documentElement.lang=S.lang;
   applyMeaningLang();
-  if(S.lang==="tr"){
-    for(const sel in I18N_HTML_TR){ const el=document.querySelector(sel); if(el) el.innerHTML=I18N_HTML_TR[sel]; }
-  }
+  const htmlDict=S.lang==="ar"?I18N_HTML_AR:S.lang==="tr"?I18N_HTML_TR:null;
+  if(htmlDict){ for(const sel in htmlDict){ const el=document.querySelector(sel); if(el) el.innerHTML=htmlDict[sel]; } }
   locNode(document.querySelector(".app"));
 }
 /* Kelime anlamı dile göre: o.m her zaman AKTİF dilin karşılığı olur.
    Böylece .m kullanan 30+ çağrı noktası (şıklar, sözlük, yazma modu) dokunulmadan çalışır. */
 function applyMeaningLang(){
-  const pick=o=>{ const tr=o.tr||"", d=o.d||""; return S.lang==="tr" ? (tr||d) : (d||tr); };
+  const pick=o=>{
+    const tr=o.tr||"", ar=o.ar||"", d=o.d||"";
+    if(S.lang==="ar") return ar||d||tr;
+    if(S.lang==="tr") return tr||d||ar;
+    return d||tr||ar;
+  };
   Object.keys(PACKS).forEach(k=>{ (PACKS[k].words||[]).forEach(o=>{ o.m=pick(o); }); });
+  if(document.body) document.body.classList.toggle("mean-ar", S.lang==="ar");
   applyPackLabels();
 }
 /* Paket adı/açıklaması da dile göre çözülür — kart metni tek metin düğümü olduğu için
@@ -1436,18 +1542,22 @@ function applyPackLabels(){
   Object.keys(PACKS).forEach(k=>{
     const p=PACKS[k];
     if(p.nameEn===undefined){ p.nameEn=p.name; p.descEn=p.desc; }
-    p.name = (S.lang==="tr" && p.nameTr) ? p.nameTr : p.nameEn;
-    p.desc = (S.lang==="tr" && p.descTr) ? p.descTr : p.descEn;
+    if(p.nameAr===undefined){ p.nameAr=p.nameEn; p.descAr=p.descEn; }
+    p.name = (S.lang==="ar" && p.nameAr) ? p.nameAr : (S.lang==="tr" && p.nameTr) ? p.nameTr : p.nameEn;
+    p.desc = (S.lang==="ar" && p.descAr) ? p.descAr : (S.lang==="tr" && p.descTr) ? p.descTr : p.descEn;
   });
 }
 function setLang(l){
-  S.lang=l; LS.set("lang",l); LS.set("langUser",l);
+  S.lang=l; S.native=l;
+  if(!(COURSE_OFFER[l]||[]).includes(S.course)) S.course=(COURSE_OFFER[l]||[])[0]||null;
+  LS.set("lang",l); LS.set("langUser",l); LS.set("native",l); LS.set("course",S.course);
+  save();
   applyMeaningLang();
   location.reload(); // en temiz yol: tüm ekranlar kaynak dilden yeniden basılır
 }
-function cycleLang(){ setLang(S.lang==="en"?"tr":"en"); }
+function cycleLang(){ setLang(S.lang==="en"?"tr":S.lang==="tr"?"ar":"en"); }
 new MutationObserver(ms=>{
-  if(S.lang!=="tr") return;
+  if(S.lang==="en") return;
   ms.forEach(m=>m.addedNodes.forEach(n=>{
     if(n.nodeType===1) locNode(n); else if(n.nodeType===3) { const v=tx(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v; }
   }));
@@ -1581,6 +1691,8 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=(rng()*(i+
 function buzz(p){ if(S.haptic){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}} }
 function today(){ return new Date().toISOString().slice(0,10); }
 function yesterdayOf(d){ const t=new Date(d+"T00:00:00Z"); t.setUTCDate(t.getUTCDate()-1); return t.toISOString().slice(0,10); }
+function shiftDay(d,n){ const t=new Date(d+"T00:00:00Z"); t.setUTCDate(t.getUTCDate()+n); return t.toISOString().slice(0,10); }
+function recordDay(xp){ const t=today(); if(!S.hist||typeof S.hist!=="object") S.hist={}; const h=S.hist[t]||{xp:0,rounds:0}; h.xp=(h.xp||0)+Math.max(0,xp||0); h.rounds=(h.rounds||0)+1; S.hist[t]=h; save(); }
 function pivot(w){ const i=Math.max(0,Math.floor((w.length-1)/2)); return w.slice(0,i)+'<span class="piv">'+w[i]+'</span>'+w.slice(i+1); }
 let countUpT=null;
 function countUp(el,to){ if(countUpT){clearInterval(countUpT);countUpT=null;} el.classList.remove("done"); let v=0; const step=Math.max(1,Math.ceil(to/22)); countUpT=setInterval(()=>{ v+=step; if(v>=to){v=to;clearInterval(countUpT);countUpT=null; if(!RM){void el.offsetWidth; el.classList.add("done");}} el.textContent=v+"%"; },26); }
@@ -1824,11 +1936,53 @@ $("#segSpeed").addEventListener("click",e=>{ if(e.target.dataset.ms){ speed=+e.t
 $("#segDiff").addEventListener("click",e=>{ if(e.target.dataset.z!==undefined){ diff=+e.target.dataset.z; segSel("#segDiff",e.target); buzz(6);} });
 function segSel(w,el){ $$(w+" button").forEach(b=>b.classList.remove("sel")); el.classList.add("sel"); }
 
+const WD_LETTERS={
+  en:["S","M","T","W","T","F","S"],
+  tr:["P","P","S","Ç","P","C","C"],
+  ar:["ح","ن","ث","ر","خ","ج","س"]
+};
+function last7Cells(){
+  const t=today(), wd=WD_LETTERS[S.lang]||WD_LETTERS.en, out=[];
+  for(let i=6;i>=0;i--){
+    const d=shiftDay(t,-i), rec=(S.hist&&S.hist[d])||{}, dt=new Date(d+"T00:00:00Z");
+    out.push({d, on:(rec.rounds||0)>0, today:d===t, lbl:wd[dt.getUTCDay()]});
+  }
+  return out;
+}
+function weekCells(){
+  const t=today(), wd=WD_LETTERS[S.lang]||WD_LETTERS.en;
+  const dow=new Date(t+"T00:00:00Z").getUTCDay();
+  const start=S.lang==="ar"?dow:(dow+6)%7; // ar: Pazar başlangıç, diğerleri: Pazartesi
+  const out=[];
+  for(let i=0;i<7;i++){
+    const d=shiftDay(t,start*-1+i), rec=(S.hist&&S.hist[d])||{}, dt=new Date(d+"T00:00:00Z");
+    out.push({d, on:(rec.rounds||0)>0, today:d===t, lbl:wd[dt.getUTCDay()]});
+  }
+  return out;
+}
+function renderWeek(el){
+  if(!el) return;
+  el.innerHTML=weekCells().map(c=>`<div class="wd ${c.on?'on':''} ${c.today?'today':''}"><span>${c.lbl}</span><i>${c.on?'✓':''}</i></div>`).join("");
+}
+function renderHomeHero(){
+  const st=effStreak(), set=(id,v)=>{const e=$(id); if(e) e.textContent=v;};
+  set("#streakN",st); set("#bestStreakN",S.bestStreak||0);
+  set("#streakLbl", S.lang==="ar"?"يوم متتالي":S.lang==="tr"?"günlük seri":"day streak");
+  set("#bestLbl", S.lang==="ar"?"الأفضل":S.lang==="tr"?"En iyi":"Best");
+  set("#lvlLbl", S.lang==="ar"?"المستوى":S.lang==="tr"?"Seviye":"Level");
+  set("#homeGoalLbl", S.lang==="ar"?"هدف اليوم":S.lang==="tr"?"Günlük hedef":"Daily goal");
+  renderWeek($("#homeWeek"));
+  const mx=goalMax(), now=(S.dailyDate===today()?S.daily:0);
+  set("#hGoalNow",now); set("#hGoalMax",mx);
+  const gd=$("#homeGoalDots"); if(gd) gd.innerHTML=Array.from({length:mx},(_,i)=>`<i class="${i<now?'on':''}"></i>`).join("");
+}
+function renderChart(el){
+  if(!el) return;
+  const cells=last7Cells(), vals=cells.map(c=>((S.hist&&S.hist[c.d])||{}).xp||0), max=Math.max(1,...vals);
+  el.innerHTML=cells.map((c,i)=>{const v=vals[i], h=Math.max(6,Math.round(v/max*88)); return `<div class="bar ${v?'':'zero'}"><b>${v||''}</b><i style="height:${h}px"></i><span>${c.lbl}</span></div>`;}).join("");
+}
 function refreshHome(){
-  $("#streakN").textContent=effStreak();
-  $(".ring").classList.toggle("lit",effStreak()>0);
-  const arc=138, off=arc-(Math.min(S.daily,goalMax())/goalMax())*arc;
-  $("#ringArc").style.strokeDashoffset = (S.dailyDate===today()?off:arc);
+  renderHomeHero();
   const li=levelInfo();
   $("#lvN").textContent=li.lvl; $("#xpN").textContent=S.xp; $("#xpNext").textContent=li.next;
   $("#xpBar").style.width=(li.inLvl/li.per*100)+"%";
@@ -1842,20 +1996,21 @@ function refreshHome(){
 function renderExamCard(){
   const el=$("#examCard"); if(!el) return;
   el.innerHTML=`<span class="emo">${YI.paper}</span>
-    <span class="t"><b>Mock Test</b><div class="d">${S.lang==="tr"?"20 soru · anlam + tanıma + yazma":"20 questions · meaning + recognition + typing"} · ${PACKS[pack].name}</div></span>
+    <span class="t"><b>Mock Test</b><div class="d">${S.lang==="ar"?"20 سؤالًا · معنى + تعرف + كتابة":S.lang==="tr"?"20 soru · anlam + tanıma + yazma":"20 questions · meaning + recognition + typing"} · ${PACKS[pack].name}</div></span>
     <span class="badge">Start</span>`;
 }
 /* günlük kelimşek kartı */
 const DAILY_MODE={order:"Order", recog:"Recognition", mean:"Meaning", write:"Typing", time:"Beat the Clock"};
 const DAILY_MODE_TR={order:"Sıralı", recog:"Tanıma", mean:"Anlam", write:"Yazma", time:"Zamana Karşı"};
-function dailyModeLabel(){ const m=dailyMode(); return (S.lang==="tr"?DAILY_MODE_TR:DAILY_MODE)[m]; }
+const DAILY_MODE_AR={order:"ترتيب", recog:"تعرف", mean:"معنى", write:"كتابة", time:"اضغط في الوقت"};
+function dailyModeLabel(){ const m=dailyMode(); return (S.lang==="ar"?DAILY_MODE_AR:S.lang==="tr"?DAILY_MODE_TR:DAILY_MODE)[m]; }
 function renderDaily(){
   const el=$("#dailyCard"); if(!el) return;
   const t=today(), dt=t.slice(8,10)+"."+t.slice(5,7);
   const played=(S.dailyDone===t);
   el.innerHTML=`<span class="emo">${YI.cal}</span>
-    <span class="t"><b>Daily Spark</b><div class="d">${dt} · ${dailyModeLabel()} · ${S.lang==="tr"?"herkese aynı deste":"same deck for everyone"}</div></span>
-    <span class="badge ${played?'done':''}">${played?('played ✓ '+(S.dailyPct||0)+'%'):(S.lang==="tr"?"Oyna":"Play")}</span>`;
+    <span class="t"><b>Daily Spark</b><div class="d">${dt} · ${dailyModeLabel()} · ${S.lang==="ar"?"نفس البطاقة للجميع":S.lang==="tr"?"herkese aynı deste":"same deck for everyone"}</div></span>
+    <span class="badge ${played?'done':''}">${played?((S.lang==="ar"?"لعبت ✓ ":S.lang==="tr"?"oynadın ✓ ":"played ✓ ")+(S.dailyPct||0)+'%'):(S.lang==="ar"?"العب":S.lang==="tr"?"Oyna":"Play")}</span>`;
 }
 
 /* ============ BAŞLA / FLASH ============ */
@@ -2053,7 +2208,7 @@ function recogAns(said,btn){
   srsTouch(item,correct); // v5: SRS (çeldiriciler de "görüldü" sayılır)
   recogRows.push({w:item.w, m:item.m, s:item.s, e:item.e, p:item.p, c:correct, a:item.was?"seen":"new"});
   // anlam flaşı — örnek cümle varsa altında gösterilir, süre ~900ms'e uzar
-  const rm=$("#recogMean"); rm.innerHTML=item.m+(item.s?'<div class="rs">'+item.s+'</div>':""); rm.className="rmean on "+(correct?"good":"bad");
+  const rm=$("#recogMean"); rm.innerHTML='<span dir="auto">'+item.m+'</span>'+(item.s?'<div class="rs">'+item.s+'</div>':""); rm.className="rmean on "+(correct?"good":"bad");
   if(correct) onCorrect(btn); else onWrong("recog");
   buzz(correct?9:[6,30]); recogIdx++;
   const sid=session;
@@ -2092,7 +2247,7 @@ function nextMean(){
   $("#meanProg").textContent=(meanIdx+1)+" / "+sequence.length;
   const qe=emo(q); $("#meanWord").innerHTML=pivot(q.w)+(qe?'<span class="wemo">'+qe+'</span>':"");
   const opts=shuffle(meanDistractors(q).concat([q.m]));
-  $("#meanOpts").innerHTML=opts.map((m,i)=>`<button class="mopt" data-o="${i}" onclick="meanAns(this)">${m}</button>`).join("");
+  $("#meanOpts").innerHTML=opts.map((m,i)=>`<button class="mopt" dir="auto" data-o="${i}" onclick="meanAns(this)">${m}</button>`).join("");
 }
 function meanAns(btn){
   if(meanLock) return; meanLock=true;
@@ -2207,7 +2362,7 @@ function nextTimeQ(){
   const q=sequence[timeIdx%sequence.length];
   const qe=emo(q); $("#timeWord").innerHTML=pivot(q.w)+(qe?'<span class="wemo">'+qe+'</span>':"");
   const opts=shuffle(meanDistractors(q).concat([q.m])); // seeded rng → aynı seed = aynı şıklar
-  $("#timeOpts").innerHTML=opts.map(m=>`<button class="mopt" onclick="timeAns(this)">${m}</button>`).join("");
+  $("#timeOpts").innerHTML=opts.map(m=>`<button class="mopt" dir="auto" onclick="timeAns(this)">${m}</button>`).join("");
 }
 function timeAns(btn){
   if(timeLock || timeLeft<=0) return; timeLock=true;
@@ -2267,7 +2422,7 @@ function nextExam(){
     $("#examKind").textContent="🧠 Pick the meaning";
     const qe=emo(q);
     $("#examQ").innerHTML='<span class="disp" style="font-size:min(9vw,36px);font-weight:700">'+pivot(q.w)+(qe?'<span class="wemo">'+qe+'</span>':"")+'</span>';
-    opts.innerHTML=shuffle(meanDistractors(q).concat([q.m])).map(m=>`<button class="mopt" onclick="examPick(this)">${m}</button>`).join("");
+    opts.innerHTML=shuffle(meanDistractors(q).concat([q.m])).map(m=>`<button class="mopt" dir="auto" onclick="examPick(this)">${m}</button>`).join("");
     wr.style.display="none";
   } else if(qt==="recog"){
     $("#examKind").textContent="🔍 Name the word";
@@ -2322,12 +2477,13 @@ function finish(g){
   const base = g.ok*10 + (pct>=80?25:0) + (pct===100?25:0);
   const gained = base + comboXP;
   S.xp+=gained; S.runs++; S.scoreSum+=pct;
+  recordDay(gained);
   if(pct>S.best) S.best=pct;
   const t=today();
   if(S.dailyDate!==t){ S.dailyDate=t; S.daily=0; }
   S.daily++;
   // Seri kuralı: yalnızca %80+ tur günü sayar; %80 altı streakyi ne artırır ne bozar (seriyi sadece kaçırılan GÜN bozar)
-  if(pct>=80 && S.lastDay!==t){ S.streak = (S.lastDay===yesterdayOf(t))? S.streak+1 : 1; S.lastDay=t; }
+  if(pct>=80 && S.lastDay!==t){ S.streak = (S.lastDay===yesterdayOf(t))? S.streak+1 : 1; S.lastDay=t; if(S.streak>(S.bestStreak||0)) S.bestStreak=S.streak; }
   if(runDaily){ S.dailyPct=(S.dailyDone===t)?Math.max(S.dailyPct||0,pct):pct; S.dailyDone=t; S.dailyRuns=(S.dailyRuns||0)+1; } // günün en iyi skoru tutulur
   if(g.exam) S.examRuns=(S.examRuns||0)+1; // v7
   S.wordsSeen=(S.wordsSeen||0)+(g.timed?g.rows.length:sequence.length); // v6: zamana karşı → cevaplanan kadar
@@ -2532,9 +2688,9 @@ async function share(){
 
 /* ============ v7: SÖZLÜK & İLERLEME 📖 ============
    Performans: 1080 kelimelik paket tek DOM'a basılmaz — 50'şer sayfalama ("Daha fazla"). */
-const DICT_PACKS=["core","academic","exam"];
-let dPk="core", dLimit=50, dQ="";
-function openDict(){ if(DICT_PACKS.indexOf(dPk)<0) dPk="core"; dLimit=50; renderDict(); }
+const DICT_PACKS=["cefr","core","academic","exam"];
+let dPk="cefr", dLimit=50, dQ="";
+function openDict(){ if(DICT_PACKS.indexOf(dPk)<0) dPk="cefr"; dLimit=50; renderDict(); }
 function dictPick(k){ dPk=k; dLimit=50; renderDict(); buzz(6); }
 function dictSearch(v){ dQ=trFold(v||""); dLimit=50; renderDictList(); }
 function dictMore(){ dLimit+=50; renderDictList(); buzz(6); }
@@ -2555,7 +2711,7 @@ function renderDictList(){
     return `<div class="drow" onclick="this.classList.toggle('open')">
       <div class="dt"><b>${e?e+" ":""}${o.w}</b><span class="stb ${st}">${statusLabel(st)}</span>
         <span class="fstar ${fav?'on':''}" onclick="event.stopPropagation();favTog('${dPk}','${o.w.replace(/'/g,"\\'")}');this.classList.toggle('on')">⭐</span></div>
-      <div class="dm">${o.m}</div>${o.s?`<div class="ds">${o.s}</div>`:""}
+      <div class="dm" dir="auto">${o.m}</div>${o.s?`<div class="ds">${o.s}</div>`:""}
     </div>`;
   }).join("") || '<div class="faint" style="text-align:center;padding:20px 0;font-size:13px">No results</div>';
   $("#dictMoreBtn").style.display = list.length>dLimit ? "" : "none";
@@ -2563,10 +2719,11 @@ function renderDictList(){
 
 /* ============ ONBOARDING ============ */
 const OB=[
-  {e:`<span class="obplane">${YI.plane}</span>`,h:"Language, one stop at a time",p:"Every unit is four stops: words, listening, sentences and a unit test. Ten minutes a day, offline.",hTr:"Dil, adım adım",pTr:"Her ünite dört durak: kelime, dinleme, cümle ve ünite testi. Günde on dakika, çevrimdışı."},
-  {e:YI.brain,h:"Words in use, not in lists",p:"Meet the word, type it, hear it, then fill it into a real sentence. Recognition turns into use.",hTr:"Liste değil, kullanım",pTr:"Kelimeyi tanı, yaz, duy, sonra gerçek bir cümlede yerleştir. Tanıma, kullanıma dönüşür."},
-  {e:YI.bolt,h:"Build a streak, beat a friend",p:"Keep your daily goal, collect XP, send a duel link. Progress is saved on your device.",hTr:"Seri yap, arkadaşını geç",pTr:"Günlük hedefini tut, XP topla, düello linki gönder. İlerleme cihazında saklanır."},
-  {e:YI.map,h:"What are you working towards?",p:"We will put the right pack up front and set your daily goal.",hTr:"Hangi hedefe çalışıyorsun?",pTr:"Sana uygun paketi öne çıkarıp günlük hedefini ayarlayalım.",goal:true}
+  {e:`<span class="obplane">${YI.plane}</span>`,h:"Language, one stop at a time",p:"Every unit is four stops: words, listening, sentences and a unit test. Ten minutes a day, offline.",hTr:"Dil, adım adım",pTr:"Her ünite dört durak: kelime, dinleme, cümle ve ünite testi. Günde on dakika, çevrimdışı.",hAr:"اللغة، محطة بعد محطة",pAr:"كل وحدة أربع محطات: كلمات، استماع، جمل واختبار وحدة. عشر دقائق يوميًا، دون اتصال."},
+  {e:YI.brain,h:"Words in use, not in lists",p:"Meet the word, type it, hear it, then fill it into a real sentence. Recognition turns into use.",hTr:"Liste değil, kullanım",pTr:"Kelimeyi tanı, yaz, duy, sonra gerçek bir cümlede yerleştir. Tanıma, kullanıma dönüşür.",hAr:"الكلمات في الاستخدام، لا في القوائم",pAr:"تعرّف على الكلمة، اكتبها، استمع إليها، ثم ضعها في جملة حقيقية. التحوّل من المعرفة إلى الاستخدام."},
+  {e:YI.bolt,h:"Build a streak, beat a friend",p:"Keep your daily goal, collect XP, send a duel link. Progress is saved on your device.",hTr:"Seri yap, arkadaşını geç",pTr:"Günlük hedefini tut, XP topla, düello linki gönder. İlerleme cihazında saklanır.",hAr:"ابنِ سلسلة، وتفوّق على صديق",pAr:"حافظ على هدفك اليومي، اجمع النقاط، وأرسل رابط تحدٍّ. يُحفظ تقدمك على جهازك."},
+  {e:YI.map,native:true,h:"Which language do you speak?",p:"We will show the courses you can take from your language.",hTr:"Hangi dili konuşuyorsun?",pTr:"Dilinden başlayabileceğin kursları göstereceğiz.",hAr:"ما هي لغتك؟",pAr:"سنعرض الدورات المتاحة من لغتك."},
+  {e:YI.map,course:true,h:"What do you want to learn?",p:"Courses available from your language.",hTr:"Ne öğrenmek istiyorsun?",pTr:"Dilinden başlayabileceğin kurslar.",hAr:"ماذا تريد أن تتعلم؟",pAr:"الدورات المتاحة من لغتك."}
 ];
 let obI=0, obDemoT=null;
 const OB_DEMO=["coherent","threshold","viable"];
@@ -2578,22 +2735,57 @@ function obDemoStart(){
   show();
   if(!RM) obDemoT=setInterval(show,720);
 }
+function obPick(en,tr,ar){ return S.lang==="ar"?(ar||en):S.lang==="tr"?(tr||en):en; }
+function obNativeOptions(){
+  return `<div class="goalopts">`+["ar","tr","en"].map(k=>{
+    const l=COURSE_LANGS[k];
+    return `<button class="opt" onclick="obNative('${k}')"><span class="oi" style="font-size:24px">${l.flag}</span><span class="ot"><b>${l.native||l.name}</b><span>${l.name}</span></span></button>`;
+  }).join("")+`</div>`;
+}
+function obCourseOptions(){
+  const avail=COURSE_OFFER[S.native]||[], soon=COURSE_SOON[S.native]||[];
+  let html=`<div class="goalopts">`;
+  html+=avail.map(k=>`<button class="opt" onclick="obCourse('${k}')"><span class="oi" style="font-size:24px">${COURSE_LANGS[k].flag}</span><span class="ot"><b>${courseName(k)}</b><span>${obPick("Available","Açık","متاح")}</span></span></button>`).join("");
+  html+=soon.map(k=>`<button class="opt" style="opacity:.55" onclick="obSoon('${k}')"><span class="oi" style="font-size:24px">${COURSE_LANGS[k].flag}</span><span class="ot"><b>${courseName(k)}</b><span>${obPick("Coming soon","Yakında","قريبًا")}</span></span></button>`).join("");
+  html+=`</div><div class="faint" id="obNote" style="margin-top:10px;min-height:18px"></div>`;
+  if(!avail.length) html+=`<button class="btn ghost" style="margin-top:8px" onclick="obBack()">${obPick("Change language","Dili değiştir","تغيير اللغة")}</button>`;
+  return html;
+}
 function renderOb(){
   const o=OB[obI];
-  const goalHtml = o.goal ? `<div class="goalopts">
-    <button class="opt" onclick="obGoal('ielts')"><span class="oi">${YI.paper}</span><span class="ot"><b>IELTS</b><span>Academic band vocabulary</span></span></button>
-    <button class="opt" onclick="obGoal('toefl')"><span class="oi">${YI.cap}</span><span class="ot"><b>TOEFL</b><span>Academic reading & writing</span></span></button>
-    <button class="opt" onclick="obGoal('study')"><span class="oi">${YI.books}</span><span class="ot"><b>University study</b><span>The Academic Word List</span></span></button>
-    <button class="opt" onclick="obGoal('daily')"><span class="oi">${YI.speech}</span><span class="ot"><b>Just everyday English</b><span>No exam, just fluency</span></span></button>
-  </div>` : "";
-  $("#obBody").innerHTML=`<div class="big">${o.e}</div><h1>${S.lang==="tr"&&o.hTr?o.hTr:o.h}</h1><p>${S.lang==="tr"&&o.pTr?o.pTr:o.p}</p>${o.demo?'<div class="obdemo" id="obDemo" data-noloc></div>':''}${goalHtml}`;
+  let extra = o.native ? obNativeOptions() : o.course ? obCourseOptions() : (o.demo?'<div class="obdemo" id="obDemo" data-noloc></div>':"");
+  if(S.seenOnb) extra+=`<button class="btn ghost" style="margin-top:12px" onclick="go('home')">${obPick("Cancel","Vazgeç","إلغاء")}</button>`;
+  $("#obBody").innerHTML=`<div class="big">${o.e||""}</div><h1>${obPick(o.h,o.hTr,o.hAr)}</h1><p>${obPick(o.p,o.pTr,o.pAr)}</p>${extra}`;
   $("#obDots").innerHTML=OB.map((_,i)=>`<i class="${i===obI?'on':''}"></i>`).join("");
-  $("#obBtn").textContent = obI===OB.length-1 ? "Skip" : "Continue"; // hedef adımı: seçim butonları asıl yol
-  if(o.demo) obDemoStart(); else if(obDemoT){ clearInterval(obDemoT); obDemoT=null; }
+  const btn=$("#obBtn");
+  btn.style.display=(o.native||o.course)?"none":"";
+  btn.textContent = obI===OB.length-1 ? "Skip" : "Continue";
+  if(obDemoT){ clearInterval(obDemoT); obDemoT=null; }
 }
 function obFinish(){ if(obDemoT){clearInterval(obDemoT);obDemoT=null;} S.seenOnb=true; save(); refreshHome(); go("home"); }
-function obGoal(g){ setGoal(g,true); buzz([8,30,8]); obFinish(); } // v7: hedef seç → paketi/vitrini + günlük hedefi ayarla
-function obNext(){ if(obI<OB.length-1){ obI++; renderOb(); buzz(6);} else obFinish(); }
+function obGoal(g){ setGoal(g,true); buzz([8,30,8]); obFinish(); }
+function obNext(){ if(OB[obI]&&(OB[obI].native||OB[obI].course)) return; if(obI<OB.length-1){ obI++; renderOb(); buzz(6);} else obFinish(); }
+function obNative(l){
+  S.native=l; S.lang=l;
+  LS.set("native",l); LS.set("langUser",l); LS.set("lang",l);
+  document.documentElement.lang=l;
+  save(); applyMeaningLang();
+  obI=OB.findIndex(o=>o.course);
+  renderOb(); buzz(6);
+}
+function obBack(){ obI=OB.findIndex(o=>o.native); renderOb(); buzz(6); }
+function obSoon(t){
+  const msg=obPick("This course is coming soon.","Bu kurs yakında geliyor.","سنضيف هذه الدورة قريبًا.");
+  const n=$("#obNote"); if(n) n.textContent=msg;
+  buzz(10);
+}
+function obCourse(t){
+  if(!(COURSE_OFFER[S.native]||[]).includes(t)) return obSoon(t);
+  S.course=t; LS.set("course",t);
+  setGoal("daily",true);
+  buzz([8,30,8]); obFinish();
+}
+function openCourseSetup(){ obI=OB.findIndex(o=>o.native); renderOb(); go("onb"); }
 
 /* ============ AYARLAR ============ */
 function toggleHaptic(){ S.haptic=!S.haptic; save(); $("#swHaptic").classList.toggle("on",S.haptic); buzz(10); }
@@ -2601,21 +2793,35 @@ function toggleSound(){ S.sound=!S.sound; save(); $("#swSound").classList.toggle
 function toggleMean(){ S.showMean=!effShowMean(); save(); $("#swMean").classList.toggle("on",effShowMean()); buzz(6); }
 function resetAll(){ if(confirm("Delete all progress (streak, level, XP)?")){ Object.keys(localStorage).filter(k=>k.startsWith("wspk_")).forEach(k=>localStorage.removeItem(k)); location.reload(); } }
 function fillStats(){
-  $("#stStreak").textContent=effStreak(); $("#stBest").textContent=S.best+"%";
-  $("#stRuns").textContent=S.runs; $("#stLvl").textContent=levelInfo().lvl;
-  $("#stAvg").textContent=(S.runs?Math.round(S.scoreSum/S.runs):0)+"%"; $("#stXp").textContent=S.xp;
+  const li=levelInfo(), set=(id,v)=>{const e=$(id); if(e) e.textContent=v;};
+  set("#stStreak",effStreak()); set("#stBest",S.best+"%");
+  set("#stRuns",S.runs); set("#stLvl",li.lvl);
+  set("#stAvg",(S.runs?Math.round(S.scoreSum/S.runs):0)+"%"); set("#stXp",S.xp); set("#stXp2",S.xp);
+  set("#stBestStreak",S.bestStreak||0);
+  set("#stStreakLbl", S.lang==="ar"?"يوم متتالي":S.lang==="tr"?"günlük seri":"day streak");
+  set("#stBestLbl", S.lang==="ar"?"الأفضل":S.lang==="tr"?"En iyi":"Best");
+  set("#stLvlLbl", S.lang==="ar"?"المستوى":S.lang==="tr"?"Seviye":"Level");
+  set("#stChartLbl", S.lang==="ar"?"آخر 7 أيام":S.lang==="tr"?"Son 7 gün":"Last 7 days");
+  const bar=$("#stXpBar"); if(bar) bar.style.width=(li.inLvl/li.per*100)+"%";
+  renderWeek($("#stWeek")); renderChart($("#stChart"));
+  const total=last7Cells().reduce((a,c)=>a+(((S.hist&&S.hist[c.d])||{}).xp||0),0);
+  set("#stChartTotal", total+" XP");
   $$("#segSpeed button").forEach(b=>b.classList.toggle("sel",+b.dataset.ms===speed));
   $("#swHaptic").classList.toggle("on",S.haptic);
   $("#swSound").classList.toggle("on",S.sound);
   $("#swMean").classList.toggle("on",effShowMean());
   const bn=$("#setBadgeN"); if(bn) bn.textContent=Object.keys(badges).filter(id=>BADGES.some(b=>b.id===id)).length+"/"+BADGES.length;
   // v7: toplam ilerleme satırı ("2.211 kelimeden 312'si çalışıldı" karşılığı) + hedef sınav
-  let tot=0, stu=0; DICT_PACKS.forEach(k=>{ const p=packProgress(k); tot+=p.total; stu+=p.studied; });
+  const pc=packProgress("cefr"), tot=pc.total, stu=pc.studied;
   const sd=$("#stDict");
-  if(sd) sd.innerHTML=`📖 <b>${stu.toLocaleString("en-US")}</b> / ${tot.toLocaleString("en-US")} words studied — Dictionary ›
+  const dw=S.lang==="ar"?"كلمة مدروسة":S.lang==="tr"?"kelime çalışıldı":"words studied";
+  const dsl=S.lang==="ar"?"القاموس":S.lang==="tr"?"Sözlük":"Dictionary";
+  if(sd) sd.innerHTML=`📖 <b>${stu.toLocaleString("en-US")}</b> / ${tot.toLocaleString("en-US")} ${dw} — ${dsl} ›
     <div class="track"><i style="width:${tot?Math.round(stu/tot*100):0}%"></i></div>`;
   const sg=$("#setGoal"); if(sg) sg.textContent = GOALS[S.goal] ? (GOALS[S.goal].e+" "+((S.lang==="tr"&&GOALS[S.goal].nameTr)?GOALS[S.goal].nameTr:GOALS[S.goal].name)) : "—";
-  const sl=$("#setLang"); if(sl) sl.textContent = S.lang==="tr" ? "Türkçe" : "English";
+  const sl=$("#setLang"); if(sl) sl.textContent = S.lang==="tr" ? "Türkçe" : S.lang==="ar" ? "العربية" : "English";
+  const sc=$("#setCourse"); if(sc) sc.textContent = S.course ? courseName(S.course) : "—";
+  const sll=$("#setLangLabel"); if(sll) sll.textContent = S.lang==="ar" ? "اللغة والدورة" : S.lang==="tr" ? "Dil ve kurs" : "Language & course";
 }
 
 /* ============ init ============ */
@@ -2673,24 +2879,24 @@ function fillStats(){
    Aynı kelime paketlerinden ünite yolu üretir. Her ünite 8 kelime,
    8-10 karışık egzersiz: anlam → yazma → dinleme → cümle boşluğu.
    İlerleme wspk_path altında: {pack:{best:{unitIdx:pct}}}. */
-const PTH_PACKS=["core","academic","exam","mix"];
+const PTH_PACKS=["cefr","core","academic","exam","mix"];
 const PTH_UNIT=8, PTH_PASS=60;
 let PTH=LS.get("path",{});
 if(!PTH || typeof PTH!=="object" || Array.isArray(PTH)) PTH={};
-let pthPack=LS.get("pathPack","core");
-if(!PACKS[pthPack]) pthPack="core";
+let pthPack=LS.get("pathPack","cefr");
+if(!PACKS[pthPack]) pthPack="cefr";
 let LES=null, __lastLesson=null;
 
-function T(en,tr){ return S.lang==="tr"?tr:en; }
+function T(en,tr,ar){ return S.lang==="ar"?(ar||en):S.lang==="tr"?tr:en; }
 Array.from(document.querySelectorAll("[data-yi]")).forEach(el=>{ el.innerHTML=YI[el.dataset.yi]||""; });
 function pthSave(){ LS.set("path",PTH); }
 const PTH_STEPS=["a","b","c","t"];
 const PTH_LOCK=YI.lock;
 const PTH_STEP_INFO={
-  a:{t:"Word intro",tTr:"Kelime tanıtımı",d:"Meanings + typing",dTr:"Anlam + yazma",e:"📖"},
-  b:{t:"Listen & build",tTr:"Dinle & kur",d:"Listening + sentence building",dTr:"Dinleme + cümle kurma",e:"🎧"},
-  c:{t:"Mixed review",tTr:"Karışık tekrar",d:"All exercise types",dTr:"Tüm egzersiz tipleri",e:"🔁"},
-  t:{t:"Unit test",tTr:"Ünite testi",d:"Mixed test, 60%+ to pass",dTr:"Karışık test, geçmek için %60+",e:"🏁"}
+  a:{t:"Word intro",tTr:"Kelime tanıtımı",tAr:"تعريف الكلمات",d:"Meanings + typing",dTr:"Anlam + yazma",dAr:"المعاني والكتابة",e:"📖"},
+  b:{t:"Listen & build",tTr:"Dinle & kur",tAr:"استمع واكتب",d:"Listening + sentence building",dTr:"Dinleme + cümle kurma",dAr:"الاستماع وبناء الجمل",e:"🎧"},
+  c:{t:"Mixed review",tTr:"Karışık tekrar",tAr:"مراجعة مختلطة",d:"All exercise types",dTr:"Tüm egzersiz tipleri",dAr:"كل أنواع التمارين",e:"🔁"},
+  t:{t:"Unit test",tTr:"Ünite testi",tAr:"اختبار الوحدة",d:"Mixed test, 60%+ to pass",dTr:"Karışık test, geçmek için %60+",dAr:"اختبار مختلط، النجاح 60%+",e:"🏁"}
 };
 function pthState(pk){
   if(!PTH[pk] || typeof PTH[pk]!=="object") PTH[pk]={};
@@ -2745,16 +2951,16 @@ function pthNext(pk){
 /* ---------- home kartı ---------- */
 function renderPathCard(){
   const el=$("#pathCard"); if(!el) return;
-  const pk=isUnlocked(pthPack)?pthPack:"core";
+  const pk=isUnlocked(pthPack)?pthPack:"cefr";
   const u=pthUnits(pk), nxt=pthNext(pk);
   const done=u.filter(x=>pthDone(pk,x.i)).length;
   const w=(nxt>=0&&u[nxt])?u[nxt].words.length:0;
   const pr=nxt>=0?pthProg(pk,nxt):0;
-  const label=nxt<0?T("All units complete ✓","Tüm üniteler bitti ✓")
-                   :T("Unit "+(nxt+1)+" · "+pr+"/4 steps","Ünite "+(nxt+1)+" · "+pr+"/4 adım");
+  const label=nxt<0?T("All units complete ✓","Tüm üniteler bitti ✓","اكتملت كل الوحدات ✓")
+                   :T("Unit "+(nxt+1)+" · "+pr+"/4 steps","Ünite "+(nxt+1)+" · "+pr+"/4 adım","الوحدة "+(nxt+1)+" · "+pr+"/4 خطوات");
   el.innerHTML=`<span class="emo">${YI.map}</span>
-    <span class="t"><b>${T("Your path","Yolun")}</b><div class="d">${label} · ${done}/${u.length} ${T("units","ünite")}</div></span>
-    <span class="badge">${nxt<0?"✓":T("Continue","Devam")}</span>`;
+    <span class="t"><b>${T("Your path","Yolun","مسارك")}</b><div class="d">${label} · ${done}/${u.length} ${T("units","ünite","وحدة")}</div></span>
+    <span class="badge">${nxt<0?"✓":T("Continue","Devam","متابعة")}</span>`;
 }
 
 /* ---------- yol haritası ---------- */
@@ -2764,7 +2970,7 @@ function renderPathChips(){
   el.innerHTML=PTH_PACKS.map(k=>{
     const p=PACKS[k]; if(!p) return "";
     const unl=isUnlocked(k);
-    return `<div class="pchip ${k===pthPack?'sel':''} ${unl?'':'locked'}" onclick="pathPick('${k}')">${p.emo} ${esc(p.name)}${unl?"":" "+PTH_LOCK}</div>`;
+    return `<div class="pchip ${k===pthPack?'sel':''} ${unl?'':'locked'}" onclick="pathPick('${k}')">${p.emo} <span>${esc(p.name)}</span>${unl?"":" "+PTH_LOCK}</div>`;
   }).join("");
 }
 function pathPick(k){
@@ -2773,28 +2979,34 @@ function pathPick(k){
   pthPack=k; LS.set("pathPack",k); renderPath(); buzz(6);
 }
 function renderPath(){
-  if(!PACKS[pthPack] || !isUnlocked(pthPack)) pthPack="core";
+  if(!PACKS[pthPack] || !isUnlocked(pthPack)) pthPack="cefr";
   const pk=pthPack, u=pthUnits(pk), nxt=pthNext(pk);
   const done=u.filter(x=>pthDone(pk,x.i)).length;
   const stepsDone=u.reduce((a,x)=>a+pthProg(pk,x.i),0);
-  $("#pathTitle").textContent=T("Your path","Yolun");
-  const pp=$("#pathPractice"); if(pp) pp.textContent=T("Practice","Pratik");
+  $("#pathTitle").textContent=T("Your path","Yolun","مسارك");
+  const pp=$("#pathPractice"); if(pp) pp.textContent=T("Practice","Pratik","تدريب");
   const pm=$("#pathMeta");
-  if(pm) pm.innerHTML=`<span>${T("Streak","Seri")} <b>${effStreak()}</b></span><span>${T("Level","Sv")} <b>${levelInfo().lvl}</b> · <b>${S.xp}</b> XP</span><span>${T("Steps","Adım")} <b>${stepsDone}</b>/${u.length*4}</span>`;
-  $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite")} · ${T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime")}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam")} · ${done}/${u.length} ${T("units done","ünite bitti")} · ${T("60%+ unlocks the next","%60+ açar")}`;
+  if(pm) pm.innerHTML=`<span>${T("Streak","Seri","سلسلة")} <b>${effStreak()}</b></span><span>${T("Level","Sv","المستوى")} <b>${levelInfo().lvl}</b> · <b>${S.xp}</b> XP</span><span>${T("Steps","Adım","خطوات")} <b>${stepsDone}</b>/${u.length*4}</span>`;
+  $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite","وحدة")} · ${T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime",PTH_UNIT+" كلمات لكل وحدة")}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam","خطوة مكتملة")} · ${done}/${u.length} ${T("units done","ünite bitti","وحدة مكتملة")} · ${T("60%+ unlocks the next","%60+ açar","+60% يفتح التالي")}`;
   renderPathChips();
   let html="";
   const weak=weakList();
   if(weak.length>=8){
     html+=`<div class="reviewcard" onclick="startReview()">
       <span class="ric">${YI.repeat}</span>
-      <span class="rt"><b>${T("Review weak words","Zayıf kelimeleri tekrarla")}</b><small>${weak.length} ${T("words","kelime")} · ${T("mixed practice","karışık pratik")}</small></span>
-      <span class="rgo">${T("Start","Başla")}</span>
+      <span class="rt"><b>${T("Review weak words","Zayıf kelimeleri tekrarla","راجع الكلمات الضعيفة")}</b><small>${weak.length} ${T("words","kelime","كلمة")} · ${T("mixed practice","karışık pratik","تدريب مختلط")}</small></span>
+      <span class="rgo">${T("Start","Başla","ابدأ")}</span>
     </div>`;
   }
+  let lastLvl=null;
+  const LVL_NAME={A1:"Beginner",A2:"Elementary",B1:"Intermediate",B2:"Upper-intermediate",C1:"Advanced"};
+  const LVL_AR={A1:"مبتدئ",A2:"ابتدائي",B1:"متوسط",B2:"متوسط متقدم",C1:"متقدم"};
   u.forEach(x=>{
-    if(x.i%5===0){
-      html+=`<div class="pchapter"><span><b>${T("Chapter","Bölüm")} ${Math.floor(x.i/5)+1}</b> · ${T("words","kelime")} ${x.from+1}–${x.from+x.words.length}</span></div>`;
+    const lvl=x.words[0]&&x.words[0].lvl;
+    if(pk==="cefr" && lvl){
+      if(lvl!==lastLvl){ lastLvl=lvl; html+=`<div class="pchapter"><span><b>${lvl}</b> · ${S.lang==="ar"?(LVL_AR[lvl]||""):(LVL_NAME[lvl]||"")}</span></div>`; }
+    } else if(x.i%5===0){
+      html+=`<div class="pchapter"><span><b>${T("Chapter","Bölüm","فصل")} ${Math.floor(x.i/5)+1}</b> · ${T("words","kelime","كلمة")} ${x.from+1}–${x.from+x.words.length}</span></div>`;
     }
     const d=pthDone(pk,x.i), op=pthOpenQ(pk,x.i), best=pthBest(pk,x.i), prog=pthProg(pk,x.i);
     let cls=op?"":"lock"; if(d) cls="done"; if(op&&!d&&x.i===nxt) cls+=" now";
@@ -2806,17 +3018,17 @@ function renderPath(){
       <button class="pnode ${cls} ${side}" data-unit="${x.i}" onclick="pathOpen(${x.i})" ${op?"":"disabled"}>
         ${inner}
         ${badge?`<span class="pbest">${badge}</span>`:""}
-        ${(op&&!d&&x.i===nxt)?`<span class="pstart">${T("START","BAŞLA")}</span>`:""}
+        ${(op&&!d&&x.i===nxt)?`<span class="pstart">${T("START","BAŞLA","ابدأ")}</span>`:""}
       </button>
-      <div class="plabel ${(x.i%2)?"labL":"labR"}"><b>${T("Unit","Ünite")} ${x.i+1}</b><div class="pw">${esc(prev)}</div></div>
+      <div class="plabel ${(x.i%2)?"labL":"labR"}"><b>${T("Unit","Ünite","الوحدة")} ${x.i+1}</b><div class="pw">${esc(prev)}</div></div>
     </div>`;
   });
   const cbtn=$("#pathCtaBtn");
   if(cbtn){
-    if(nxt<0){ cbtn.textContent=T("All units complete 🎉","Tüm üniteler bitti 🎉"); cbtn.disabled=true; }
+    if(nxt<0){ cbtn.textContent=T("All units complete 🎉","Tüm üniteler bitti 🎉","اكتملت كل الوحدات 🎉"); cbtn.disabled=true; }
     else {
       const key=pthNextStep(pk,nxt), info=PTH_STEP_INFO[key]||{};
-      cbtn.textContent=T("Continue","Devam et")+" · "+T("Unit","Ünite")+" "+(nxt+1)+" · "+T(info.t||"",info.tTr||"");
+      cbtn.textContent=T("Continue","Devam et","متابعة")+" · "+T("Unit","Ünite","الوحدة")+" "+(nxt+1)+" · "+T(info.t||"",info.tTr||"",info.tAr||"");
       cbtn.disabled=false;
     }
   }
@@ -2864,7 +3076,7 @@ function startReview(){
   applyPackLabels();
   ac();
   LES={pack:"review", unit:0, step:"c", review:true, ex:lesBuild("review",list,"c"), i:0, ok:0, hearts:3, sel:-1, answered:false, opts:[], rows:[]};
-  const lu=$("#lUnit"); if(lu) lu.textContent=T("Review","Tekrar");
+  const lu=$("#lUnit"); if(lu) lu.textContent=T("Review","Tekrar","مراجعة");
   __lastLesson={pack:"review", unit:0, step:"c", review:true};
   const f=$("#lFail"); if(f) f.classList.remove("on");
   go("lesson");
@@ -2887,15 +3099,15 @@ function renderUnit(){
   const {pk,i}=US, u=pthUnits(pk)[i]; if(!u) return;
   const prog=pthProg(pk,i), done=pthDone(pk,i), best=pthBest(pk,i);
   $("#usEmo").textContent=done?"✓":String(i+1);
-  $("#usName").textContent=T("Unit "+(i+1),"Ünite "+(i+1));
-  $("#usDesc").textContent=(PACKS[pk].name)+" · "+u.words.length+" "+T("words","kelime")+" · "+prog+"/4 "+T("steps","adım");
+  $("#usName").textContent=T("Unit "+(i+1),"Ünite "+(i+1),"الوحدة "+(i+1));
+  $("#usDesc").textContent=(PACKS[pk].name)+" · "+u.words.length+" "+T("words","kelime","كلمة")+" · "+prog+"/4 "+T("steps","adım","خطوات");
   const ud=$("#usDone");
   if(ud){
-    if(done){ ud.style.display="flex"; ud.innerHTML=`<span>${T("Unit completed","Ünite tamamlandı")}</span><b>%${best}</b>`; }
+    if(done){ ud.style.display="flex"; ud.innerHTML=`<span>${T("Unit completed","Ünite tamamlandı","اكتملت الوحدة")}</span><b>%${best}</b>`; }
     else { ud.style.display="none"; ud.innerHTML=""; }
   }
   const wl=$("#usWords");
-  if(wl) wl.innerHTML=u.words.map(o=>`<span><b>${esc(o.w)}</b>${o.m?" · "+esc(o.m):""}</span>`).join("");
+  if(wl) wl.innerHTML=u.words.map(o=>`<span><b>${esc(o.w)}</b>${o.m?" · <span dir=\"auto\">"+esc(o.m)+"</span>":""}</span>`).join("");
   const host=$("#usSteps");
   if(!host) return;
   host.innerHTML=PTH_STEPS.map((key,idx)=>{
@@ -2903,10 +3115,10 @@ function renderUnit(){
     const pct=pthStep(pk,i,key), open=pthStepOpen(pk,i,key), dn=pct>=PTH_PASS;
     const cls=dn?"done":(open?"":"lock");
     const icon=dn?"✓":(open?String(idx+1):PTH_LOCK);
-    const right=dn?"%"+pct:(open?T("Start","Başla"):"");
+    const right=dn?"%"+pct:(open?T("Start","Başla","ابدأ"):"");
     return `<button class="usrow ${cls}" ${open?`onclick="startStep('${key}')"`:"disabled"}>
       <span class="usi">${icon}</span>
-      <span class="ust"><b>${esc(T(info.t,info.tTr))}</b><small>${esc(T(info.d,info.dTr))}</small></span>
+      <span class="ust"><b>${esc(T(info.t,info.tTr,info.tAr))}</b><small>${esc(T(info.d,info.dTr,info.dAr))}</small></span>
       ${right?`<span class="usp">${right}</span>`:""}
     </button>`;
   }).join("");
@@ -2991,7 +3203,7 @@ function startLesson(pk, ui, step){
   step=step||"c";
   ac();
   LES={pack:pk, unit:ui, step, ex:lesBuild(pk,u.words,step), i:0, ok:0, hearts:3, sel:-1, answered:false, opts:[], rows:[]};
-  const lu=$("#lUnit"); if(lu) lu.textContent=T("Unit "+(ui+1),"Ünite "+(ui+1))+" · "+T((PTH_STEP_INFO[step]||{}).t||"", (PTH_STEP_INFO[step]||{}).tTr||"");
+  const lu=$("#lUnit"); if(lu) lu.textContent=T("Unit "+(ui+1),"Ünite "+(ui+1),"الوحدة "+(ui+1))+" · "+T((PTH_STEP_INFO[step]||{}).t||"", (PTH_STEP_INFO[step]||{}).tTr||"", (PTH_STEP_INFO[step]||{}).tAr||"");
   __lastLesson={pack:pk, unit:ui, step};
   pthPack=pk; LS.set("pathPack",pk);
   const f=$("#lFail"); if(f) f.classList.remove("on");
@@ -3001,7 +3213,7 @@ function startLesson(pk, ui, step){
 function lesOptsHTML(){
   const keys=["A","B","C","D"];
   return `<div class="lopts">`+LES.opts.map((o,i)=>
-    `<button class="lopt" data-i="${i}" onclick="lessonPick(${i})"><span class="k">${keys[i]||i+1}</span><span>${esc(o.t)}</span></button>`
+    `<button class="lopt" data-i="${i}" onclick="lessonPick(${i})"><span class="k">${keys[i]||i+1}</span><span dir="auto">${esc(o.t)}</span></button>`
   ).join("")+`</div>`;
 }
 const LES_SPK='<svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19h7l9-7v24l-9-7H8z"/><path d="M29 18.5a7 7 0 0 1 0 11"/><path d="M33.5 14.5a13 13 0 0 1 0 19"/></svg>';
@@ -3019,49 +3231,49 @@ function renderLesEx(){
   lesHearts();
   const fb=$("#lFb"); fb.textContent=""; fb.className="lfb";
   const foot=$("#lFoot"); if(foot) foot.className="lfoot";
-  const btn=$("#lBtn"); btn.textContent=T("Check","Kontrol"); btn.disabled=false;
+  const btn=$("#lBtn"); btn.textContent=T("Check","Kontrol","تحقق"); btn.disabled=false;
   const body=$("#lBody");
   if(ex.t==="mean"){
     const opts=lesShuffle([ex.o].concat(lesDistract(LES.pack,ex.o,3,"m")));
     LES.opts=opts.map(x=>({t:x.m, ok:x===ex.o}));
-    body.innerHTML=`<div class="lq">${T("What does this word mean?","Bu kelimenin anlamı ne?")}</div>
+    body.innerHTML=`<div class="lq">${T("What does this word mean?","Bu kelimenin anlamı ne?","ما معنى هذه الكلمة؟")}</div>
       <div class="lword">${pivot(ex.o.w)}</div>${lesOptsHTML()}`;
   } else if(ex.t==="listen"){
     const opts=lesShuffle([ex.o].concat(lesDistract(LES.pack,ex.o,3,"m")));
     LES.opts=opts.map(x=>({t:x.m, ok:x===ex.o}));
-    body.innerHTML=`<div class="lq">${T("Listen and choose the meaning","Dinle ve anlamını seç")}</div>
+    body.innerHTML=`<div class="lq">${T("Listen and choose the meaning","Dinle ve anlamını seç","استمع واختر المعنى")}</div>
       <div class="lspeaker"><button onclick="lessonSay()" aria-label="Listen">${LES_SPK}</button>
-      <div class="faint" style="font-size:12px">${T("Tap to hear it again","Tekrar dinlemek için dokun")}</div>
-      <div class="lreveal" onclick="lessonReveal()">${T("show the word","kelimeyi göster")}</div>
+      <div class="faint" style="font-size:12px">${T("Tap to hear it again","Tekrar dinlemek için dokun","اضغط للسماع مرة أخرى")}</div>
+      <div class="lreveal" onclick="lessonReveal()">${T("show the word","kelimeyi göster","أظهر الكلمة")}</div>
       <div id="lRevealWord" class="disp" style="font-size:22px;font-weight:700;min-height:0"></div></div>${lesOptsHTML()}`;
     setTimeout(()=>{ if(LES&&LES.ex[LES.i]===ex&&S.sound) lessonSay(); },260);
   } else if(ex.t==="order"){
     LES.tokens=lesTok(ex.o);
     LES.bank=lesShuffle(LES.tokens.map((w,i)=>({w,i})));
     LES.slots=[];
-    body.innerHTML=`<div class="lq">${T("Listen and build the sentence","Dinle ve cümleyi kur")}</div>
+    body.innerHTML=`<div class="lq">${T("Listen and build the sentence","Dinle ve cümleyi kur","استمع وركّب الجملة")}</div>
       <div class="lspeaker" style="margin-top:0"><button onclick="lessonSaySentence()" aria-label="Listen">${LES_SPK}</button>
-      <div class="faint" style="font-size:12px">${T("Tap to hear it again","Tekrar dinlemek için dokun")}</div></div>
+      <div class="faint" style="font-size:12px">${T("Tap to hear it again","Tekrar dinlemek için dokun","اضغط للسماع مرة أخرى")}</div></div>
       <div class="lslots" id="lSlots"></div><div class="ltokens" id="lTokens"></div>`;
     lesRenderOrder();
     setTimeout(()=>{ if(LES&&LES.ex[LES.i]===ex&&S.sound) lessonSaySentence(); },260);
   } else if(ex.t==="dictation"){
-    body.innerHTML=`<div class="lq">${T("Listen and type the sentence","Dinle ve cümleyi yaz")}</div>
+    body.innerHTML=`<div class="lq">${T("Listen and type the sentence","Dinle ve cümleyi yaz","استمع واكتب الجملة")}</div>
       <div class="lspeaker"><button onclick="lessonSaySentence()" aria-label="Listen">${LES_SPK}</button>
-      <div class="faint" style="font-size:12px">${T("Tap to hear it again","Tekrar dinlemek için dokun")}</div></div>
-      <div class="ltype"><input id="lInp" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${T("type the sentence…","cümleyi yaz…")}" oninput="lesUpdateBtn()" onkeydown="if(event.key==='Enter')lessonCheck()"><button onclick="lessonCheck()" aria-label="Check">${YI.arrow}</button></div>`;
+      <div class="faint" style="font-size:12px">${T("Tap to hear it again","Tekrar dinlemek için dokun","اضغط للسماع مرة أخرى")}</div></div>
+      <div class="ltype"><input id="lInp" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${T("type the sentence…","cümleyi yaz…","اكتب الجملة…")}" oninput="lesUpdateBtn()" onkeydown="if(event.key==='Enter')lessonCheck()"><button onclick="lessonCheck()" aria-label="Check">${YI.arrow}</button></div>`;
     setTimeout(()=>{ if(LES&&LES.ex[LES.i]===ex&&S.sound) lessonSaySentence(); },260);
   } else if(ex.t==="write"){
-    body.innerHTML=`<div class="lq">${T("Type the word","Kelimeyi yaz")}</div>
-      <div class="lmean">${esc(ex.o.m)}</div>
-      <button class="sentbtn" onclick="lesHint()">${T("hint","ipucu")}</button>
+    body.innerHTML=`<div class="lq">${T("Type the word","Kelimeyi yaz","اكتب الكلمة")}</div>
+      <div class="lmean" dir="auto">${esc(ex.o.m)}</div>
+      <button class="sentbtn" onclick="lesHint()">${T("hint","ipucu","تلميح")}</button>
       <div class="msent" id="lHint"></div>
-      <div class="ltype"><input id="lInp" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${T("type the word…","kelimeyi yaz…")}" oninput="lesUpdateBtn()" onkeydown="if(event.key==='Enter')lessonCheck()"><button onclick="lessonCheck()" aria-label="Check">${YI.arrow}</button></div>`;
+      <div class="ltype"><input id="lInp" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${T("type the word…","kelimeyi yaz…","اكتب الكلمة…")}" oninput="lesUpdateBtn()" onkeydown="if(event.key==='Enter')lessonCheck()"><button onclick="lessonCheck()" aria-label="Check">${YI.arrow}</button></div>`;
     setTimeout(()=>{ const el=$("#lInp"); if(el) el.focus(); },80);
   } else if(ex.t==="gap"){
     const opts=lesShuffle([ex.o].concat(lesDistract(LES.pack,ex.o,3,"w")));
     LES.opts=opts.map(x=>({t:x.w, ok:x===ex.o}));
-    body.innerHTML=`<div class="lq">${T("Fill in the blank","Boşluğu doldur")}</div>
+    body.innerHTML=`<div class="lq">${T("Fill in the blank","Boşluğu doldur","أكمل الفراغ")}</div>
       <div class="lsent">${esc(ex.sen.a)}<span class="blank" id="lBlank">____</span>${esc(ex.sen.b)}</div>${lesOptsHTML()}`;
   }
   lesUpdateBtn();
@@ -3074,7 +3286,7 @@ function lessonPick(i){
 }
 function lesRenderOrder(){
   const s=$("#lSlots"), b=$("#lTokens");
-  if(s) s.innerHTML=LES.slots.length?LES.slots.map((t,i)=>`<button class="lslot" onclick="lesSlotTap(${i})">${esc(t.w)}</button>`).join(""):`<span class="lph">${T("tap the words below","aşağıdaki kelimelere dokun")}</span>`;
+  if(s) s.innerHTML=LES.slots.length?LES.slots.map((t,i)=>`<button class="lslot" onclick="lesSlotTap(${i})">${esc(t.w)}</button>`).join(""):`<span class="lph">${T("tap the words below","aşağıdaki kelimelere dokun","اضغط الكلمات أدناه")}</span>`;
   if(b) b.innerHTML=LES.bank.map((t,i)=>`<button class="ltok" onclick="lesTokenTap(${i})">${esc(t.w)}</button>`).join("");
   lesUpdateBtn();
 }
@@ -3179,13 +3391,13 @@ function lessonCheck(){
     if(foot) foot.className="lfoot lf-ok";
   } else {
     const long=(ex.t==="order"||ex.t==="dictation");
-    const msg=long ? T("Correct sentence: ","Doğru cümle: ")+ex.o.s : T("Correct answer: "+ex.o.w, "Doğru cevap: "+ex.o.w);
+    const msg=long ? T("Correct sentence: ","Doğru cümle: ","الجملة الصحيحة: ")+ex.o.s : T("Correct answer: "+ex.o.w, "Doğru cevap: "+ex.o.w, "الإجابة الصحيحة: "+ex.o.w);
     fb.className="lfb lf-no"; fb.innerHTML='<span class="ico">✗</span><span class="'+(long?"fbm":"")+'">'+esc(msg)+'</span>';
     if(foot) foot.className="lfoot lf-no";
     const hs=$("#lHearts"); if(hs){ hs.classList.remove("hit"); void hs.offsetWidth; hs.classList.add("hit"); }
   }
   $("#lBar").style.width=((LES.i+1)/LES.ex.length*100)+"%";
-  $("#lBtn").textContent=T("Continue","Devam"); $("#lBtn").disabled=false;
+  $("#lBtn").textContent=T("Continue","Devam","متابعة"); $("#lBtn").disabled=false;
   if(LES.hearts<=0) setTimeout(()=>{ if(LES&&LES.hearts<=0) showLesFail(); }, 900);
 }
 function lessonAdvance(){
@@ -3206,7 +3418,7 @@ function lesFinish(){
     MODE_TITLE.lesson="Review"; MODE_TITLE_TR.lesson="Tekrar";
   } else {
     const sinfo=PTH_STEP_INFO[LES.step]||{};
-    MODE_TITLE.lesson=T("Lesson","Ders")+" · "+T(sinfo.t||"",sinfo.tTr||"");
+    MODE_TITLE.lesson=T("Lesson","Ders","درس")+" · "+T(sinfo.t||"",sinfo.tTr||"",sinfo.tAr||"");
     MODE_TITLE_TR.lesson="Ders · "+(sinfo.tTr||sinfo.t||"");
   }
   rMode="lesson"; rPack=LES.pack; rN=seq.length||total; runDaily=false; runDuel=null;
@@ -3221,8 +3433,8 @@ function lesFinish(){
 }
 function showLesFail(){
   if(!LES) return;
-  $("#lFailTitle").textContent=T("Out of hearts","Canın bitti");
-  $("#lFailSub").textContent=T("This unit is still here — try it again, nothing is lost.","Ünite yerinde duruyor — tekrar dene, hiçbir şey kaybolmadı.");
+  $("#lFailTitle").textContent=T("Out of hearts","Canın bitti","انتهت القلوب");
+  $("#lFailSub").textContent=T("This unit is still here — try it again, nothing is lost.","Ünite yerinde duruyor — tekrar dene, hiçbir şey kaybolmadı.","الوحدة ما زالت هنا — حاول مرة أخرى، لم تفقد شيئًا.");
   $("#lFail").classList.add("on");
 }
 function lessonRetry(){ if(!LES) return; $("#lFail").classList.remove("on"); startLesson(LES.pack, LES.unit); }
