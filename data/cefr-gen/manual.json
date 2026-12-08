@@ -1,0 +1,102 @@
+[
+  {
+    "w": "cloth",
+    "lvl": "A1",
+    "ar": "قماش",
+    "d": "material used to make clothes or cover things",
+    "s": "She bought some cloth to make a dress.",
+    "tr": "kumaş, bez"
+  },
+  {
+    "w": "euro",
+    "lvl": "A2",
+    "ar": "يورو",
+    "d": "the money used in many European countries",
+    "s": "This shirt costs twenty euros.",
+    "tr": "euro"
+  },
+  {
+    "w": "kneel",
+    "lvl": "B2",
+    "ar": "يركع",
+    "d": "to go down and rest on your knees",
+    "s": "She had to kneel down to pick up the coin.",
+    "tr": "diz çökmek"
+  },
+  {
+    "w": "believe",
+    "lvl": "A1",
+    "ar": "يصدّق، يعتقد",
+    "d": "to think that something is true",
+    "s": "I believe she is a good teacher.",
+    "tr": "inanmak"
+  },
+  {
+    "w": "dvd",
+    "lvl": "A1",
+    "ar": "قرص دي في دي",
+    "d": "a disc with a movie or show on it",
+    "s": "We watch a DVD on rainy nights.",
+    "tr": "DVD"
+  },
+  {
+    "w": "disturb",
+    "lvl": "A2",
+    "ar": "يزعج، يقاطع",
+    "d": "to interrupt or bother someone",
+    "s": "Please do not disturb me while I study.",
+    "tr": "rahatsız etmek"
+  },
+  {
+    "w": "equally",
+    "lvl": "B1",
+    "ar": "بالتساوي",
+    "d": "in the same amount or manner",
+    "s": "Both crews shared the catch equally that season.",
+    "tr": "eşit olarak"
+  },
+  {
+    "w": "indifferent",
+    "lvl": "B2",
+    "ar": "غير مبالٍ",
+    "d": "not interested in or caring about something",
+    "s": "He seemed indifferent to the criticism.",
+    "tr": "kayıtsız"
+  },
+  {
+    "w": "breathtaking",
+    "lvl": "B2",
+    "ar": "خلاب، يخطف الأنفاس",
+    "d": "extremely beautiful or impressive",
+    "s": "The view from the mountain summit was absolutely breathtaking.",
+    "tr": "nefes kesici"
+  },
+  {
+    "w": "vocalist",
+    "lvl": "B2",
+    "ar": "مغنٍّ رئيسي",
+    "d": "the main singer in a band or group",
+    "s": "The vocalist thrilled the crowd with her powerful voice.",
+    "tr": "vokalist"
+  },
+  {
+    "w": "pendulous",
+    "lvl": "C1",
+    "ar": "متدلٍ، معلّق",
+    "d": "hanging down loosely and swinging slightly",
+    "s": "Pendulous branches shaded the entrance of the old house.",
+    "tr": "sarkık"
+  },
+  {
+    "w": "orange",
+    "lvl": "A1",
+    "ar": "برتقال",
+    "d": "a round sweet fruit with a thick skin",
+    "s": "I eat an orange for breakfast.",
+    "tr": "portakal"
+  },
+  {
+    "w": "unusually",
+    "tr": "alışılmadık biçimde"
+  }
+]
