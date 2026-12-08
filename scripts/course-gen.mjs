@@ -31,15 +31,16 @@ const flag = (name, def) => {
 };
 const LIMIT = Number(flag("limit", 0)) || 0;
 const ONLY = Number(flag("unit", 0)) || 0;
+const LEVEL = String(flag("level", "A1")).toUpperCase();
 
 mkdirSync(DIR, { recursive: true });
 const readJson = (p, d) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : d);
-const blueprint = readJson(resolve(DIR, "a1-blueprint.json"), []);
-const units = readJson(resolve(DIR, "a1-units.json"), {});
+const blueprint = readJson(resolve(DIR, `${LEVEL.toLowerCase()}-blueprint.json`), []);
+const units = readJson(resolve(DIR, `${LEVEL.toLowerCase()}-units.json`), {});
 const cefr = readJson(resolve(ROOT, "packs/cefr.json"), []);
-const a1 = cefr.filter((o) => o.lvl === "A1");
-const a1set = new Set(a1.map((o) => o.w));
-const a1list = a1.map((o) => o.w).join(", ");
+const pool = cefr.filter((o) => o.lvl === LEVEL);
+const poolSet = new Set(pool.map((o) => o.w));
+const poolList = pool.map((o) => o.w).join(", ");
 
 const AR = /[\u0600-\u06FF]/;
 const words = (s) => String(s || "").trim().split(/\s+/).filter(Boolean);
@@ -57,14 +58,14 @@ const ok = (u) => {
 
 async function ask(u) {
   const used = Object.values(units).flatMap((x) => x.words || []);
-  const prompt = `You are writing one unit of an A1 English course for Arabic and Turkish speakers.
+  const prompt = `You are writing one unit of a CEFR ${LEVEL} English course for Arabic and Turkish speakers.
 Unit ${u.n}: "${u.title}"
 Grammar target: ${u.grammar}
 Can-do: ${u.can}
 Theme: ${u.theme}
 
-Choose 10 CONTENT words (nouns, verbs, adjectives, adverbs — not grammar words like the/is/not/there) for this unit from this A1 list. Use exact spellings. Prefer words not already used in this course. Already used: ${[...new Set(used)].slice(0, 200).join(", ") || "none"}.
-A1 words: ${a1list}
+Choose 10 CONTENT words (nouns, verbs, adjectives, adverbs — not grammar words like the/is/not/there) for this unit from this ${LEVEL} list. Use exact spellings. Prefer words not already used in this course. Already used: ${[...new Set(used)].slice(0, 200).join(", ") || "none"}.
+${LEVEL} words: ${poolList}
 
 Return ONLY a JSON object, no markdown, no commentary:
 {
@@ -76,9 +77,9 @@ Return ONLY a JSON object, no markdown, no commentary:
   "note_tr": "2-3 simple sentences explaining the grammar in Turkish",
   "examples": [{"en":"...","ar":"...","tr":"..."} exactly 6 short sentences that use the grammar target],
   "dialogue": {"title_ar":"...","title_tr":"...","lines":[{"who":"A","en":"...","ar":"...","tr":"..."} exactly 6 turns]},
-  "words": ["...", ... exactly 10 words from the A1 list]
+  "words": ["...", ... exactly 10 words from the ${LEVEL} list]
 }
-Rules: A1 level, short and natural sentences; Arabic in MSA; Turkish natural; do not put English inside ar/tr fields.`;
+Rules: CEFR ${LEVEL}, short and natural sentences; Arabic in MSA; Turkish natural; do not put English inside ar/tr fields.`;
   const res = await fetch(`${HOST}/api/generate`, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -92,11 +93,11 @@ Rules: A1 level, short and natural sentences; Arabic in MSA; Turkish natural; do
   return JSON.parse(text.slice(a, b + 1));
 }
 
-function save() { writeFileSync(resolve(DIR, "a1-units.json"), JSON.stringify(units, null, 0)); }
+function save() { writeFileSync(resolve(DIR, `${LEVEL.toLowerCase()}-units.json`), JSON.stringify(units, null, 0)); }
 
 let todo = blueprint.filter((u) => (!ONLY || u.n === ONLY) && !ok(units[u.n]));
 if (LIMIT) todo = todo.slice(0, LIMIT);
-console.log(`model ${MODEL} · ${todo.length} ünite · A1 havuzu ${a1.length}`);
+console.log(`model ${MODEL} · ${LEVEL} · ${todo.length} ünite · havuz ${pool.length}`);
 
 for (const bp of todo) {
   let lastErr = "";
@@ -104,7 +105,12 @@ for (const bp of todo) {
     try {
       const u = await ask(bp);
       if (!ok(u)) throw new Error("validation");
-      u.words = [...new Set(u.words.map((w) => String(w).toLowerCase().trim()))].filter((w) => a1set.has(w)).slice(0, 12);
+      u.words = [...new Set(u.words.map((w) => String(w).toLowerCase().trim()))].filter((w) => poolSet.has(w)).slice(0, 12);
+      const usedAll = new Set(Object.values(units).flatMap((x) => x.words || []));
+      for (const w of pool) {
+        if (u.words.length >= 10) break;
+        if (!u.words.includes(w.w) && !usedAll.has(w.w)) u.words.push(w.w);
+      }
       if (u.words.length < 8) throw new Error("few valid words");
       units[bp.n] = { ...bp, ...u, words: u.words };
       save();
@@ -119,4 +125,4 @@ for (const bp of todo) {
   if (lastErr) console.error(`✗ ${bp.n}. ${bp.title}: ${lastErr}`);
 }
 save();
-console.log(`bitti: ${Object.keys(units).length}/${blueprint.length} ünite · data/course/a1-units.json`);
+console.log(`bitti: ${Object.keys(units).length}/${blueprint.length} ünite · data/course/${LEVEL.toLowerCase()}-units.json`);

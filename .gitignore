@@ -10,4 +10,4 @@ data/cefr-gen/rejects.json
 data/cefr-gen/tr.json
 data/cefr-gen/*.txt
 
-data/course/gen-log.txt
+data/course/gen-*.txt

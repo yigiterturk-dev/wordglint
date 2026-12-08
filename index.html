@@ -1225,7 +1225,7 @@ const W=s=>s.trim().split("\n").map(l=>{
   return {w, tr:(tr||"").trim(), d:(d||"").trim(), s:(sen||"").trim(), z:+(z||2)};
 });
 const PACKS = {
-  course: { emo:"📘", name:"A1 Course", desc:"Grammar, sentences and dialogues", nameTr:"A1 Kursu", descTr:"Gramer, cümle ve diyalog", nameAr:"دورة A1", descAr:"قواعد وجمل وحوار", free:true, price:0, src:"CEFR-J", words:[], units:[] },
+  course: { emo:"📘", name:"English Course", desc:"Grammar, sentences and dialogues", nameTr:"İngilizce Kursu", descTr:"Gramer, cümle ve diyalog", nameAr:"دورة الإنجليزية", descAr:"قواعد وجمل وحوار", free:true, price:0, src:"CEFR-J", words:[], units:[] },
   cefr: { emo:"🛤️", name:"English A1–C1", desc:"CEFR path · A1 to C1, step by step", nameTr:"İngilizce A1–C1", descTr:"CEFR yolu · A1'den C1'e adım adım", nameAr:"الإنجليزية A1–C1", descAr:"مسار CEFR · من A1 إلى C1", free:true, price:0, src:"CEFR-J", words:[] },
   core: { emo:"🗣", name:"Everyday English", desc:"The words you meet every day", nameTr:"Günlük İngilizce", descTr:"Her gün karşına çıkan kelimeler", nameAr:"الإنجليزية اليومية", descAr:"كلمات تلقاها كل يوم", free:true, price:29, src:"NGSL", words:W(`
 ability=yetenek, beceri|the power or skill to do something|She has a rare ability to calm a nervous crowd.|1
@@ -1344,7 +1344,7 @@ function emo(o){
    ~300KB JSON'u LS'e kopyalamak kotayı şişirir, SW zaten aynı garantiyi veriyor.
    Yukarıdaki inline listeler yalnızca fetch sonuçlanana kadarki ilk milisaniyeler ve
    SW'siz uç durumlar için anlık fallback olarak kalır. */
-const PACK_URLS={course:"packs/course-a1.json", cefr:"packs/cefr.json", core:"packs/core.json", academic:"packs/academic.json", exam:"packs/exam.json"};
+const PACK_URLS={course:"packs/course.json", cefr:"packs/cefr.json", core:"packs/core.json", academic:"packs/academic.json", exam:"packs/exam.json"};
 async function loadPacks(){
   const keys=Object.keys(PACK_URLS);
   const res=await Promise.allSettled(keys.map(k=>fetch(PACK_URLS[k]).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })));
@@ -1354,6 +1354,7 @@ async function loadPacks(){
     const k=keys[i];
     if(k==="course" && r.value && Array.isArray(r.value.units)){
       PACKS.course.units=r.value.units;
+      PACKS.course.levels=r.value.levels||[];
       PACKS.course.words=r.value.units.flatMap(u=>u.words||[]);
       any=true; return;
     }
@@ -3021,7 +3022,7 @@ function renderPath(){
   const pm=$("#pathMeta");
   if(pm) pm.innerHTML=`<span>${T("Streak","Seri","سلسلة")} <b>${effStreak()}</b></span><span>${T("Level","Sv","المستوى")} <b>${levelInfo().lvl}</b> · <b>${S.xp}</b> XP</span><span>${T("Steps","Adım","خطوات")} <b>${stepsDone}</b>/${u.length*4}</span>`;
   const subUnits = pk==="course"
-    ? T("grammar, sentences, dialogues","gramer, cümle, diyalog","قواعد وجمل وحوار")
+    ? (((PACKS.course&&PACKS.course.levels)||[]).join("–")||"A1")+" · "+T("grammar, sentences, dialogues","gramer, cümle, diyalog","قواعد وجمل وحوار")
     : T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime",PTH_UNIT+" كلمات لكل وحدة");
   $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite","وحدة")} · ${subUnits}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam","خطوة مكتملة")} · ${done}/${u.length} ${T("units done","ünite bitti","وحدة مكتملة")} · ${T("60%+ unlocks the next","%60+ açar","+60% يفتح التالي")}`;
   renderPathChips();
@@ -3040,7 +3041,8 @@ function renderPath(){
   u.forEach(x=>{
     const lvl=x.words[0]&&x.words[0].lvl;
     if(pk==="course"){
-      if(x.i===0) html+=`<div class="pchapter"><span><b>A1</b> · ${T("Course","Kurs","دورة")}</span></div>`;
+      const cl=x.course&&x.course.level;
+      if(cl && cl!==lastLvl){ lastLvl=cl; html+=`<div class="pchapter"><span><b>${cl}</b> · ${T("Course","Kurs","دورة")}</span></div>`; }
     } else if(pk==="cefr" && lvl){
       if(lvl!==lastLvl){ lastLvl=lvl; html+=`<div class="pchapter"><span><b>${lvl}</b> · ${S.lang==="ar"?(LVL_AR[lvl]||""):(LVL_NAME[lvl]||"")}</span></div>`; }
     } else if(x.i%5===0){

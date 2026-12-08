@@ -1,10 +1,10 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v19"; // v19: A1 kurs motoru (gramer + cümle + diyalog)
+const CACHE = "yol-v21"; // v21: A1–A2 kurs yolu (60 ünite)
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./packs/course-a1.json",
+  "./packs/course.json",
   "./packs/cefr.json",
   "./packs/core.json",
   "./packs/academic.json",
