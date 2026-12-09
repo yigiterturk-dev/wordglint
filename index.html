@@ -3091,9 +3091,9 @@ function renderPro(){
       <li>🚫 ${T("No ads, ever","Reklamsız","بدون إعلانات")}</li>
     </ul>
     <div class="proPrice">${st?proStatus():T("Lifetime · $9.99","Ömür boyu · $9.99","مدى الحياة · 9.99$")}</div>
-    ${st?`<div class="proActive">✓ ${proStatus()}</div>`:`<button class="btn primary" onclick="proContact()">${T("Contact to buy","Satın almak için yaz","تواصل للشراء")}</button>
+    ${st?`<div class="proActive">✓ ${proStatus()}</div>`:(NATIVE_FREE?`<div class="proActive">${T("Pro is coming soon","Pro yakında","Pro قريبًا")}</div>`:`<button class="btn primary" onclick="proContact()">${T("Contact to buy","Satın almak için yaz","تواصل للشراء")}</button>
       <div class="proRedeem"><input id="proCode" placeholder="YOL-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn ghost" onclick="redeemPro()">${T("Activate","Etkinleştir","تفعيل")}</button></div>
-      <div id="proMsg" class="faint" style="margin-top:8px;min-height:18px"></div>`}`;
+      <div id="proMsg" class="faint" style="margin-top:8px;min-height:18px"></div>`)}`;
 }
 function proContact(){
   const body=`Yol Pro satın almak istiyorum.\nDil: ${S.lang}\nKurs: ${pthPack||"-"}\n`;

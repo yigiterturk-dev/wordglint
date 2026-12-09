@@ -1,52 +1,27 @@
-# App Store listing — Wordglint (en-US, iOS v1)
+# App Store listing — Yol (en-US)
 
-**App name (30):** Wordglint: English Vocabulary
+**App name:** Yol: English A1–C1
+**Subtitle:** Grammar, speaking, stories
+**Promotional text:** Learn English step by step — A1 to C1, offline. Arabic and Turkish support.
 
-**Subtitle (30):** Vocabulary in 60-second rounds
+**Description:**
+Yol is a complete English course from A1 to C1, built for Arabic and Turkish speakers.
 
-**Promotional text (170):**
-Academic & everyday English vocabulary in 60-second rounds. Offline.
+• 150 units across A1, A2, B1, B2 and C1
+• Each unit: grammar note, example sentences, dialogue, word practice and a unit test
+• Speaking practice with microphone and a record-and-listen fallback
+• 20 short stories with audio, translation and comprehension questions
+• Grammar reference with 150 patterns
+• Daily quests, streaks, XP and weekly progress
+• Works offline. No account, no ads, no tracking.
+• Interface and meanings in Arabic, Turkish or English
 
-**Full description (4000):**
-Wordglint turns vocabulary practice into 60-second rounds you can play with one
-hand, on the bus, with no connection.
+Start with real beginner words, build sentences, then speak. Your progress stays on your device.
 
-Words flash past. You catch them — put them back in order, decide whether you saw
-them, pick the meaning, or type the word from its definition. Memory and vocabulary
-sharpen at the same time.
-
-WORD PACKS BUILT ON PUBLISHED RESEARCH
-• Everyday English — the New General Service List, 2,712 core words that cover the
-  great majority of general English
-• Academic Core — Coxhead's Academic Word List, 570 word families, the backbone of
-  university reading and writing
-• IELTS & TOEFL — the New Academic Word List, 963 words drawn from academic texts
-
-Every word comes with a plain English definition, a natural example sentence, and a
-difficulty level. No invented word lists.
-
-FIVE WAYS TO PRACTISE
-⚡ Recall the Order — rebuild the sequence you just saw
-🎯 Was It There? — swipe seen / not seen
-🧠 Pick the Meaning — four options, one right
-✍️ Type It Out — meaning in, word out
-⏱ Beat the Clock — as many as you can in 60 seconds
-
-📝 Mock Test — 20 mixed questions with a breakdown by question type
-
-BUILT TO KEEP YOU COMING BACK
-• Daily Spark — the same deck for everyone, every day
-• Streaks, levels, XP, 16 badges
-• Weak Words deck — everything you got wrong, from every pack
-• Starred words and a searchable dictionary with per-word progress
-
-ENGLISH OR TURKISH
-Meanings and the whole interface switch between English definitions and Turkish
-translations. Learning English from Turkish? Turn on Turkish. Studying in English?
-Leave it in English.
-
-WORKS OFFLINE
-Everything is on your device. No account, no sign-up, no tracking.
-
+**Keywords:** English,learn English,CEFR,A1,C1,vocabulary,grammar,speaking,Arabic,offline,language course
+**Support URL:** https://yol.nocturndev.com/
+**Marketing URL:** https://yol.nocturndev.com/
+**Privacy Policy URL:** https://yol.nocturndev.com/store/privacy-policy.html
 **Category:** Education
-**Keywords (100):** vocabulary,english,ielts,toefl,academic,words,flashcards,offline,esl,learn
+**Age rating:** 4+
+**Price:** Free (Pro purchases coming soon on iOS)

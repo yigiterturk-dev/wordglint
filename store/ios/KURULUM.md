@@ -1,48 +1,49 @@
-# Wordglint — iOS yayın adımları (Developer hesabı sahibi için)
+# Yol — iOS yayın adımları
 
-Gereken: Mac + Xcode (App Store'dan, ücretsiz) + Apple Developer hesabı.
-CocoaPods gerekmez (Swift Package Manager).
+Gereken: Mac + Xcode + Apple Developer hesabı. CocoaPods gerekmez (SPM).
 
-## 1. Projeyi aç
-```
-git clone https://github.com/yigiterturk-dev/wordglint.git   # ya da gönderilen zip
-cd wordglint/native
+## 1. Projeyi hazırla
+```bash
+cd native
 npm install
-npm run sync            # web dosyalarını iOS projesine kopyalar
+npm run sync          # web dosyalarını native/www ve iOS public'e kopyalar
 open ios/App/App.xcodeproj
 ```
 
 ## 2. Xcode'da imzalama
-- Sol üstte **App** hedefi → **Signing & Capabilities**
-- **Team**: kendi Developer hesabını seç
-- **Bundle Identifier**: `com.nocturndev.wordglint` (alınmışsa kendine göre değiştir, ör. `com.SENINAD.wordglint`)
-- iPhone'a takıp ▶ ile bir kez çalıştırıp dene
+- Hedef **App** → **Signing & Capabilities**
+- **Team**: kendi Developer hesabın
+- **Bundle Identifier**: `com.nocturndev.yol` (alınmışsa kendi ön ekinle değiştir)
+- iPhone'a takıp ▶ ile bir kez çalıştır.
 
-## 3. App Store Connect'te uygulama kaydı
+## 3. App Store Connect kaydı
 appstoreconnect.apple.com → Apps → **+** → New App
-- Platform: iOS · Name: **Wordglint: English Vocabulary** (alınmışsa "Wordglint – Vocabulary")
-- Primary language: English (U.S.) · Bundle ID: 2. adımdaki · SKU: `wordglint-ios-1`
+- Platform: iOS
+- Name: **Yol: English A1–C1** (alınmışsa alternatif: Yol — English Course)
+- Primary language: English (U.S.) veya Arabic
+- Bundle ID: 2. adımdaki
+- SKU: `yol-ios-1`
 
-Doldurulacaklar:
 | Alan | Değer |
 |---|---|
-| Category | Education (ikincil: Word) |
+| Category | Education |
 | Price | Free |
-| Age rating | Anketin hepsine "None" → 4+ |
-| App Privacy | **Data Not Collected** (uygulama hiçbir veri toplamıyor, hiçbir sunucuya bağlanmıyor; font bile gömülü) |
-| Privacy Policy URL | https://nocturndev.com/wordglint/privacy.html |
-| Support URL | https://nocturndev.com/wordglint/support.html |
-| Description / keywords | `listing-ios-en.md` |
-| Screenshots (6.9") | `screenshots-6.9/` klasörü (1320×2868) |
-| App icon | Projede hazır; 1024'lük: `app-icon-1024.png` |
-| Export compliance | Info.plist'te "şifreleme yok" ayarlı, soru gelmez |
+| Age rating | 4+ (ankette uygunsuz içerik yok) |
+| App Privacy | Audio Data (mikrofon/konuşma) — **not linked**, **not used for tracking**; başka veri yok |
+| Privacy Policy URL | https://yol.nocturndev.com/store/privacy-policy.html |
+| Support URL | https://yol.nocturndev.com/ |
+| Marketing URL | https://yol.nocturndev.com/ |
+| Description / keywords | `listing-ios-en.md`, `listing-ios-ar.md`, `listing-ios-tr.md` |
+| Screenshots 6.9" | `screenshots-6.9/` (1320×2868) |
+| App icon | `app-icon-1024.png` (projede de güncel) |
+| Export compliance | Info.plist'te şifreleme yok |
 
 ## 4. Yükleme
-Xcode → üst menüde cihaz olarak **Any iOS Device (arm64)** seç → **Product → Archive**
-→ Organizer açılır → **Distribute App → App Store Connect → Upload**.
-~15 dk sonra build App Store Connect'te görünür → sürüm sayfasında build'i seç → **Submit for Review**.
+Xcode → cihaz **Any iOS Device (arm64)** → **Product → Archive** → Organizer
+→ **Distribute App → App Store Connect → Upload** → App Store Connect'te build'i seç → Submit for Review.
 
-## Bu sürümde bilerek kapalı olanlar
-- **Satın alma ve reklam yok**: iOS'ta tüm paketler ücretsiz açık. (Web sürümündeki satın al/reklam ekranları iOS'ta hiç görünmez.)
-- **Düello linki yok**: iOS'ta link üretemediği için buton gizli.
-Review notuna yazılabilir: *"All content is free and available offline. No account, no data collection."*
+## Notlar
+- iOS'ta **harici Pro satın alma gizli**; ekranda “Pro yakında” görünür. Apple kuralı gereği IAP gelene kadar böyle.
+- Reklam yok, hesap yok, analitik yok.
+- Mikrofon yalnızca konuşma pratiğinde; ses bizde saklanmaz. Info.plist'te izin açıklamaları hazır.
+- Review notu: “All content is free and offline. No account, no ads, no tracking. Microphone is used only for optional speaking practice.”
