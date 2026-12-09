@@ -886,6 +886,17 @@
   .gex>div{background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
   .gex b{display:block;font-family:var(--disp);font-size:13.5px;color:var(--ink)}
   .gex span{display:block;margin-top:2px;font-size:11.5px;color:var(--ink3)}
+  /* ---------- v30: günlük görevler ---------- */
+  .questCard{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
+  .questCard.done{border-color:rgba(57,170,120,.5)}
+  .qIcon{flex:0 0 auto;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:#f3e6cc;border:1px solid var(--line)}
+  .qBody{flex:1;min-width:0}
+  .qBody b{display:block;font-family:var(--disp);font-size:13.5px;color:var(--ink)}
+  .qBar{display:block;height:7px;border-radius:4px;background:#e9dcc3;margin-top:6px;overflow:hidden}
+  .qBar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--spark2),var(--spark1));transition:width .5s}
+  .qMeta{display:block;margin-top:4px;font-size:10.5px;color:var(--ink3)}
+  .qClaim{flex:0 0 auto;border:none;border-radius:99px;padding:8px 12px;background:linear-gradient(180deg,var(--spark1),var(--spark2));color:#fff6e8;font-family:var(--disp);font-size:11px;font-weight:700;cursor:pointer}
+  .qDone{flex:0 0 auto;color:var(--mint);font-weight:700}
 </style>
 </head>
 <body>
@@ -936,6 +947,7 @@
       <div class="daily pathcard" id="pathCard" onclick="openPath()"></div>
       <div class="daily" id="dailyCard" onclick="startDaily()"></div>
       <div class="daily" id="storiesCard" onclick="openStories()"></div>
+      <div class="daily" id="questsCard" onclick="openQuests()"></div>
 
       <div class="lbl"><span>Mode</span></div>
       <div class="modes" id="modes"></div>
@@ -1139,6 +1151,13 @@
       <span class="faint disp" id="storyLevel" style="margin-left:auto;font-size:13px;font-weight:600"></span></div>
     <div class="scroll" id="storyBody"></div>
     <div class="cta" id="storyCta"></div>
+  </section>
+
+  <!-- QUESTS -->
+  <section id="quests" class="screen">
+    <div class="backrow"><div class="bk" onclick="go('home')">‹</div><h2 id="questsTitle">Daily quests</h2></div>
+    <div class="scroll" id="questsList"></div>
+    <div class="cta"><button class="btn primary" onclick="go('home')">Close</button></div>
   </section>
 
   <!-- GRAMMAR -->
@@ -1460,9 +1479,10 @@ let S = {
   native:LS.get("native",null), course:LS.get("course",null), // çoklu dil: konuşulan dil → öğrenilen kurs
   hist:LS.get("hist",{}), bestStreak:LS.get("bestStreak",0), // günlük XP geçmişi + en iyi seri
   stories:LS.get("stories",{}), // okunan hikâyeler: {id: pct}
+  quests:LS.get("quests",null), // günlük görevler
 };
 if(!Array.isArray(S.owned)) S.owned=[];
-function save(){ ["xp","streak","best","runs","scoreSum","lastDay","dailyDate","daily","dailyDone","dailyPct","wordsSeen","dailyRuns","haptic","seenOnb","pro","owned","sound","showMean","goal","examRuns","lang","native","course","hist","bestStreak","stories"].forEach(k=>LS.set(k,S[k])); }
+function save(){ ["xp","streak","best","runs","scoreSum","lastDay","dailyDate","daily","dailyDone","dailyPct","wordsSeen","dailyRuns","haptic","seenOnb","pro","owned","sound","showMean","goal","examRuns","lang","native","course","hist","bestStreak","stories","quests"].forEach(k=>LS.set(k,S[k])); }
 /* v7: hedef sınav (smsk_goal) — günlük tur hedefi hedefe göre: sınav=3, merak=1 */
 const GOALS={
   ielts:  {e:"\ud83c\uddec\ud83c\udde7", name:"IELTS",   chip:"IELTS \u00b7 academic vocabulary", chipTr:"IELTS \u00b7 akademik kelime", goal:3, pack:"exam"},
@@ -1560,6 +1580,7 @@ function detectLang(){
   return "en";
 }
 S.lang=detectLang();
+function T(en,tr,ar){ return S.lang==="ar"?(ar||en):S.lang==="tr"?tr:en; }
 if(!S.native) S.native=S.lang;
 if(!S.course) S.course=(COURSE_OFFER[S.native]||[])[0]||null;
 if(!S.bestStreak) S.bestStreak=S.streak||0;
@@ -2077,7 +2098,7 @@ function refreshHome(){
   // v7: hedef çipi
   const gc=$("#goalChip"), gm=GOALS[S.goal];
   if(gc){ if(gm){ gc.style.display=""; gc.innerHTML="🎯 <b>"+((S.lang==="tr"&&gm.chipTr)?gm.chipTr:gm.chip)+"</b>"; } else gc.style.display="none"; }
-  renderModes(); renderPacks(); renderDaily(); renderExamCard(); renderStoriesCard();
+  renderModes(); renderPacks(); renderDaily(); renderExamCard(); renderStoriesCard(); renderQuestsCard();
 }
 /* v7: mini deneme kartı — modlardan AYRI giriş, seçili paketten 20 soruluk karışık sınav */
 function renderExamCard(){
@@ -2098,6 +2119,45 @@ function renderDaily(){
   el.innerHTML=`<span class="emo">${YI.cal}</span>
     <span class="t"><b>Daily Spark</b><div class="d">${dt} · ${dailyModeLabel()} · ${S.lang==="ar"?"نفس البطاقة للجميع":S.lang==="tr"?"herkese aynı deste":"same deck for everyone"}</div></span>
     <span class="badge ${played?'done':''}">${played?((S.lang==="ar"?"لعبت ✓ ":S.lang==="tr"?"oynadın ✓ ":"played ✓ ")+(S.dailyPct||0)+'%'):(S.lang==="ar"?"العب":S.lang==="tr"?"Oyna":"Play")}</span>`;
+}
+
+/* ============ GÜNLÜK GÖREVLER ============ */
+const QUESTS=[
+  {id:"lessons",icon:"📘",goal:2,xp:20,en:"Complete 2 lessons",tr:"2 ders tamamla",ar:"أكمل درسين"},
+  {id:"stories",icon:"📖",goal:1,xp:20,en:"Read 1 story",tr:"1 hikâye oku",ar:"اقرأ قصة واحدة"},
+  {id:"speak",icon:"🎤",goal:3,xp:20,en:"Speak 3 sentences",tr:"3 cümle söyle",ar:"قل 3 جمل"},
+  {id:"xp",icon:"⚡",goal:40,xp:20,en:"Earn 40 XP",tr:"40 XP kazan",ar:"اجمع 40 نقطة"}
+];
+function questToday(){ if(!S.quests||S.quests.date!==today()) S.quests={date:today(),lessons:0,stories:0,speak:0,claimed:{}}; return S.quests; }
+function questProg(q){ if(q.id==="xp") return ((S.hist&&S.hist[today()])||{}).xp||0; return (questToday()[q.id])||0; }
+function questAdd(key,n=1){ const q=questToday(); q[key]=(q[key]||0)+n; save(); renderQuestsCard(); if($("#quests").classList.contains("on")) renderQuests(); }
+function addXP(n){ S.xp+=n; const t=today(); if(!S.hist||typeof S.hist!=="object") S.hist={}; const h=S.hist[t]||{xp:0,rounds:0}; h.xp=(h.xp||0)+n; S.hist[t]=h; save(); }
+function renderQuestsCard(){
+  const el=$("#questsCard"); if(!el) return;
+  const qs=questToday();
+  const done=QUESTS.filter(q=>questProg(q)>=q.goal).length;
+  const claimable=QUESTS.filter(q=>questProg(q)>=q.goal&&!qs.claimed[q.id]).length;
+  el.innerHTML=`<span class="emo">🎯</span><span class="t"><b>${T("Daily quests","Günlük görevler","مهام يومية")}</b><div class="d">${done}/${QUESTS.length} · ${claimable?T("Claim your XP","XP'ni al","استلم نقاطك"):T("Keep going","Devam et","واصل")}</div></span><span class="badge">${claimable?T("Claim","Al","استلم"):T("Open","Aç","افتح")}</span>`;
+}
+function openQuests(){ renderQuests(); go("quests"); }
+function renderQuests(){
+  const title=$("#questsTitle"); if(title) title.textContent=T("Daily quests","Günlük görevler","مهام يومية");
+  const el=$("#questsList"); if(!el) return;
+  const qs=questToday();
+  el.innerHTML=QUESTS.map(q=>{
+    const p=Math.min(q.goal,questProg(q)), pct=Math.round(p/q.goal*100), done=questProg(q)>=q.goal, claimed=!!qs.claimed[q.id];
+    const label=S.lang==="ar"?q.ar:S.lang==="tr"?q.tr:q.en;
+    return `<div class="questCard ${done?'done':''}"><span class="qIcon">${q.icon}</span>
+      <span class="qBody"><b>${esc(label)}</b><span class="qBar"><i style="width:${pct}%"></i></span><span class="qMeta">${p}/${q.goal} · +${q.xp} XP</span></span>
+      ${done&&!claimed?`<button class="qClaim" onclick="questClaim('${q.id}')">${T("Claim","Al","استلم")}</button>`:claimed?`<span class="qDone">✓</span>`:""}
+    </div>`;
+  }).join("");
+}
+function questClaim(id){
+  const q=QUESTS.find(x=>x.id===id); if(!q) return;
+  const qs=questToday(); if(qs.claimed[id]||questProg(q)<q.goal) return;
+  qs.claimed[id]=true; addXP(q.xp); save(); buzz(8);
+  if($("#quests").classList.contains("on")) renderQuests(); renderQuestsCard();
 }
 
 /* ============ GRAMER REHBERİ ============ */
@@ -2207,7 +2267,7 @@ function storyFinish(){
   if(!S.stories) S.stories={};
   S.stories[s.id]=Math.max(S.stories[s.id]||0,pct);
   const gained=20+storyQOk*5;
-  S.xp+=gained; recordDay(gained); save();
+  S.xp+=gained; recordDay(gained); save(); questAdd("stories",1);
   const body=$("#storyBody");
   body.innerHTML=`<div class="stq" style="text-align:center"><div class="big" style="font-size:40px">📖</div>
     <div class="disp" style="font-size:22px;font-weight:700;margin-top:6px">${T("Story complete","Hikâye tamamlandı","اكتملت القصة")}</div>
@@ -3690,7 +3750,7 @@ function speakResult(transcript, ok, skipped){
     else out.innerHTML=`<b class="${ok?'ok':'no'}">${ok?'✓':'✗'}</b> ${esc(transcript)}`;
   }
   const btn=$("#lBtn"); if(btn){ btn.textContent=T("Continue","Devam","متابعة"); btn.disabled=false; }
-  if(!skipped){ if(ok) onCorrect(); else onWrong("lesson"); }
+  if(!skipped){ questAdd("speak",1); if(ok) onCorrect(); else onWrong("lesson"); }
 }
 function speakStart(){
   const ex=LES&&LES.ex[LES.i]; if(!ex) return;
@@ -3740,6 +3800,7 @@ function speakSelf(){
   LES.answered=true;
   const out=$("#speakOut"); if(out) out.innerHTML=`<b class="ok">✓</b> ${T("Nice speaking!","Güzel konuştun!","أحسنت!")}`;
   const btn=$("#lBtn"); if(btn){ btn.textContent=T("Continue","Devam","متابعة"); btn.disabled=false; }
+  questAdd("speak",1);
   onCorrect();
 }
 const LES_PRAISE_EN=["Nice!","Correct!","Yes!","Great!","Exactly!"];
@@ -3826,6 +3887,7 @@ function lesFinish(){
   }
   rMode="lesson"; rPack=LES.pack; rN=seq.length||total; runDaily=false; runDuel=null;
   runSeed=(Math.random()*4294967296)>>>0; sequence=seq;
+  questAdd("lessons",1);
   finish({ok, total, rows});
   requestAnimationFrame(()=>{
     $$("#review .rrow").forEach((el,idx)=>{
