@@ -878,6 +878,14 @@
   .stopt.ok{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint);background:rgba(57,226,154,.1)}
   .stopt.no{border-color:var(--miss);box-shadow:0 0 0 1px var(--miss);background:rgba(255,84,112,.12)}
   .stopt:disabled{cursor:default}
+  /* ---------- v29: gramer rehberi ---------- */
+  .gcard{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+  .gname{font-family:var(--disp);font-size:14px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.6px}
+  .gnote{margin-top:6px;font-size:13px;line-height:1.5;color:var(--ink2)}
+  .gex{margin-top:9px;display:flex;flex-direction:column;gap:6px}
+  .gex>div{background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .gex b{display:block;font-family:var(--disp);font-size:13.5px;color:var(--ink)}
+  .gex span{display:block;margin-top:2px;font-size:11.5px;color:var(--ink3)}
 </style>
 </head>
 <body>
@@ -1133,6 +1141,13 @@
     <div class="cta" id="storyCta"></div>
   </section>
 
+  <!-- GRAMMAR -->
+  <section id="grammar" class="screen">
+    <div class="backrow"><div class="bk" onclick="go('settings')">‹</div><h2 id="grammarTitle">Grammar</h2></div>
+    <div class="scroll" id="grammarList"></div>
+    <div class="cta"><button class="btn primary" onclick="go('settings')">Close</button></div>
+  </section>
+
   <!-- BADGES -->
   <section id="badges" class="screen">
     <div class="backrow"><div class="bk" onclick="go('home')">‹</div><h2>Badges</h2>
@@ -1150,6 +1165,7 @@
     <div class="setrow" onclick="openCourseSetup()" style="cursor:pointer"><span id="setLangLabel">Language &amp; course</span> <span class="faint"><span id="setLang">English</span> · <span id="setCourse">—</span> ›</span></div>
     <div class="setrow" onclick="cycleGoal()" style="cursor:pointer">Your goal <span class="faint"><span id="setGoal">—</span> ›</span></div>
     <div class="setrow" onclick="go('dict')" style="cursor:pointer">Dictionary & progress <span class="faint">›</span></div>
+    <div class="setrow" onclick="openGrammar()" style="cursor:pointer"><span id="grammarLbl">Grammar reference</span> <span class="faint">›</span></div>
     <div class="setrow" onclick="reportIssue()" style="cursor:pointer"><span id="reportLbl">Report a problem</span> <span class="faint">›</span></div>
     <div class="setrow" onclick="go('badges')" style="cursor:pointer">My badges <span class="faint"><span id="setBadgeN"></span> ›</span></div>
     <div class="setrow" onclick="go('stats')" style="cursor:pointer">My stats <span class="faint">›</span></div>
@@ -1408,7 +1424,7 @@ async function loadPacks(){
     }
     if(Array.isArray(r.value) && r.value.length){ PACKS[k].words=r.value; any=true; }
   });
-  if(any){ applyMeaningLang(); rebuildMix(); refreshHome(); if(typeof renderPacks==="function") renderPacks(); if($("#dict").classList.contains("on")) renderDict(); if($("#path").classList.contains("on") && typeof renderPath==="function") renderPath(); } // kart sayıları + sözlük + yol tazelensin
+  if(any){ applyMeaningLang(); rebuildMix(); refreshHome(); if(typeof renderPacks==="function") renderPacks(); if($("#dict").classList.contains("on")) renderDict(); if($("#path").classList.contains("on") && typeof renderPath==="function") renderPath(); if($("#grammar").classList.contains("on") && typeof renderGrammar==="function") renderGrammar(); } // kart sayıları + sözlük + yol tazelensin
 }
 /* mix'i paketler yüklenince yeniden üret: SABİT tohumlu deterministik seçim.
    Günlük Kelimşek mix'ten dağıttığı için liste her cihazda AYNI olmalı —
@@ -1533,7 +1549,7 @@ const I18N_TR={
  "Academic band verbs":"Akademik kelime","No exam, just fluency":"Sınavsız, keyfine",
  "Yol · works offline · v2":"Yol · يعمل دون اتصال · v2",
 };
-const I18N_AR={"Continue":"متابعة","Skip":"تخطٍ","Start":"ابدأ","Start ⚡":"ابدأ ⚡","Again":"مرة أخرى","Again ⚡":"مرة أخرى ⚡","Home":"الرئيسية","Share":"مشاركة","Duel":"مبارزة","Rematch":"مباراة إعادة","Close":"إغلاق","Show more":"عرض المزيد","Undo":"تراجع","Not now":"ليس الآن","Later":"لاحقًا","Accept ⚡":"قبول ⚡","Share 📤":"مشاركة 📤","Duel ⚔️":"مبارزة ⚔️","Rematch ⚔️":"مباراة إعادة ⚔️","STREAK":"سلسلة","Streak":"سلسلة","Level":"المستوى","Mode":"الوضع","Mock test":"اختبار تجريبي","Word pack":"حزمة كلمات","Difficulty":"الصعوبة","All":"الكل","Basic":"مبتدئ","Mid":"متوسط","Advanced":"متقدم","Words per round":"كلمات لكل جولة","Speed":"السرعة","Easy":"سهل","Normal":"عادي","Lightning":"برق","Stats":"الإحصائيات","Badges":"الشارات","Settings":"الإعدادات","Dictionary":"القاموس","📖 Dictionary":"📖 القاموس","Best %":"أفضل %","Rounds":"الجولات","Average %":"المتوسط %","Total XP":"إجمالي XP","Haptics":"الاهتزاز","Sound":"الصوت","Show meanings":"إظهار المعاني","Language":"اللغة","Your goal":"هدفك","Dictionary & progress":"القاموس والتقدم","My badges":"شاراتي","My stats":"إحصائياتي","Reset all data":"إعادة تعيين جميع البيانات","Recall the Order":"تذكّر الترتيب","Was It There?":"هل كان موجودًا؟","Pick the Meaning":"اختر المعنى","Type It Out":"اكتبها","Beat the Clock":"اضغط في الوقت","Mock Test":"اختبار تجريبي","Daily Spark":"شرارة يومية","Rebuild the sequence":"أعد ترتيب التسلسل","Swipe seen / not seen":"اسحب: رأيت / لم أرَ","Four options, one right":"أربعة خيارات، واحد صحيح","Meaning in, word out":"المعنى أولًا، ثم اكتب الكلمة","How many in 60 seconds?":"كم كلمة في 60 ثانية؟","Academic band vocabulary":"مفردات نطاق أكاديمي","Academic reading & writing":"قراءة وكتابة أكاديمية","The Academic Word List":"قائمة الكلمات الأكاديمية","ORDER":"الترتيب","RECOGNITION":"التعرف","MEANING":"المعنى","TYPING":"الكتابة","BEAT THE CLOCK":"اسبق الوقت","MOCK TEST":"اختبار تجريبي","Seen":"رأيت","New":"جديد","Learning":"قيد التعلم","Weak":"ضعيف","Learned":"متعلم","✓ Seen":"✓ رأيت","✗ New":"✗ جديد","Free":"مجاني","Unlocked":"مفتوح","Play ⚡":"العب ⚡","🎯 Your goal":"🎯 هدفك","🔒 Your goal":"🔒 هدفك","🔒 Locked":"🔒 مقفل","No results":"لا توجد نتائج","Everyday English":"الإنجليزية اليومية","Academic Core":"الأساس الأكاديمي","Spark Mix":"مزيج سبارك","IELTS & TOEFL":"آيلتس وتوفل","Weak Words":"كلمات ضعيفة","Starred":"المفضلة","New badge!":"شارة جديدة!","tap to continue":"انقر للمتابعة","Duel!":"مبارزة!","Pack":"حزمة","Choose how to unlock this pack:":"اختر كيف تريد فتح هذه الحزمة:","Watch an ad":"شاهد إعلانًا","Buy this pack":"اشترِ هذه الحزمة","Yol Pro":"Yol Pro","Which is the meaning?":"ما المعنى الصحيح؟","This is the meaning — what is the word?":"هذا هو المعنى — ما الكلمة؟","💡 sentence hint":"💡 تلميح في جملة","type the word…":"اكتب الكلمة…","search word or meaning…":"ابحث عن كلمة أو معنى…","Vocabulary at spark speed":"مفردات بسرعة الوميض","Remember what you saw":"تذكّر ما رأيت","Build a streak, beat a friend":"بنِ سلسلة يومية وتحدَّ صديقًا","What are you working towards?":"ما الذي تسعى إليه؟","University study":"دراسة جامعية","Just everyday English":"إنجليزية الحياة اليومية فقط","Academic band verbs":"أفعال المستوى الأكاديمي","No exam, just fluency":"بلا امتحان، الطلاقة فقط","Yol · works offline · v2":"Yol · يعمل دون اتصال · v2","Report a problem":"أبلغ عن مشكلة"};
+const I18N_AR={"Continue":"متابعة","Skip":"تخطٍ","Start":"ابدأ","Start ⚡":"ابدأ ⚡","Again":"مرة أخرى","Again ⚡":"مرة أخرى ⚡","Home":"الرئيسية","Share":"مشاركة","Duel":"مبارزة","Rematch":"مباراة إعادة","Close":"إغلاق","Show more":"عرض المزيد","Undo":"تراجع","Not now":"ليس الآن","Later":"لاحقًا","Accept ⚡":"قبول ⚡","Share 📤":"مشاركة 📤","Duel ⚔️":"مبارزة ⚔️","Rematch ⚔️":"مباراة إعادة ⚔️","STREAK":"سلسلة","Streak":"سلسلة","Level":"المستوى","Mode":"الوضع","Mock test":"اختبار تجريبي","Word pack":"حزمة كلمات","Difficulty":"الصعوبة","All":"الكل","Basic":"مبتدئ","Mid":"متوسط","Advanced":"متقدم","Words per round":"كلمات لكل جولة","Speed":"السرعة","Easy":"سهل","Normal":"عادي","Lightning":"برق","Stats":"الإحصائيات","Badges":"الشارات","Settings":"الإعدادات","Dictionary":"القاموس","📖 Dictionary":"📖 القاموس","Best %":"أفضل %","Rounds":"الجولات","Average %":"المتوسط %","Total XP":"إجمالي XP","Haptics":"الاهتزاز","Sound":"الصوت","Show meanings":"إظهار المعاني","Language":"اللغة","Your goal":"هدفك","Dictionary & progress":"القاموس والتقدم","My badges":"شاراتي","My stats":"إحصائياتي","Reset all data":"إعادة تعيين جميع البيانات","Recall the Order":"تذكّر الترتيب","Was It There?":"هل كان موجودًا؟","Pick the Meaning":"اختر المعنى","Type It Out":"اكتبها","Beat the Clock":"اضغط في الوقت","Mock Test":"اختبار تجريبي","Daily Spark":"شرارة يومية","Rebuild the sequence":"أعد ترتيب التسلسل","Swipe seen / not seen":"اسحب: رأيت / لم أرَ","Four options, one right":"أربعة خيارات، واحد صحيح","Meaning in, word out":"المعنى أولًا، ثم اكتب الكلمة","How many in 60 seconds?":"كم كلمة في 60 ثانية؟","Academic band vocabulary":"مفردات نطاق أكاديمي","Academic reading & writing":"قراءة وكتابة أكاديمية","The Academic Word List":"قائمة الكلمات الأكاديمية","ORDER":"الترتيب","RECOGNITION":"التعرف","MEANING":"المعنى","TYPING":"الكتابة","BEAT THE CLOCK":"اسبق الوقت","MOCK TEST":"اختبار تجريبي","Seen":"رأيت","New":"جديد","Learning":"قيد التعلم","Weak":"ضعيف","Learned":"متعلم","✓ Seen":"✓ رأيت","✗ New":"✗ جديد","Free":"مجاني","Unlocked":"مفتوح","Play ⚡":"العب ⚡","🎯 Your goal":"🎯 هدفك","🔒 Your goal":"🔒 هدفك","🔒 Locked":"🔒 مقفل","No results":"لا توجد نتائج","Everyday English":"الإنجليزية اليومية","Academic Core":"الأساس الأكاديمي","Spark Mix":"مزيج سبارك","IELTS & TOEFL":"آيلتس وتوفل","Weak Words":"كلمات ضعيفة","Starred":"المفضلة","New badge!":"شارة جديدة!","tap to continue":"انقر للمتابعة","Duel!":"مبارزة!","Pack":"حزمة","Choose how to unlock this pack:":"اختر كيف تريد فتح هذه الحزمة:","Watch an ad":"شاهد إعلانًا","Buy this pack":"اشترِ هذه الحزمة","Yol Pro":"Yol Pro","Which is the meaning?":"ما المعنى الصحيح؟","This is the meaning — what is the word?":"هذا هو المعنى — ما الكلمة؟","💡 sentence hint":"💡 تلميح في جملة","type the word…":"اكتب الكلمة…","search word or meaning…":"ابحث عن كلمة أو معنى…","Vocabulary at spark speed":"مفردات بسرعة الوميض","Remember what you saw":"تذكّر ما رأيت","Build a streak, beat a friend":"بنِ سلسلة يومية وتحدَّ صديقًا","What are you working towards?":"ما الذي تسعى إليه؟","University study":"دراسة جامعية","Just everyday English":"إنجليزية الحياة اليومية فقط","Academic band verbs":"أفعال المستوى الأكاديمي","No exam, just fluency":"بلا امتحان، الطلاقة فقط","Yol · works offline · v2":"Yol · يعمل دون اتصال · v2","Report a problem":"أبلغ عن مشكلة","Grammar reference":"مرجع القواعد"};
 
 function detectLang(){
   // Konuşulan dil (native) açıkça seçildiyse o. Yoksa cihaz diline bak.
@@ -2082,6 +2098,27 @@ function renderDaily(){
   el.innerHTML=`<span class="emo">${YI.cal}</span>
     <span class="t"><b>Daily Spark</b><div class="d">${dt} · ${dailyModeLabel()} · ${S.lang==="ar"?"نفس البطاقة للجميع":S.lang==="tr"?"herkese aynı deste":"same deck for everyone"}</div></span>
     <span class="badge ${played?'done':''}">${played?((S.lang==="ar"?"لعبت ✓ ":S.lang==="tr"?"oynadın ✓ ":"played ✓ ")+(S.dailyPct||0)+'%'):(S.lang==="ar"?"العب":S.lang==="tr"?"Oyna":"Play")}</span>`;
+}
+
+/* ============ GRAMER REHBERİ ============ */
+function openGrammar(){ renderGrammar(); go("grammar"); }
+function renderGrammar(){
+  const title=$("#grammarTitle"); if(title) title.textContent=T("Grammar reference","Gramer rehberi","مرجع القواعد");
+  const el=$("#grammarList"); if(!el) return;
+  const units=(PACKS.course&&PACKS.course.units)||[];
+  if(!units.length){ el.innerHTML=`<p class="faint" style="text-align:center;padding:20px 0">${T("Loading…","Yükleniyor…","جارٍ التحميل…")}</p>`; return; }
+  let html="", last="";
+  units.forEach(u=>{
+    if(u.level!==last){ last=u.level; html+=`<div class="pchapter"><span><b>${u.level}</b></span></div>`; }
+    const note=(u.grammar&&u.grammar.note&&(u.grammar.note[S.lang]||u.grammar.note.ar))||"";
+    const exs=((u.grammar&&u.grammar.examples)||[]).slice(0,2);
+    html+=`<div class="gcard">
+      <div class="gname">${esc(u.grammar.name)}</div>
+      <div class="gnote" dir="auto">${esc(note)}</div>
+      <div class="gex">${exs.map(e=>`<div><b dir="auto">${esc(e.en)}</b><span dir="auto">${esc(S.lang==="tr"?e.tr:e.ar)}</span></div>`).join("")}</div>
+    </div>`;
+  });
+  el.innerHTML=html;
 }
 
 /* ============ HİKÂYELER ============ */
