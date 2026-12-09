@@ -13,3 +13,5 @@ data/cefr-gen/*.txt
 data/course/gen-*.txt
 
 data/stories/gen-*.txt
+
+data/stories/gen2-log.txt

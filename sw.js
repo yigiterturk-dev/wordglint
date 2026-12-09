@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v25"; // v25: hikâyeler + konuşma pratiği
+const CACHE = "yol-v26"; // v26: B2/C1 hikâyeleri (20)
 const ASSETS = [
   "./",
   "./index.html",
