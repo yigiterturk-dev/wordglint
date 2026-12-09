@@ -897,6 +897,18 @@
   .qMeta{display:block;margin-top:4px;font-size:10.5px;color:var(--ink3)}
   .qClaim{flex:0 0 auto;border:none;border-radius:99px;padding:8px 12px;background:linear-gradient(180deg,var(--spark1),var(--spark2));color:#fff6e8;font-family:var(--disp);font-size:11px;font-weight:700;cursor:pointer}
   .qDone{flex:0 0 auto;color:var(--mint);font-weight:700}
+  /* ---------- v31: Yol Pro ---------- */
+  .proHero{background:linear-gradient(180deg,#fdf7e9,#f6ecd8);border:1.5px solid var(--line);border-radius:20px;padding:18px;text-align:center;margin-top:8px}
+  .proHero .proStar{font-size:42px;filter:drop-shadow(0 4px 6px rgba(201,72,42,.3))}
+  .proHero h3{font-family:var(--serif);font-size:24px;margin:6px 0 4px;color:var(--ink)}
+  .proHero p{font-size:13px;color:var(--ink3);margin:0}
+  .proList{list-style:none;padding:0;margin:14px 0}
+  .proList li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;color:var(--ink2)}
+  .proPrice{text-align:center;font-family:var(--disp);font-size:18px;font-weight:700;color:var(--spark1);margin:12px 0}
+  .proRedeem{display:flex;gap:8px;margin-top:10px}
+  .proRedeem input{flex:1;min-width:0;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:var(--disp);font-size:14px;letter-spacing:1px;color:var(--ink);outline:none}
+  .proRedeem .btn{flex:0 0 auto}
+  .proActive{text-align:center;font-family:var(--disp);font-weight:700;color:var(--mint);font-size:16px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -1153,6 +1165,13 @@
     <div class="cta" id="storyCta"></div>
   </section>
 
+  <!-- PRO -->
+  <section id="pro" class="screen">
+    <div class="backrow"><div class="bk" onclick="go('settings')">‹</div><h2 id="proTitle">Yol Pro</h2></div>
+    <div class="scroll" id="proBody"></div>
+    <div class="cta"><button class="btn primary" onclick="go('settings')">Close</button></div>
+  </section>
+
   <!-- QUESTS -->
   <section id="quests" class="screen">
     <div class="backrow"><div class="bk" onclick="go('home')">‹</div><h2 id="questsTitle">Daily quests</h2></div>
@@ -1183,6 +1202,7 @@
     <div class="setrow">Show meanings <div class="sw" id="swMean" onclick="toggleMean()"><i></i></div></div>
     <div class="setrow" onclick="openCourseSetup()" style="cursor:pointer"><span id="setLangLabel">Language &amp; course</span> <span class="faint"><span id="setLang">English</span> · <span id="setCourse">—</span> ›</span></div>
     <div class="setrow" onclick="cycleGoal()" style="cursor:pointer">Your goal <span class="faint"><span id="setGoal">—</span> ›</span></div>
+    <div class="setrow" onclick="openPro()" style="cursor:pointer">Yol Pro <span class="faint"><span id="proStatus">—</span> ›</span></div>
     <div class="setrow" onclick="go('dict')" style="cursor:pointer">Dictionary & progress <span class="faint">›</span></div>
     <div class="setrow" onclick="openGrammar()" style="cursor:pointer"><span id="grammarLbl">Grammar reference</span> <span class="faint">›</span></div>
     <div class="setrow" onclick="reportIssue()" style="cursor:pointer"><span id="reportLbl">Report a problem</span> <span class="faint">›</span></div>
@@ -1581,6 +1601,7 @@ function detectLang(){
 }
 S.lang=detectLang();
 function T(en,tr,ar){ return S.lang==="ar"?(ar||en):S.lang==="tr"?tr:en; }
+const PRO_HASHES=["6ec4454de26bf31c0b11b8f1f2207f98ef20f62a72588b93fb27678b1e097fbc", "efea77becb6f3ca0d7ec0655922f09bec01afe2af7c37bb121a89dc3281b6da0", "f086c8d61796984e97f46a0776fe8e588e60fa461d104f4baaa76a17979c8901", "7fb5dbc35c35ac85bc96cddd00964542c967a1f76bb8e06d480b36181eb22c9a", "c32224d2ccafd79f214baa76038a51e565fca7e74fdc409e7c4e625f09cc0e66", "6bc880621da43e1afc5d61dec0b8e686fdce6103461f7b966d775c05632000b5", "82ca0001aacdef0b481d362f6d675b6382bdd5aac49e4647d0d72965996fef71", "dc2a421724f00723ae4d8d2cc3c130abae98c4034d9364aecaf8cadaa857daa5", "91f79fc87f430c94ef24161d8b73c90654651a59205e0acfe603d18ada1648ef", "3e64797d0edd9808d009f42ab27e4b24ac5b33abdd19ccf267f0f3b8d8ce337b", "57ed1accd98c948499cfdc3853a489002f1ac21c19da4fa07b799e25ad51535b", "c14446378c5731f5fc6c8e151a8257103703a7a2109a155078c9d4f204d055fa"];
 if(!S.native) S.native=S.lang;
 if(!S.course) S.course=(COURSE_OFFER[S.native]||[])[0]||null;
 if(!S.bestStreak) S.bestStreak=S.streak||0;
@@ -3056,6 +3077,43 @@ function openCourseSetup(){ obI=OB.findIndex(o=>o.native); renderOb(); go("onb")
 function toggleHaptic(){ S.haptic=!S.haptic; save(); $("#swHaptic").classList.toggle("on",S.haptic); buzz(10); }
 function toggleSound(){ S.sound=!S.sound; save(); $("#swSound").classList.toggle("on",S.sound); if(S.sound){ ac(); sBlip(1); } buzz(6); }
 function toggleMean(){ S.showMean=!effShowMean(); save(); $("#swMean").classList.toggle("on",effShowMean()); buzz(6); }
+function proStatus(){ return S.pro ? T("Active ✓","Aktif ✓","مفعّل ✓") : T("Not active","Kapalı","غير مفعّل"); }
+function openPro(){ renderPro(); go("pro"); }
+function renderPro(){
+  const el=$("#proBody"); if(!el) return;
+  const st=!!S.pro;
+  el.innerHTML=`<div class="proHero"><div class="proStar">⭐</div><h3>Yol Pro</h3>
+    <p>${T("Support Yol and unlock extras.","Yol'u destekle, ekstraları aç.","ادعم Yol وافتح المزايا.")}</p></div>
+    <ul class="proList">
+      <li>❤️ ${T("Unlimited hearts in lessons","Derslerde sınırsız kalp","قلوب غير محدودة في الدروس")}</li>
+      <li>📚 ${T("All levels A1–C1 stay free","Tüm seviyeler A1–C1 ücretsiz kalır","جميع المستويات A1–C1 تبقى مجانية")}</li>
+      <li>🎯 ${T("Support new stories and levels","Yeni hikâye ve seviyeleri destekle","ادعم القصص والمستويات الجديدة")}</li>
+      <li>🚫 ${T("No ads, ever","Reklamsız","بدون إعلانات")}</li>
+    </ul>
+    <div class="proPrice">${st?proStatus():T("Lifetime · $9.99","Ömür boyu · $9.99","مدى الحياة · 9.99$")}</div>
+    ${st?`<div class="proActive">✓ ${proStatus()}</div>`:`<button class="btn primary" onclick="proContact()">${T("Contact to buy","Satın almak için yaz","تواصل للشراء")}</button>
+      <div class="proRedeem"><input id="proCode" placeholder="YOL-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn ghost" onclick="redeemPro()">${T("Activate","Etkinleştir","تفعيل")}</button></div>
+      <div id="proMsg" class="faint" style="margin-top:8px;min-height:18px"></div>`}`;
+}
+function proContact(){
+  const body=`Yol Pro satın almak istiyorum.\nDil: ${S.lang}\nKurs: ${pthPack||"-"}\n`;
+  location.href="mailto:sales@nocturndev.com?subject="+encodeURIComponent("Yol Pro")+"&body="+encodeURIComponent(body);
+}
+async function sha256hex(s){
+  const b=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function redeemPro(){
+  const inp=$("#proCode"), msg=$("#proMsg");
+  let code=(inp&&inp.value||"").trim().toUpperCase().replace(/\s+/g,"");
+  if(/^YOL[A-Z0-9]{8}$/.test(code)) code=code.slice(0,3)+"-"+code.slice(3,7)+"-"+code.slice(7);
+  if(!code){ if(msg) msg.textContent=T("Enter a code.","Kod gir.","أدخل رمزًا."); return; }
+  try{
+    const h=await sha256hex(code);
+    if(PRO_HASHES.includes(h)){ S.pro=true; save(); if(typeof fillStats==="function") fillStats(); renderPro(); buzz([10,40,10]); }
+    else if(msg) msg.textContent=T("Code not valid.","Kod geçersiz.","الرمز غير صالح.");
+  }catch(e){ if(msg) msg.textContent=T("Could not check the code.","Kod kontrol edilemedi.","تعذّر التحقق من الرمز."); }
+}
 function reportIssue(){
   const body=`Yol — sorun bildirimi\nDil: ${S.lang}\nKurs: ${pthPack||"-"}\nEkran: ${(document.querySelector(".screen.on")||{}).id||"-"}\nSürüm: v27\n\nSorun:\n`;
   location.href="mailto:sales@nocturndev.com?subject="+encodeURIComponent("Yol — sorun bildirimi")+"&body="+encodeURIComponent(body);
@@ -3090,6 +3148,7 @@ function fillStats(){
   const sg=$("#setGoal"); if(sg) sg.textContent = GOALS[S.goal] ? (GOALS[S.goal].e+" "+((S.lang==="tr"&&GOALS[S.goal].nameTr)?GOALS[S.goal].nameTr:GOALS[S.goal].name)) : "—";
   const sl=$("#setLang"); if(sl) sl.textContent = S.lang==="tr" ? "Türkçe" : S.lang==="ar" ? "العربية" : "English";
   const sc=$("#setCourse"); if(sc) sc.textContent = S.course ? courseName(S.course) : "—";
+  const ps=$("#proStatus"); if(ps) ps.textContent=proStatus();
   const sll=$("#setLangLabel"); if(sll) sll.textContent = S.lang==="ar" ? "اللغة والدورة" : S.lang==="tr" ? "Dil ve kurs" : "Language & course";
 }
 
@@ -3833,7 +3892,7 @@ function lessonCheck(){
     given=LES.opts[LES.sel]?LES.opts[LES.sel].t:"";
   }
   LES.answered=true;
-  if(ok){ LES.ok++; onCorrect(); } else { LES.hearts--; onWrong("lesson"); }
+  if(ok){ LES.ok++; onCorrect(); } else { if(!S.pro) LES.hearts--; onWrong("lesson"); }
   if(ex.t!=="tr") srsTouch(ex.o, ok);
   LES.rows.push(ex.t==="tr"
     ? {w:ex.o.en, m:ex.o.nat, s:"", c:ok, qt:"tr", a:given}

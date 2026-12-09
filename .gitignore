@@ -17,3 +17,6 @@ data/stories/gen-*.txt
 data/stories/gen2-log.txt
 
 data/qa-report.json
+
+data/pro-codes.txt
+data/pro-hashes.json
