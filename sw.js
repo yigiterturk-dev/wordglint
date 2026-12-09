@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v32"; // v32: iOS paketi + Pro
+const CACHE = "yol-v33"; // v33: hatalarım modu
 const ASSETS = [
   "./",
   "./index.html",

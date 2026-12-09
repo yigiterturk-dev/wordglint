@@ -909,6 +909,13 @@
   .proRedeem input{flex:1;min-width:0;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:var(--disp);font-size:14px;letter-spacing:1px;color:var(--ink);outline:none}
   .proRedeem .btn{flex:0 0 auto}
   .proActive{text-align:center;font-family:var(--disp);font-weight:700;color:var(--mint);font-size:16px;margin-top:10px}
+  /* ---------- v33: hatalarım ---------- */
+  .mistakeCard{display:flex;align-items:center;gap:11px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px}
+  .mType{flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--disp);font-size:10px;font-weight:700;background:#f3e6cc;color:var(--ink2)}
+  .mText{flex:1;min-width:0}
+  .mText b{display:block;font-family:var(--disp);font-size:14px;color:var(--ink)}
+  .mText span{display:block;margin-top:2px;font-size:11.5px;color:var(--ink3)}
+  .mCount{flex:0 0 auto;font-family:var(--disp);font-size:11px;color:var(--miss);font-weight:700}
 </style>
 </head>
 <body>
@@ -960,6 +967,7 @@
       <div class="daily" id="dailyCard" onclick="startDaily()"></div>
       <div class="daily" id="storiesCard" onclick="openStories()"></div>
       <div class="daily" id="questsCard" onclick="openQuests()"></div>
+      <div class="daily" id="mistakesCard" onclick="openMistakes()"></div>
 
       <div class="lbl"><span>Mode</span></div>
       <div class="modes" id="modes"></div>
@@ -1170,6 +1178,13 @@
     <div class="backrow"><div class="bk" onclick="go('settings')">‹</div><h2 id="proTitle">Yol Pro</h2></div>
     <div class="scroll" id="proBody"></div>
     <div class="cta"><button class="btn primary" onclick="go('settings')">Close</button></div>
+  </section>
+
+  <!-- MISTAKES -->
+  <section id="mistakes" class="screen">
+    <div class="backrow"><div class="bk" onclick="go('home')">‹</div><h2 id="mistakesTitle">Mistakes</h2></div>
+    <div class="scroll" id="mistakesList"></div>
+    <div class="cta"><button class="btn primary" onclick="startMistakes()" id="mistakesBtn">Practice</button></div>
   </section>
 
   <!-- QUESTS -->
@@ -1500,9 +1515,10 @@ let S = {
   hist:LS.get("hist",{}), bestStreak:LS.get("bestStreak",0), // günlük XP geçmişi + en iyi seri
   stories:LS.get("stories",{}), // okunan hikâyeler: {id: pct}
   quests:LS.get("quests",null), // günlük görevler
+  mistakes:LS.get("mistakes",{}), // yanlış havuzu
 };
 if(!Array.isArray(S.owned)) S.owned=[];
-function save(){ ["xp","streak","best","runs","scoreSum","lastDay","dailyDate","daily","dailyDone","dailyPct","wordsSeen","dailyRuns","haptic","seenOnb","pro","owned","sound","showMean","goal","examRuns","lang","native","course","hist","bestStreak","stories","quests"].forEach(k=>LS.set(k,S[k])); }
+function save(){ ["xp","streak","best","runs","scoreSum","lastDay","dailyDate","daily","dailyDone","dailyPct","wordsSeen","dailyRuns","haptic","seenOnb","pro","owned","sound","showMean","goal","examRuns","lang","native","course","hist","bestStreak","stories","quests","mistakes"].forEach(k=>LS.set(k,S[k])); }
 /* v7: hedef sınav (smsk_goal) — günlük tur hedefi hedefe göre: sınav=3, merak=1 */
 const GOALS={
   ielts:  {e:"\ud83c\uddec\ud83c\udde7", name:"IELTS",   chip:"IELTS \u00b7 academic vocabulary", chipTr:"IELTS \u00b7 akademik kelime", goal:3, pack:"exam"},
@@ -2119,7 +2135,7 @@ function refreshHome(){
   // v7: hedef çipi
   const gc=$("#goalChip"), gm=GOALS[S.goal];
   if(gc){ if(gm){ gc.style.display=""; gc.innerHTML="🎯 <b>"+((S.lang==="tr"&&gm.chipTr)?gm.chipTr:gm.chip)+"</b>"; } else gc.style.display="none"; }
-  renderModes(); renderPacks(); renderDaily(); renderExamCard(); renderStoriesCard(); renderQuestsCard();
+  renderModes(); renderPacks(); renderDaily(); renderExamCard(); renderStoriesCard(); renderQuestsCard(); renderMistakesCard();
 }
 /* v7: mini deneme kartı — modlardan AYRI giriş, seçili paketten 20 soruluk karışık sınav */
 function renderExamCard(){
@@ -2140,6 +2156,73 @@ function renderDaily(){
   el.innerHTML=`<span class="emo">${YI.cal}</span>
     <span class="t"><b>Daily Spark</b><div class="d">${dt} · ${dailyModeLabel()} · ${S.lang==="ar"?"نفس البطاقة للجميع":S.lang==="tr"?"herkese aynı deste":"same deck for everyone"}</div></span>
     <span class="badge ${played?'done':''}">${played?((S.lang==="ar"?"لعبت ✓ ":S.lang==="tr"?"oynadın ✓ ":"played ✓ ")+(S.dailyPct||0)+'%'):(S.lang==="ar"?"العب":S.lang==="tr"?"Oyna":"Play")}</span>`;
+}
+
+/* ============ HATALARIM ============ */
+function mistakeKey(ex){
+  if(!ex||!ex.o) return null;
+  if(ex.t==="tr"||ex.t==="order"||ex.t==="dictation") return "s:"+String(ex.o.en||ex.o.s||"").trim().toLowerCase();
+  if(ex.o.w) return "w:"+String(ex.o.w).toLowerCase();
+  return null;
+}
+function addMistake(ex){
+  const k=mistakeKey(ex); if(!k) return;
+  const sentence=(ex.t==="tr"||ex.t==="order"||ex.t==="dictation");
+  const o=ex.o||{};
+  const rec={type:sentence?"s":"w", w:o.w||"", en:o.en||o.s||"", s:o.s||o.en||"", m:o.m||"", nat:o.nat||"", ar:o.ar||"", tr:o.tr||"", pack:(LES&&LES.pack)||"cefr", count:1, ts:Date.now()};
+  const cur=S.mistakes&&S.mistakes[k];
+  if(cur){ cur.count=(cur.count||1)+1; cur.ts=Date.now(); }
+  else S.mistakes[k]=rec;
+  const entries=Object.entries(S.mistakes).sort((a,b)=>b[1].ts-a[1].ts).slice(0,60);
+  S.mistakes=Object.fromEntries(entries);
+  save(); renderMistakesCard();
+}
+function clearMistake(ex){
+  const k=mistakeKey(ex); if(!k||!S.mistakes||!S.mistakes[k]) return;
+  const m=S.mistakes[k]; if(m.count>1) m.count--; else delete S.mistakes[k];
+  save(); renderMistakesCard();
+}
+function renderMistakesCard(){
+  const el=$("#mistakesCard"); if(!el) return;
+  const n=Object.keys(S.mistakes||{}).length;
+  if(!n){ el.style.display="none"; return; }
+  el.style.display="";
+  el.innerHTML=`<span class="emo">🔁</span><span class="t"><b>${T("Mistakes","Hatalarım","أخطائي")}</b><div class="d">${n} ${T("items to review","tekrar edilecek","عنصر للمراجعة")}</div></span><span class="badge">${T("Practice","Çalış","تدرّب")}</span>`;
+}
+function openMistakes(){ renderMistakes(); go("mistakes"); }
+function renderMistakes(){
+  const title=$("#mistakesTitle"); if(title) title.textContent=T("Mistakes","Hatalarım","أخطائي");
+  const el=$("#mistakesList"); if(!el) return;
+  const items=Object.entries(S.mistakes||{}).sort((a,b)=>b[1].ts-a[1].ts);
+  const btn=$("#mistakesBtn");
+  if(btn){ btn.textContent=T("Practice","Çalış","تدرّب")+(items.length?" ("+Math.min(12,items.length)+")":""); btn.style.display=items.length?"":"none"; }
+  if(!items.length){ el.innerHTML=`<p class="faint" style="text-align:center;padding:24px 0">${T("No mistakes yet. Keep going!","Henüz hata yok. Devam!","لا أخطاء بعد. واصل!")}</p>`; return; }
+  el.innerHTML=items.map(([k,m])=>{
+    const main=m.type==="w"?m.w:(m.en||m.s);
+    const sub=m.type==="w"?(m.m||m.s||""):(m.nat||"");
+    return `<div class="mistakeCard"><span class="mType">${m.type==="w"?"W":"S"}</span>
+      <span class="mText"><b dir="auto">${esc(main)}</b><span dir="auto">${esc(sub)}</span></span>
+      <span class="mCount">×${m.count||1}</span></div>`;
+  }).join("");
+}
+function findCefrWord(w){
+  const src=((PACKS.cefr&&PACKS.cefr.words)||[]).concat((PACKS.course&&PACKS.course.words)||[]);
+  return src.find(x=>x.w===w)||null;
+}
+function startMistakes(){
+  const items=Object.values(S.mistakes||{}).sort((a,b)=>b.ts-a.ts).slice(0,12);
+  const ex=[];
+  items.forEach((m,i)=>{
+    if(m.type==="w"){
+      const w=findCefrWord(m.w)||{w:m.w,m:m.m||"",s:m.s||"",z:1};
+      ex.push({t:["mean","write","listen"][i%3], o:w});
+    } else {
+      ex.push({t:["tr","order","dictation"][i%3], o:{w:m.w||"",m:m.m||"",s:m.s||m.en,en:m.en||m.s,nat:m.nat||"",ar:m.ar||"",tr:m.tr||"",p:m.pack}});
+    }
+  });
+  if(!ex.length){ go("mistakes"); return; }
+  LES={pack:"mistakes", unit:0, step:"review", ex:lesShuffle(ex).slice(0,12), i:0, ok:0, hearts:3, sel:-1, answered:false, opts:[], rows:[], review:true};
+  go("lesson"); renderLesEx();
 }
 
 /* ============ GÜNLÜK GÖREVLER ============ */
@@ -3527,7 +3610,7 @@ function lesBuild(pk, words, step){
   return [first].concat(lesShuffle(ex));
 }
 function lesDistract(pk,o,n,key){
-  const src=(pk==="course"&&PACKS.cefr&&PACKS.cefr.words)||(PACKS[pk]&&PACKS[pk].words)||[];
+  const src=((pk==="course"||pk==="mistakes")&&PACKS.cefr&&PACKS.cefr.words)||(PACKS[pk]&&PACKS[pk].words)||[];
   const pool=src.filter(x=>x&&x.w&&x[key]&&x!==o&&x[key]!==o[key]);
   if(!pool.length) return [];
   const scored=pool.map(x=>({x, s:(x.z===o.z?0:3)+Math.abs((x[key].length||0)-(o[key].length||0))}));
@@ -3892,7 +3975,7 @@ function lessonCheck(){
     given=LES.opts[LES.sel]?LES.opts[LES.sel].t:"";
   }
   LES.answered=true;
-  if(ok){ LES.ok++; onCorrect(); } else { if(!S.pro) LES.hearts--; onWrong("lesson"); }
+  if(ok){ LES.ok++; clearMistake(ex); onCorrect(); } else { addMistake(ex); if(!S.pro) LES.hearts--; onWrong("lesson"); }
   if(ex.t!=="tr") srsTouch(ex.o, ok);
   LES.rows.push(ex.t==="tr"
     ? {w:ex.o.en, m:ex.o.nat, s:"", c:ok, qt:"tr", a:given}
@@ -3944,7 +4027,7 @@ function lesFinish(){
     MODE_TITLE.lesson=T("Lesson","Ders","درس")+" · "+T(sinfo.t||"",sinfo.tTr||"",sinfo.tAr||"");
     MODE_TITLE_TR.lesson="Ders · "+(sinfo.tTr||sinfo.t||"");
   }
-  rMode="lesson"; rPack=LES.pack; rN=seq.length||total; runDaily=false; runDuel=null;
+  rMode="lesson"; rPack=(PACKS[LES.pack]?LES.pack:"cefr"); rN=seq.length||total; runDaily=false; runDuel=null;
   runSeed=(Math.random()*4294967296)>>>0; sequence=seq;
   questAdd("lessons",1);
   finish({ok, total, rows});
