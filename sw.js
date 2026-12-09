@@ -1,10 +1,11 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v24"; // v24: konuşma pratiği (mikrofon)
+const CACHE = "yol-v25"; // v25: hikâyeler + konuşma pratiği
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./packs/course.json",
+  "./packs/stories.json",
   "./packs/cefr.json",
   "./packs/core.json",
   "./packs/academic.json",

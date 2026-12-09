@@ -1,0 +1,14 @@
+[
+  {"id":"a1-school","level":"A1","theme":"school","idea":"A new student makes a friend on the first day of school."},
+  {"id":"a1-market","level":"A1","theme":"food","idea":"A mother and son buy fruit at the market."},
+  {"id":"a1-rain","level":"A1","theme":"weather","idea":"A rainy day changes a family's plan."},
+  {"id":"a1-cat","level":"A1","theme":"animals","idea":"A girl looks for her missing cat."},
+  {"id":"a2-weekend","level":"A2","theme":"travel","idea":"Two friends spend a weekend in a new city."},
+  {"id":"a2-restaurant","level":"A2","theme":"food","idea":"A family orders dinner at a restaurant and something goes wrong."},
+  {"id":"a2-interview","level":"A2","theme":"work","idea":"A young woman has her first job interview."},
+  {"id":"a2-doctor","level":"A2","theme":"health","idea":"A boy visits the doctor with a bad cold."},
+  {"id":"b1-phone","level":"B1","theme":"daily life","idea":"A man loses his phone on a busy day and retraces his steps."},
+  {"id":"b1-plans","level":"B1","theme":"future","idea":"A family plans a trip, but the weather changes everything."},
+  {"id":"b1-competition","level":"B1","theme":"sports","idea":"A runner enters a race and learns something about winning."},
+  {"id":"b1-letter","level":"B1","theme":"experiences","idea":"A woman receives a letter from an old friend abroad."}
+]

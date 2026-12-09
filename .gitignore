@@ -11,3 +11,5 @@ data/cefr-gen/tr.json
 data/cefr-gen/*.txt
 
 data/course/gen-*.txt
+
+data/stories/gen-*.txt

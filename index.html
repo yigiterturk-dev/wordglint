@@ -855,6 +855,28 @@
   #micBtn.listening{animation:micPulse 1s ease-in-out infinite;border-color:var(--spark1)}
   .lspeaker #speakSkipBtn{width:auto;height:auto;min-height:0;border-radius:99px;padding:8px 14px;font-size:12px;font-family:inherit;background:var(--card);color:var(--ink2);border:1px dashed var(--line);animation:none}
   @keyframes micPulse{50%{box-shadow:0 0 0 10px rgba(201,72,42,.1);transform:scale(1.05)}}
+  /* ---------- v25: hikâyeler ---------- */
+  .storyCard{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.15s}
+  .storyCard:active{transform:scale(.99)}
+  .storyCard .stLevel{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:12px;background:linear-gradient(180deg,#fdf7e9,#f3e6cc);border:1px solid var(--line);color:var(--spark1)}
+  .storyCard .stText{flex:1;min-width:0}
+  .storyCard .stText b{display:block;font-family:var(--serif);font-size:16px;color:var(--ink)}
+  .storyCard .stText span{display:block;margin-top:2px;font-size:11.5px;color:var(--ink3);line-height:1.35}
+  .storyCard .stDone{font-size:11px;color:var(--mint);font-weight:700;flex:0 0 auto}
+  .stLine{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .stLine:last-child{border-bottom:none}
+  .stLine .stWho{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-size:10px;font-weight:700;background:#f3e6cc;color:var(--ink2)}
+  .stLine .stBody{flex:1;min-width:0}
+  .stLine .stEn{font-family:var(--disp);font-size:14.5px;line-height:1.45;color:var(--ink)}
+  .stLine .stNat{display:none;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--ink3)}
+  .stLine.showNat .stNat{display:block}
+  .stLine .stPlay{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fffaf0;font-size:12px;cursor:pointer}
+  .stq{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .stq .q{font-family:var(--disp);font-size:15px;font-weight:600;color:var(--ink);margin-bottom:10px}
+  .stopt{display:block;width:100%;text-align:left;background:#fffaf0;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:8px;font-size:13.5px;color:var(--ink);cursor:pointer;font-family:inherit}
+  .stopt.ok{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint);background:rgba(57,226,154,.1)}
+  .stopt.no{border-color:var(--miss);box-shadow:0 0 0 1px var(--miss);background:rgba(255,84,112,.12)}
+  .stopt:disabled{cursor:default}
 </style>
 </head>
 <body>
@@ -904,6 +926,7 @@
     <div class="scroll">
       <div class="daily pathcard" id="pathCard" onclick="openPath()"></div>
       <div class="daily" id="dailyCard" onclick="startDaily()"></div>
+      <div class="daily" id="storiesCard" onclick="openStories()"></div>
 
       <div class="lbl"><span>Mode</span></div>
       <div class="modes" id="modes"></div>
@@ -1093,6 +1116,20 @@
     </div>
     <div class="dprog" id="stDict" style="cursor:pointer" onclick="go('dict')"></div>
     <div class="cta" style="margin-top:auto"><button class="btn primary" onclick="go('home')">Close</button></div>
+  </section>
+
+  <!-- STORIES -->
+  <section id="stories" class="screen">
+    <div class="backrow"><div class="bk" onclick="go('home')">‹</div><h2 id="storiesTitle">Stories</h2></div>
+    <div class="scroll" id="storyList"></div>
+    <div class="cta"><button class="btn primary" onclick="go('home')">Close</button></div>
+  </section>
+
+  <section id="story" class="screen">
+    <div class="backrow"><div class="bk" onclick="openStories()">‹</div><h2 id="storyTitle">Story</h2>
+      <span class="faint disp" id="storyLevel" style="margin-left:auto;font-size:13px;font-weight:600"></span></div>
+    <div class="scroll" id="storyBody"></div>
+    <div class="cta" id="storyCta"></div>
   </section>
 
   <!-- BADGES -->
@@ -1404,9 +1441,10 @@ let S = {
   goal:LS.get("goal",null), examRuns:LS.get("examRuns",0), lang:null, // v7: hedef sınav + deneme sayacı
   native:LS.get("native",null), course:LS.get("course",null), // çoklu dil: konuşulan dil → öğrenilen kurs
   hist:LS.get("hist",{}), bestStreak:LS.get("bestStreak",0), // günlük XP geçmişi + en iyi seri
+  stories:LS.get("stories",{}), // okunan hikâyeler: {id: pct}
 };
 if(!Array.isArray(S.owned)) S.owned=[];
-function save(){ ["xp","streak","best","runs","scoreSum","lastDay","dailyDate","daily","dailyDone","dailyPct","wordsSeen","dailyRuns","haptic","seenOnb","pro","owned","sound","showMean","goal","examRuns","lang","native","course","hist","bestStreak"].forEach(k=>LS.set(k,S[k])); }
+function save(){ ["xp","streak","best","runs","scoreSum","lastDay","dailyDate","daily","dailyDone","dailyPct","wordsSeen","dailyRuns","haptic","seenOnb","pro","owned","sound","showMean","goal","examRuns","lang","native","course","hist","bestStreak","stories"].forEach(k=>LS.set(k,S[k])); }
 /* v7: hedef sınav (smsk_goal) — günlük tur hedefi hedefe göre: sınav=3, merak=1 */
 const GOALS={
   ielts:  {e:"\ud83c\uddec\ud83c\udde7", name:"IELTS",   chip:"IELTS \u00b7 academic vocabulary", chipTr:"IELTS \u00b7 akademik kelime", goal:3, pack:"exam"},
@@ -2021,7 +2059,7 @@ function refreshHome(){
   // v7: hedef çipi
   const gc=$("#goalChip"), gm=GOALS[S.goal];
   if(gc){ if(gm){ gc.style.display=""; gc.innerHTML="🎯 <b>"+((S.lang==="tr"&&gm.chipTr)?gm.chipTr:gm.chip)+"</b>"; } else gc.style.display="none"; }
-  renderModes(); renderPacks(); renderDaily(); renderExamCard();
+  renderModes(); renderPacks(); renderDaily(); renderExamCard(); renderStoriesCard();
 }
 /* v7: mini deneme kartı — modlardan AYRI giriş, seçili paketten 20 soruluk karışık sınav */
 function renderExamCard(){
@@ -2042,6 +2080,102 @@ function renderDaily(){
   el.innerHTML=`<span class="emo">${YI.cal}</span>
     <span class="t"><b>Daily Spark</b><div class="d">${dt} · ${dailyModeLabel()} · ${S.lang==="ar"?"نفس البطاقة للجميع":S.lang==="tr"?"herkese aynı deste":"same deck for everyone"}</div></span>
     <span class="badge ${played?'done':''}">${played?((S.lang==="ar"?"لعبت ✓ ":S.lang==="tr"?"oynadın ✓ ":"played ✓ ")+(S.dailyPct||0)+'%'):(S.lang==="ar"?"العب":S.lang==="tr"?"Oyna":"Play")}</span>`;
+}
+
+/* ============ HİKÂYELER ============ */
+let STORIES=[], currentStory=null, storyShowTrans=true, storyQuiz=null, storyQIndex=0, storyQOk=0;
+async function loadStories(){
+  try{
+    const r=await fetch("packs/stories.json");
+    if(r.ok){ const d=await r.json(); STORIES=Array.isArray(d)?d:[]; renderStoriesCard(); if($("#stories").classList.contains("on")) renderStories(); }
+  }catch(e){}
+}
+function storyTxt(o){ return o?(o[S.lang]||o.en||""):""; }
+function renderStoriesCard(){
+  const el=$("#storiesCard"); if(!el) return;
+  if(!STORIES.length){ el.style.display="none"; return; }
+  el.style.display="";
+  const read=Object.keys(S.stories||{}).length;
+  el.innerHTML=`<span class="emo">📖</span><span class="t"><b>${T("Stories","Hikâyeler","قصص")}</b><div class="d">${read}/${STORIES.length} ${T("read","okundu","مقروءة")} · ${T("listen and answer","dinle ve cevapla","استمع وأجب")}</div></span><span class="badge">${T("Read","Oku","اقرأ")}</span>`;
+}
+function openStories(){ renderStories(); go("stories"); }
+function renderStories(){
+  renderStoriesCard();
+  const el=$("#storyList"); if(!el) return;
+  const title=$("#storiesTitle"); if(title) title.textContent=T("Stories","Hikâyeler","قصص");
+  const levels=["A1","A2","B1","B2","C1"];
+  let html="";
+  levels.forEach(lv=>{
+    const list=STORIES.filter(s=>s.level===lv);
+    if(!list.length) return;
+    html+=`<div class="pchapter" style="margin-top:10px"><span><b>${lv}</b> · ${list.length} ${T("stories","hikâye","قصة")}</span></div>`;
+    html+=list.map(s=>{
+      const done=S.stories&&S.stories[s.id];
+      return `<div class="storyCard" onclick="openStory('${s.id}')">
+        <span class="stLevel">${lv}</span>
+        <span class="stText"><b>${esc(storyTxt(s.title))}</b><span>${esc(storyTxt(s.summary))}</span></span>
+        <span class="stDone">${done?("✓ %"+done):""}</span>
+      </div>`;
+    }).join("");
+  });
+  el.innerHTML=html||`<p class="faint">${T("No stories yet.","Henüz hikâye yok.","لا توجد قصص بعد.")}</p>`;
+}
+function openStory(id){ currentStory=STORIES.find(s=>s.id===id)||null; if(!currentStory) return; storyShowTrans=true; renderStory(); go("story"); }
+function renderStory(){
+  const s=currentStory; if(!s) return;
+  const title=$("#storyTitle"); if(title) title.textContent=storyTxt(s.title);
+  const lvl=$("#storyLevel"); if(lvl) lvl.textContent=s.level;
+  const body=$("#storyBody");
+  body.innerHTML=(s.lines||[]).map((l,i)=>`<div class="stLine ${storyShowTrans?'showNat':''}">
+    <span class="stWho">${esc(l.who||"N")}</span>
+    <span class="stBody"><span class="stEn" dir="auto">${esc(l.en)}</span><span class="stNat" dir="auto">${esc(S.lang==="tr"?l.tr:l.ar)}</span></span>
+    <button class="stPlay" onclick="storyPlayLine(${i})" aria-label="Listen">🔊</button>
+  </div>`).join("");
+  const cta=$("#storyCta");
+  cta.innerHTML=`<button class="btn ghost" style="margin-bottom:8px" onclick="toggleStoryTrans()">${storyShowTrans?T("Hide translation","Çeviriyi gizle","إخفاء الترجمة"):T("Show translation","Çeviriyi göster","إظهار الترجمة")}</button>
+    <button class="btn primary" onclick="storyQuestions()">${T("Questions","Sorular","الأسئلة")}</button>`;
+}
+function storyPlayLine(i){ const s=currentStory; const l=s&&s.lines&&s.lines[i]; if(l) lesSpeak(l.en,.9); }
+function toggleStoryTrans(){ storyShowTrans=!storyShowTrans; $$("#storyBody .stLine").forEach(el=>el.classList.toggle("showNat",storyShowTrans)); const b=$("#storyCta .btn.ghost"); if(b) b.textContent=storyShowTrans?T("Hide translation","Çeviriyi gizle","إخفاء الترجمة"):T("Show translation","Çeviriyi göster","إظهار الترجمة"); }
+function storyQuestions(){ storyQuiz=currentStory; storyQIndex=0; storyQOk=0; renderStoryQ(); }
+function renderStoryQ(){
+  const s=storyQuiz; if(!s) return;
+  const q=(s.questions||[])[storyQIndex];
+  if(!q){ return storyFinish(); }
+  const body=$("#storyBody");
+  body.innerHTML=`<div class="stq"><div class="q" dir="auto">${esc(storyTxt(q.q))}</div>
+    ${q.opts.map((o,i)=>`<button class="stopt" data-i="${i}" onclick="storyAnswer(${i})" dir="auto">${esc(storyTxt(o))}</button>`).join("")}
+    <div class="faint" id="stqFb" style="margin-top:10px;min-height:18px"></div></div>`;
+  const cta=$("#storyCta"); cta.innerHTML=`<button class="btn ghost" onclick="renderStory()">${T("Back to story","Hikâyeye dön","العودة إلى القصة")}</button>`;
+}
+function storyAnswer(i){
+  const s=storyQuiz, q=s&&s.questions&&s.questions[storyQIndex]; if(!q) return;
+  const ok=i===q.answer;
+  $$("#storyBody .stopt").forEach((b,j)=>{ b.disabled=true; if(j===q.answer) b.classList.add("ok"); else if(j===i) b.classList.add("no"); });
+  const fb=$("#stqFb"); if(fb) fb.textContent=ok?T("Correct!","Doğru!","صحيح!"):T("Not quite.","Tam değil.","ليس تمامًا.");
+  if(ok) storyQOk++;
+  const cta=$("#storyCta");
+  cta.innerHTML=`<button class="btn primary" onclick="storyNextQ()">${storyQIndex+1<(s.questions||[]).length?T("Next question","Sonraki soru","السؤال التالي"):T("Finish","Bitir","إنهاء")}</button>`;
+}
+function storyNextQ(){
+  const s=storyQuiz; if(!s) return;
+  storyQIndex++;
+  if(storyQIndex>=(s.questions||[]).length) storyFinish(); else renderStoryQ();
+}
+function storyFinish(){
+  const s=storyQuiz||currentStory; if(!s) return;
+  const total=(s.questions||[]).length||1, pct=Math.round(storyQOk/total*100);
+  if(!S.stories) S.stories={};
+  S.stories[s.id]=Math.max(S.stories[s.id]||0,pct);
+  const gained=20+storyQOk*5;
+  S.xp+=gained; recordDay(gained); save();
+  const body=$("#storyBody");
+  body.innerHTML=`<div class="stq" style="text-align:center"><div class="big" style="font-size:40px">📖</div>
+    <div class="disp" style="font-size:22px;font-weight:700;margin-top:6px">${T("Story complete","Hikâye tamamlandı","اكتملت القصة")}</div>
+    <div class="faint" style="margin-top:6px">${storyQOk} / ${total} · +${gained} XP</div></div>`;
+  const cta=$("#storyCta");
+  cta.innerHTML=`<button class="btn ghost" style="margin-bottom:8px" onclick="openStory('${s.id}')">${T("Read again","Tekrar oku","اقرأ مرة أخرى")}</button><button class="btn primary" onclick="openStories()">${T("Back to stories","Hikâyelere dön","العودة إلى القصص")}</button>`;
+  renderStoriesCard();
 }
 
 /* ============ BAŞLA / FLASH ============ */
@@ -2903,6 +3037,7 @@ function fillStats(){
     } else { refreshHome(); }
   });
   loadPacks(); // v5: JSON paketleri (SW precache → offline'da da başarılı); inline listeler anlık fallback
+  loadStories();
   if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 })();
 </script>
