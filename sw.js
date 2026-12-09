@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v22"; // v22: A1–B1 kurs yolu (90 ünite)
+const CACHE = "yol-v23"; // v23: A1–C1 kurs yolu (150 ünite)
 const ASSETS = [
   "./",
   "./index.html",

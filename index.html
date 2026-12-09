@@ -3021,8 +3021,10 @@ function renderPath(){
   const pp=$("#pathPractice"); if(pp) pp.textContent=T("Practice","Pratik","تدريب");
   const pm=$("#pathMeta");
   if(pm) pm.innerHTML=`<span>${T("Streak","Seri","سلسلة")} <b>${effStreak()}</b></span><span>${T("Level","Sv","المستوى")} <b>${levelInfo().lvl}</b> · <b>${S.xp}</b> XP</span><span>${T("Steps","Adım","خطوات")} <b>${stepsDone}</b>/${u.length*4}</span>`;
+  const cLvls=(PACKS.course&&PACKS.course.levels)||[];
+  const cLvlLabel=cLvls.length>2?(cLvls[0]+"–"+cLvls[cLvls.length-1]):(cLvls.join("–")||"A1");
   const subUnits = pk==="course"
-    ? (((PACKS.course&&PACKS.course.levels)||[]).join("–")||"A1")+" · "+T("grammar, sentences, dialogues","gramer, cümle, diyalog","قواعد وجمل وحوار")
+    ? cLvlLabel+" · "+T("grammar, sentences, dialogues","gramer, cümle, diyalog","قواعد وجمل وحوار")
     : T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime",PTH_UNIT+" كلمات لكل وحدة");
   $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite","وحدة")} · ${subUnits}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam","خطوة مكتملة")} · ${done}/${u.length} ${T("units done","ünite bitti","وحدة مكتملة")} · ${T("60%+ unlocks the next","%60+ açar","+60% يفتح التالي")}`;
   renderPathChips();

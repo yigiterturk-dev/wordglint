@@ -13,6 +13,7 @@
  *   node scripts/course-gen.mjs
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -79,7 +80,7 @@ Return ONLY a JSON object, no markdown, no commentary:
   "dialogue": {"title_ar":"...","title_tr":"...","lines":[{"who":"A","en":"...","ar":"...","tr":"..."} exactly 6 turns]},
   "words": ["...", ... exactly 10 words from the ${LEVEL} list]
 }
-Rules: CEFR ${LEVEL}, short and natural sentences; Arabic in MSA; Turkish natural; do not put English inside ar/tr fields.`;
+Rules: CEFR ${LEVEL}, short and natural sentences; Arabic in MSA; Turkish natural; do not put English inside ar/tr fields. Keep each note to at most 2 sentences and do not use double quotes inside string values.`;
   const res = await fetch(`${HOST}/api/generate`, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -90,7 +91,12 @@ Rules: CEFR ${LEVEL}, short and natural sentences; Arabic in MSA; Turkish natura
   const text = String(json.response || "").replace(/\x1b\[[0-9;?]*[a-zA-Z]/g, "").trim();
   const a = text.indexOf("{"), b = text.lastIndexOf("}");
   if (a < 0 || b < a) throw new Error("no JSON object");
-  return JSON.parse(text.slice(a, b + 1));
+  const raw = text.slice(a, b + 1);
+  try { return JSON.parse(raw); }
+  catch (e) {
+    const fixed = execFileSync("python3", ["-c", "import sys;from json_repair import repair_json;print(repair_json(sys.stdin.read()))"], { input: raw, encoding: "utf8" });
+    return JSON.parse(fixed);
+  }
 }
 
 function save() { writeFileSync(resolve(DIR, `${LEVEL.toLowerCase()}-units.json`), JSON.stringify(units, null, 0)); }
