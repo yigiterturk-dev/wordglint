@@ -846,6 +846,15 @@
   .ldline b{display:block;font-family:var(--disp);font-size:14px;color:var(--ink)}
   .ldline span{display:block;margin-top:2px;font-size:12.5px;color:var(--ink3)}
   .ldline>div{min-width:0}
+  .lspeakSent{background:linear-gradient(180deg,#fdf7e9,#f8efdd);border:1px solid var(--line);border-radius:16px;padding:14px 15px;text-align:center;margin-top:6px}
+  .lspeakSent b{display:block;font-family:var(--disp);font-size:18px;color:var(--ink)}
+  .lspeakSent span{display:block;margin-top:5px;font-size:12.5px;color:var(--ink3)}
+  .lspeakOut{min-height:20px;font-size:13px;color:var(--ink2);text-align:center}
+  .lspeakOut .ok{color:var(--mint);font-weight:700}
+  .lspeakOut .no{color:var(--miss);font-weight:700}
+  #micBtn.listening{animation:micPulse 1s ease-in-out infinite;border-color:var(--spark1)}
+  .lspeaker #speakSkipBtn{width:auto;height:auto;min-height:0;border-radius:99px;padding:8px 14px;font-size:12px;font-family:inherit;background:var(--card);color:var(--ink2);border:1px dashed var(--line);animation:none}
+  @keyframes micPulse{50%{box-shadow:0 0 0 10px rgba(201,72,42,.1);transform:scale(1.05)}}
 </style>
 </head>
 <body>
@@ -3255,6 +3264,7 @@ function courseBuild(unit, step){
   if(!words.length||!exs.length) return [];
   const out=[];
   const pushTr=(i)=>out.push({t:"tr", o:courseExampleObj(unit, exs[i%exs.length], i)});
+  const pushSpeak=(i)=>{ const e=exs[i%exs.length]; out.push({t:"speak", o:{ en:e.en, ar:e.ar, tr:e.tr, nat:(S.lang==="tr"?e.tr:e.ar) }}); };
   const pushOrder=(i)=>out.push({t:"order", o:{ w:words[i%words.length].w, m:words[i%words.length].m, s:exs[i%exs.length].en }});
   const pushGap=(i)=>{
     const sen=exs[i%exs.length];
@@ -3274,10 +3284,14 @@ function courseBuild(unit, step){
   } else if(step==="b"){
     for(let i=0;i<3;i++) pushOrder(i);
     for(let i=0;i<2;i++) pushGap(i);
+    pushSpeak(0);
   } else if(step==="c"){
-    return lesBuild("course", words, "c");
+    const base=lesBuild("course", words, "c");
+    pushSpeak(1);
+    return base.concat(out);
   } else {
     pushTr(0); pushTr(2); pushOrder(1); pushOrder(3); pushGap(0); pushGap(2);
+    pushSpeak(1);
     const mix=lesShuffle(words);
     out.push({t:"mean", o:mix[0]}, {t:"write", o:mix[1]}, {t:"listen", o:mix[2]}, {t:"mean", o:mix[3]});
   }
@@ -3393,6 +3407,14 @@ function renderLesEx(){
     body.innerHTML=`<div class="lq">${T("Dialogue","Diyalog","حوار")}</div>
       <div class="ldlg">${lines.map((l,i)=>`<div class="ldline ${l.who==='B'?'b':''}"><button class="ldplay" onclick="lesSpeakLine(${i})" aria-label="Listen">🔊</button><div><b>${esc(l.en)}</b><span dir="auto">${esc(S.lang==="tr"?l.tr:l.ar)}</span></div></div>`).join("")}</div>`;
     LES.answered=true; btn.textContent=T("Continue","Devam","متابعة"); btn.disabled=false; lesHearts();
+  } else if(ex.t==="speak"){
+    body.innerHTML=`<div class="lq">${T("Say it in English","İngilizce söyle","قلها بالإنجليزية")}</div>
+      <div class="lspeakSent"><b dir="auto">${esc(ex.o.en)}</b><span dir="auto">${esc(ex.o.nat)}</span></div>
+      <div class="lspeaker"><button id="micBtn" onclick="speakStart()" aria-label="Speak">🎤</button>
+        <div class="faint" style="font-size:12px">${T("Tap the mic and say the sentence","Mikrofona bas ve cümleyi söyle","اضغط على الميكروفون وقل الجملة")}</div>
+        <button class="sentbtn" id="speakSkipBtn" onclick="speakSkip()">${T("Can't speak now","Şimdi konuşamıyorum","لا أستطيع التحدث الآن")}</button>
+        <div id="speakOut" class="lspeakOut"></div></div>`;
+    LES.answered=false; btn.textContent=T("Check","Kontrol","تحقق"); btn.disabled=true;
   }
   lesUpdateBtn();
 }
@@ -3470,6 +3492,38 @@ function lesSpeakLine(i){
   const l=ex&&ex.o&&ex.o.dialogue&&ex.o.dialogue.lines&&ex.o.dialogue.lines[i];
   if(l) lesSpeak(l.en,.9);
 }
+function speechScore(expected, said){
+  const a=lesNorm(expected).split(/\s+/).filter(Boolean), b=lesNorm(said).split(/\s+/).filter(Boolean);
+  if(!a.length) return 0;
+  const set=new Set(a); return b.filter(w=>set.has(w)).length/a.length;
+}
+function speakResult(transcript, ok, skipped){
+  const ex=LES&&LES.ex[LES.i]; if(!ex) return;
+  LES.answered=true;
+  const out=$("#speakOut");
+  if(out){
+    if(skipped) out.textContent=T("Skipped — you can try speaking next time.","Atlandı — bir dahaki sefere konuşabilirsin.","تم التخطي — يمكنك المحاولة لاحقًا.");
+    else out.innerHTML=`<b class="${ok?'ok':'no'}">${ok?'✓':'✗'}</b> ${esc(transcript)}`;
+  }
+  const btn=$("#lBtn"); if(btn){ btn.textContent=T("Continue","Devam","متابعة"); btn.disabled=false; }
+  if(!skipped){ if(ok) onCorrect(); else onWrong("lesson"); }
+}
+function speakStart(){
+  const ex=LES&&LES.ex[LES.i]; if(!ex) return;
+  const out=$("#speakOut");
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ if(out) out.textContent=T("This browser cannot listen — tap Listen and repeat, then continue.","Bu tarayıcı dinleyemiyor — Dinle ve tekrar et, sonra devam et.","هذا المتصفح لا يستمع — استمع وكرر ثم تابع."); return; }
+  try{
+    const rec=new SR(); rec.lang="en-US"; rec.interimResults=false; rec.maxAlternatives=1;
+    rec.onresult=e=>{ const t=e.results[0][0].transcript||""; speakResult(t, speechScore(ex.o.en,t)>=0.65, false); };
+    rec.onerror=e=>{ if(out) out.textContent=T("Could not hear you: ","Seni duyamadım: ","لم أسمعك: ")+(e.error||""); };
+    rec.onend=()=>{ const b=$("#micBtn"); if(b) b.classList.remove("listening"); };
+    const b=$("#micBtn"); if(b) b.classList.add("listening");
+    if(out) out.textContent=T("Listening…","Dinliyorum…","أستمع…");
+    rec.start();
+  }catch(e){ if(out) out.textContent=T("Microphone is not available.","Mikrofon kullanılamıyor.","الميكروفون غير متاح."); }
+}
+function speakSkip(){ speakResult("", false, true); }
 const LES_PRAISE_EN=["Nice!","Correct!","Yes!","Great!","Exactly!"];
 const LES_PRAISE_TR=["Harika!","Doğru!","Evet!","Süper!","Tam isabet!"];
 const LES_PRAISE_AR=["أحسنت!","صحيح!","ممتاز!","بالضبط!","رائع!"];
