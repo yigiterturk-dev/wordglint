@@ -15,3 +15,5 @@ data/course/gen-*.txt
 data/stories/gen-*.txt
 
 data/stories/gen2-log.txt
+
+data/qa-report.json
