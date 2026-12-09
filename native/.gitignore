@@ -3,3 +3,5 @@ www/
 ios/App/Pods/
 ios/App/build/
 ios/DerivedData/
+
+ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/

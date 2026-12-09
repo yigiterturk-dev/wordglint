@@ -1,10 +1,10 @@
 {
-  "appId": "com.nocturndev.wordglint",
-  "appName": "Wordglint",
+  "appId": "com.nocturndev.yol",
+  "appName": "Yol",
   "webDir": "www",
-  "backgroundColor": "#150826",
+  "backgroundColor": "#f5eddc",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#150826"
+    "backgroundColor": "#f5eddc"
   }
 }

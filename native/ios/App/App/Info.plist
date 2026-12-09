@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Wordglint</string>
+	<string>Yol</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -61,5 +61,9 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Yol uses the microphone for speaking practice. Audio is processed by your device's speech service and is not stored by us.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Yol uses speech recognition to check your pronunciation.</string>
 </dict>
 </plist>
