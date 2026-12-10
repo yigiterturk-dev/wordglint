@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v37"; // v37: illustrated icon set
+const CACHE = "yol-v38"; // v38: result moment, sounds, mascot
 const ASSETS = [
   "./",
   "./index.html",

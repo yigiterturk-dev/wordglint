@@ -3234,9 +3234,9 @@ function finish(g){
   } else { dc.style.display="none"; dc.innerHTML=""; $("#duelBtn").textContent=S.lang==="tr"?"Düello":"Duel"; }
   $("#scChips").innerHTML=`
     ${rMode==="time"?`<span class="chip">${YI.clock} <span class="hl">${g.ok}</span> ${S.lang==="tr"?"kelime":"words"}</span>`:""}
-    <span class="chip">${S.lang==="ar"?"سلسلة":S.lang==="tr"?"SERİ":"STREAK"} <span class="hl">${effStreak()}</span></span>
-    <span class="chip">${S.lang==="ar"?"المستوى":S.lang==="tr"?"SV":"LV"} <span class="hl">${levelInfo().lvl}</span></span>
-    ${bestCombo>=2?`<span class="chip"><span class="hl">${bestCombo}x</span> ${S.lang==="ar"?"كومبو":S.lang==="tr"?"KOMBO":"COMBO"}</span>`:""}
+    <span class="chip">${S.lang==="ar"?"سلسلة":S.lang==="tr"?"Seri":"Streak"} <span class="hl">${effStreak()}</span></span>
+    <span class="chip">${S.lang==="ar"?"المستوى":S.lang==="tr"?"Sv":"Lv"} <span class="hl">${levelInfo().lvl}</span></span>
+    ${bestCombo>=2?`<span class="chip"><span class="hl">${bestCombo}x</span> ${S.lang==="ar"?"كومبو":S.lang==="tr"?"Kombo":"Combo"}</span>`:""}
     <span class="chip">+<span class="hl">${gained}</span> XP</span>
     ${newBadges.map(b=>`<span class="chip">${YI.medal} <span class="hl">${b.n}</span></span>`).join("")}`;
   const xpMsg = pct>=80
@@ -3373,7 +3373,7 @@ async function scoreCardBlob(){
   x.fillStyle="#211d16"; x.font="600 46px "+UI;
   x.fillText(r.ok+" / "+r.total+(S.lang==="tr"?" doğru · ":" correct · ")+PACKS[r.pack].name,96,946);
   // çipler
-  const chips=[(S.lang==="tr"?"SERİ ":"STREAK ")+r.streak,(S.lang==="tr"?"SV ":"LV ")+r.lvl].concat(r.bestCombo>=2?[(r.bestCombo+"x "+(S.lang==="tr"?"KOMBO":"COMBO"))]:[]);
+  const chips=[(S.lang==="tr"?"SERİ ":"STREAK ")+r.streak,(S.lang==="tr"?"SV ":"LV ")+r.lvl].concat(r.bestCombo>=2?[(r.bestCombo+"x "+(S.lang==="tr"?"Kombo":"Combo"))]:[]);
   let cx=96; const cy=1012;
   x.font="600 36px "+UI;
   chips.forEach(t=>{
