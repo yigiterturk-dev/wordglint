@@ -1150,6 +1150,11 @@
   .unitSheetPanel{display:flex;flex-direction:column;gap:16px}
   .uProgress,.uAccordion{border-radius:16px}
 
+  #home>*{flex-shrink:0}
+  .daily.exam{background:var(--card);border-color:var(--line)}
+  .daily.exam .badge{background:transparent;color:var(--spark2)}
+  .pack .badge{color:var(--ink3);font-weight:500}
+  .btn small{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .statHero .flameBig{color:var(--spark1);filter:none}
   .statHero .flameBig svg{width:44px;height:44px}
   @media(max-height:700px){
@@ -1544,7 +1549,7 @@
   <section id="path" class="screen">
     <div class="backrow">
       <h2 id="pathTitle">Your path</h2>
-      <div class="pchip" id="pathPractice" style="margin-left:auto;padding:7px 12px" onclick="go('home')">⚡ Practice</div>
+      <div class="pchip" id="pathPractice" style="margin-left:auto;padding:7px 12px" onclick="go('home')">Practice</div>
     </div>
     <div class="pathmeta" id="pathMeta"></div>
     <div class="pathchips" id="pathChips"></div>
@@ -2280,7 +2285,7 @@ const YI={
   plane:'<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 58 106 18 80 104 56 74Z" fill="#fffaf0"/><path d="M14 58 56 74 106 18"/><path d="M56 74 52 94"/><path d="M19 82c16 12 36 16 54 12" stroke="#c9482a" stroke-width="2" stroke-dasharray="2 5"/><circle cx="74" cy="94" r="2.8" fill="#c9482a" stroke="none"/></svg>'
 };
 const MODE_ICON={order:"layers",recog:"eye",mean:"brain",write:"pen",time:"clock",exam:"paper"};
-function packIcon(k){ return ({core:YI.speech,academic:YI.cap,exam:YI.books,mix:YI.bolt,fav:YI.star,weak:YI.repeat})[k]||""; }
+function packIcon(k){ return ({course:YI.book,cefr:YI.map,core:YI.speech,academic:YI.cap,exam:YI.books,mix:YI.bolt,fav:YI.star,weak:YI.repeat})[k]||""; }
 
 function renderModes(){
   $("#modes").innerHTML=MODES.map((m,i)=>`
@@ -3674,7 +3679,7 @@ function renderPathChips(){
   el.innerHTML=keys.map(k=>{
     const p=PACKS[k]; if(!p) return "";
     const unl=isUnlocked(k);
-    return `<div class="pchip ${k===pthPack?'sel':''} ${unl?'':'locked'}" onclick="pathPick('${k}')">${p.emo} <span>${esc(p.name)}</span>${unl?"":" "+PTH_LOCK}</div>`;
+    return `<div class="pchip ${k===pthPack?'sel':''} ${unl?'':'locked'}" onclick="pathPick('${k}')"><span>${esc(p.name)}</span>${unl?"":" "+PTH_LOCK}</div>`;
   }).join("");
 }
 function pathPick(k){
@@ -3739,12 +3744,12 @@ function renderPath(){
   });
   const cbtn=$("#pathCtaBtn");
   if(cbtn){
-    if(nxt<0){ cbtn.textContent=T("All units complete 🎉","Tüm üniteler bitti 🎉","اكتملت كل الوحدات 🎉"); cbtn.disabled=true; }
+    if(nxt<0){ cbtn.textContent=T("All units complete","Tüm üniteler bitti","اكتملت كل الوحدات"); cbtn.disabled=true; }
     else {
       const key=pthNextStep(pk,nxt), info=stepInfo(pk,key);
       const nx=u[nxt]||{};
       const nm=nx.course?(nx.course.title[S.lang]||nx.course.title.en):(T("Unit","Ünite","الوحدة")+" "+(nxt+1));
-      cbtn.textContent=T("Continue","Devam et","متابعة")+" · "+nm+" · "+T(info.t||"",info.tTr||"",info.tAr||"");
+      cbtn.innerHTML=esc(T("Continue","Devam et","متابعة")+" · "+T(info.t||"",info.tTr||"",info.tAr||""))+"<small>"+esc(nm)+"</small>";
       cbtn.disabled=false;
     }
   }
