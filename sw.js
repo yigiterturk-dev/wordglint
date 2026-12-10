@@ -1,10 +1,11 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v33"; // v33: hatalarım modu
+const CACHE = "yol-v34"; // v34: İspanyolca kursu (course-es.json)
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./packs/course.json",
+  "./packs/course-es.json",
   "./packs/stories.json",
   "./packs/cefr.json",
   "./packs/core.json",

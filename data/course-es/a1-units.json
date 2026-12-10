@@ -1,0 +1,494 @@
+[
+  {
+    "n": 1,
+    "level": "A1",
+    "title": { "en": "Greetings & introductions", "tr": "Selamlaşma ve tanışma" },
+    "can": { "en": "greet someone and introduce yourself", "tr": "Birine selam verebilir ve kendini tanıtabilirim" },
+    "grammar": {
+      "name": "Pronombres personales y el verbo ser",
+      "note": { "tr": "İspanyolcada 'olmak' fiili ser ile çekilir: yo soy, tú eres, él/ella es, nosotros somos, vosotros sois, ellos/ellas son. Kişi zamirleri genelde cümlede düşer; 'soy Ayşe' demek yeterlidir." },
+      "examples": [
+        { "en": "Hola, yo soy Ayşe.", "tr": "Merhaba, ben Ayşe." },
+        { "en": "Tú eres estudiante.", "tr": "Sen öğrencisin." },
+        { "en": "Él es mi amigo.", "tr": "O benim arkadaşım." },
+        { "en": "Nosotros somos de Turquía.", "tr": "Biz Türkiye'deniz." },
+        { "en": "¿Eres de Madrid?", "tr": "Madrid'den misin?" },
+        { "en": "Mucho gusto, soy Carlos.", "tr": "Memnun oldum, ben Carlos." }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "İlk tanışma" },
+      "lines": [
+        { "who": "A", "en": "¡Hola! ¿Cómo te llamas?", "tr": "Merhaba! Adın ne?" },
+        { "who": "B", "en": "Me llamo Ayşe. ¿Y tú?", "tr": "Benim adım Ayşe. Ya sen?" },
+        { "who": "A", "en": "Soy Carlos. Mucho gusto.", "tr": "Ben Carlos. Memnun oldum." },
+        { "who": "B", "en": "Encantada. ¿De dónde eres?", "tr": "Ben de memnun oldum. Nerelisin?" },
+        { "who": "A", "en": "Soy de España, de Madrid.", "tr": "İspanya'dan, Madrid'denim." },
+        { "who": "B", "en": "¡Qué bien! Yo soy de Turquía.", "tr": "Ne güzel! Ben Türkiye'denim." }
+      ]
+    },
+    "words": [
+      { "w": "hola", "tr": "merhaba", "d": "saludo para empezar una conversación", "s": "¡Hola! ¿Cómo estás hoy?", "z": 1 },
+      { "w": "gracias", "tr": "teşekkürler", "d": "palabra para expresar agradecimiento", "s": "Muchas gracias por tu ayuda.", "z": 1 },
+      { "w": "adiós", "tr": "hoşça kal, güle güle", "d": "palabra para despedirse", "s": "Adiós, nos vemos mañana.", "z": 1 },
+      { "w": "favor", "tr": "iyilik, lütfen (por favor)", "d": "servicio que se pide con cortesía", "s": "Un café, por favor.", "z": 1 },
+      { "w": "sí", "tr": "evet", "d": "palabra para afirmar", "s": "Sí, quiero un café.", "z": 1 },
+      { "w": "no", "tr": "hayır", "d": "palabra para negar", "s": "No, gracias, estoy bien.", "z": 1 },
+      { "w": "nombre", "tr": "isim, ad", "d": "palabra con la que se identifica a una persona", "s": "Mi nombre es Ayşe.", "z": 1 },
+      { "w": "señor", "tr": "bay, beyefendi", "d": "tratamiento de respeto para un hombre", "s": "Buenos días, señor García.", "z": 1 },
+      { "w": "señora", "tr": "bayan, hanımefendi", "d": "tratamiento de respeto para una mujer", "s": "La señora vive aquí.", "z": 1 },
+      { "w": "gusto", "tr": "zevk, memnuniyet", "d": "sensación de satisfacción o agrado", "s": "Mucho gusto en conocerte.", "z": 2 }
+    ]
+  },
+  {
+    "n": 2,
+    "level": "A1",
+    "title": { "en": "Countries & nationalities", "tr": "Ülkeler ve milliyetler" },
+    "can": { "en": "talk about countries, cities and where you live", "tr": "Ülkeler, şehirler ve nerede yaşadığım hakkında konuşabilirim" },
+    "grammar": {
+      "name": "Ser + de (origen)",
+      "note": { "tr": "Nereli olduğunu söylemek için ser + de kullanılır: 'Soy de Turquía' (Türkiye'denim). Ülke ve şehir adlarından önce genellikle artikel gelmez: 'Vivo en Madrid'." },
+      "examples": [
+        { "en": "Yo soy de Turquía.", "tr": "Ben Türkiye'denim." },
+        { "en": "Ella es de España.", "tr": "O İspanya'dan." },
+        { "en": "¿De qué país eres?", "tr": "Hangi ülkedensin?" },
+        { "en": "Madrid es una ciudad grande.", "tr": "Madrid büyük bir şehir." },
+        { "en": "Vivo en una ciudad pequeña.", "tr": "Küçük bir şehirde yaşıyorum." },
+        { "en": "La gente de aquí es amable.", "tr": "Buradaki insanlar cana yakın." }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "Nerelisin?" },
+      "lines": [
+        { "who": "A", "en": "¿De dónde eres?", "tr": "Nerelisin?" },
+        { "who": "B", "en": "Soy de Turquía. ¿Y tú?", "tr": "Türkiye'denim. Sen?" },
+        { "who": "A", "en": "Soy español, de Barcelona.", "tr": "Ben İspanyolum, Barselona'dan." },
+        { "who": "B", "en": "¿Vives en Barcelona?", "tr": "Barselona'da mı yaşıyorsun?" },
+        { "who": "A", "en": "No, vivo en otra ciudad.", "tr": "Hayır, başka bir şehirde yaşıyorum." },
+        { "who": "B", "en": "¿Y qué idioma hablas?", "tr": "Peki hangi dili konuşuyorsun?" }
+      ]
+    },
+    "words": [
+      { "w": "país", "tr": "ülke", "d": "nación con gobierno propio", "s": "Turquía es un país grande.", "z": 1 },
+      { "w": "ciudad", "tr": "şehir", "d": "lugar grande donde vive mucha gente", "s": "Madrid es una ciudad bonita.", "z": 1 },
+      { "w": "turco", "tr": "Türk", "d": "persona o cosa de Turquía", "s": "Mi amigo es turco.", "z": 1 },
+      { "w": "español", "tr": "İspanyol; İspanyolca", "d": "persona o cosa de España; también su idioma", "s": "Ella habla español muy bien.", "z": 1 },
+      { "w": "idioma", "tr": "dil, lisan", "d": "lengua que habla un pueblo", "s": "El español es un idioma útil.", "z": 2 },
+      { "w": "mundo", "tr": "dünya", "d": "la Tierra y toda la gente que vive en ella", "s": "Quiero viajar por el mundo.", "z": 1 },
+      { "w": "gente", "tr": "insanlar", "d": "conjunto de personas", "s": "La gente de aquí es amable.", "z": 1 },
+      { "w": "aquí", "tr": "burada", "d": "en este lugar", "s": "Yo vivo aquí con mi familia.", "z": 1 },
+      { "w": "allí", "tr": "orada", "d": "en aquel lugar", "s": "La tienda está allí.", "z": 1 },
+      { "w": "vivir", "tr": "yaşamak", "d": "tener la casa o residencia en un lugar", "s": "Me gusta vivir en la ciudad.", "z": 1 }
+    ]
+  },
+  {
+    "n": 3,
+    "level": "A1",
+    "title": { "en": "Family & people", "tr": "Aile ve insanlar" },
+    "can": { "en": "talk about your family and other people", "tr": "Ailem ve diğer insanlar hakkında konuşabilirim" },
+    "grammar": {
+      "name": "Adjetivos posesivos: mi, tu, su",
+      "note": { "tr": "İyelik sıfatları: mi (benim), tu (senin), su (onun). İsimle birlikte kullanılır ve çoğul isimle -s alır: mis hermanos (kardeşlerim), tus padres (anne baban)." },
+      "examples": [
+        { "en": "Mi madre es profesora.", "tr": "Annem öğretmen." },
+        { "en": "Tu padre trabaja aquí.", "tr": "Baban burada çalışıyor." },
+        { "en": "Su hijo tiene cinco años.", "tr": "Onun oğlu beş yaşında." },
+        { "en": "Mi familia es pequeña.", "tr": "Ailem küçük." },
+        { "en": "Mis abuelos viven en el pueblo.", "tr": "Dedem ve büyükannem köyde yaşıyor." },
+        { "en": "¿Tienes hermanos?", "tr": "Kardeşlerin var mı?" }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "Aile hakkında" },
+      "lines": [
+        { "who": "A", "en": "¿Tienes hermanos?", "tr": "Kardeşlerin var mı?" },
+        { "who": "B", "en": "Sí, tengo un hermano y una hermana.", "tr": "Evet, bir erkek ve bir kız kardeşim var." },
+        { "who": "A", "en": "¿Y tus padres?", "tr": "Peki anne baban?" },
+        { "who": "B", "en": "Viven en Turquía.", "tr": "Türkiye'de yaşıyorlar." },
+        { "who": "A", "en": "Mi familia también es pequeña.", "tr": "Benim ailem de küçük." },
+        { "who": "B", "en": "La familia es importante.", "tr": "Aile önemlidir." }
+      ]
+    },
+    "words": [
+      { "w": "madre", "tr": "anne", "d": "mujer que tiene hijos", "s": "Mi madre cocina muy bien.", "z": 1 },
+      { "w": "padre", "tr": "baba", "d": "hombre que tiene hijos", "s": "Mi padre trabaja en un banco.", "z": 1 },
+      { "w": "hijo", "tr": "oğul, çocuk", "d": "persona de sexo masculino respecto a sus padres", "s": "Su hijo tiene cinco años.", "z": 1 },
+      { "w": "hija", "tr": "kız evlat", "d": "persona de sexo femenino respecto a sus padres", "s": "Mi hija estudia español.", "z": 1 },
+      { "w": "hermano", "tr": "erkek kardeş", "d": "hijo de los mismos padres", "s": "Tengo un hermano mayor.", "z": 1 },
+      { "w": "hermana", "tr": "kız kardeş", "d": "hija de los mismos padres", "s": "Mi hermana vive en Madrid.", "z": 1 },
+      { "w": "abuelo", "tr": "dede", "d": "padre de tu padre o de tu madre", "s": "Mi abuelo tiene ochenta años.", "z": 1 },
+      { "w": "abuela", "tr": "büyükanne", "d": "madre de tu padre o de tu madre", "s": "Mi abuela hace pan los domingos.", "z": 1 },
+      { "w": "niño", "tr": "çocuk", "d": "persona de poca edad", "s": "El niño juega en el parque.", "z": 1 },
+      { "w": "familia", "tr": "aile", "d": "grupo de personas unidas por parentesco", "s": "Mi familia es pequeña.", "z": 1 }
+    ]
+  },
+  {
+    "n": 4,
+    "level": "A1",
+    "title": { "en": "Things & articles", "tr": "Eşyalar ve artikeller" },
+    "can": { "en": "name everyday objects around you", "tr": "Çevremdeki günlük eşyaları adlandırabilirim" },
+    "grammar": {
+      "name": "Artículos: un, una, el, la; esto y eso",
+      "note": { "tr": "Belirsiz artikel: un (eril), una (dişil). Belirli artikel: el (eril), la (dişil). 'Bu' için esto, 'şu/o' için eso kullanılır: 'Esto es un libro'." },
+      "examples": [
+        { "en": "Esto es un libro.", "tr": "Bu bir kitap." },
+        { "en": "Eso es una silla.", "tr": "Şu bir sandalye." },
+        { "en": "El libro está en la mesa.", "tr": "Kitap masanın üstünde." },
+        { "en": "La puerta está abierta.", "tr": "Kapı açık." },
+        { "en": "Abro la ventana.", "tr": "Pencereyi açıyorum." },
+        { "en": "¿Dónde está mi teléfono?", "tr": "Telefonum nerede?" }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "Evde" },
+      "lines": [
+        { "who": "A", "en": "¿Dónde está el libro?", "tr": "Kitap nerede?" },
+        { "who": "B", "en": "Está sobre la mesa.", "tr": "Masanın üstünde." },
+        { "who": "A", "en": "¿Y las llaves?", "tr": "Peki anahtarlar?" },
+        { "who": "B", "en": "Están en la puerta.", "tr": "Kapıda." },
+        { "who": "A", "en": "Gracias. ¿Puedo abrir la ventana?", "tr": "Teşekkürler. Pencereyi açabilir miyim?" },
+        { "who": "B", "en": "Sí, claro.", "tr": "Evet, tabii." }
+      ]
+    },
+    "words": [
+      { "w": "mesa", "tr": "masa", "d": "mueble con una superficie plana y patas", "s": "El libro está sobre la mesa.", "z": 1 },
+      { "w": "silla", "tr": "sandalye", "d": "mueble para sentarse", "s": "Me siento en la silla.", "z": 1 },
+      { "w": "libro", "tr": "kitap", "d": "conjunto de páginas con texto", "s": "Estoy leyendo un libro.", "z": 1 },
+      { "w": "puerta", "tr": "kapı", "d": "entrada de una casa o habitación", "s": "La puerta está abierta.", "z": 1 },
+      { "w": "ventana", "tr": "pencere", "d": "abertura en la pared para ver fuera", "s": "Abre la ventana, por favor.", "z": 1 },
+      { "w": "coche", "tr": "araba", "d": "vehículo con cuatro ruedas", "s": "Mi coche es rojo.", "z": 1 },
+      { "w": "teléfono", "tr": "telefon", "d": "aparato para hablar a distancia", "s": "Mi teléfono está en la mesa.", "z": 1 },
+      { "w": "agua", "tr": "su", "d": "líquido transparente que bebemos", "s": "Quiero un vaso de agua.", "z": 1 },
+      { "w": "pan", "tr": "ekmek", "d": "alimento hecho con harina y agua", "s": "Compro pan cada mañana.", "z": 1 },
+      { "w": "llave", "tr": "anahtar", "d": "objeto para abrir una cerradura", "s": "No encuentro la llave.", "z": 2 }
+    ]
+  },
+  {
+    "n": 5,
+    "level": "A1",
+    "title": { "en": "Numbers & age", "tr": "Sayılar ve yaş" },
+    "can": { "en": "count, give your age and talk about quantities", "tr": "Sayı sayabilir, yaşımı söyleyebilir ve miktarlardan konuşabilirim" },
+    "grammar": {
+      "name": "El verbo tener y los números",
+      "note": { "tr": "Yaş ve sahiplik için tener fiili kullanılır: 'Tengo veinte años' (Yirmi yaşındayım). '¿Cuántos años tienes?' yaş sorar; '¿Cuánto cuesta?' ise fiyat sorar." },
+      "examples": [
+        { "en": "Tengo veinte años.", "tr": "Yirmi yaşındayım." },
+        { "en": "El niño tiene cinco años.", "tr": "Çocuk beş yaşında." },
+        { "en": "Somos cuatro en la familia.", "tr": "Ailede dördüz." },
+        { "en": "¿Cuántos años tienes?", "tr": "Kaç yaşındasın?" },
+        { "en": "El café cuesta diez euros.", "tr": "Kahve on euro." },
+        { "en": "Hay tres habitaciones en la casa.", "tr": "Evde üç oda var." }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "Yaş ve kardeşler" },
+      "lines": [
+        { "who": "A", "en": "¿Cuántos años tienes?", "tr": "Kaç yaşındasın?" },
+        { "who": "B", "en": "Tengo veinticinco años. ¿Y tú?", "tr": "Yirmi beş yaşındayım. Sen?" },
+        { "who": "A", "en": "Yo tengo treinta.", "tr": "Ben otuz." },
+        { "who": "B", "en": "¿Cuántos hermanos tienes?", "tr": "Kaç kardeşin var?" },
+        { "who": "A", "en": "Tengo dos hermanos.", "tr": "İki kardeşim var." },
+        { "who": "B", "en": "¡Qué bien!", "tr": "Ne güzel!" }
+      ]
+    },
+    "words": [
+      { "w": "uno", "tr": "bir", "d": "el número 1", "s": "Hay uno solo, no dos.", "z": 1 },
+      { "w": "dos", "tr": "iki", "d": "el número 2", "s": "Tengo dos gatos en casa.", "z": 1 },
+      { "w": "tres", "tr": "üç", "d": "el número 3", "s": "La casa tiene tres habitaciones.", "z": 1 },
+      { "w": "cuatro", "tr": "dört", "d": "el número 4", "s": "Somos cuatro en la familia.", "z": 1 },
+      { "w": "cinco", "tr": "beş", "d": "el número 5", "s": "El niño tiene cinco años.", "z": 1 },
+      { "w": "diez", "tr": "on", "d": "el número 10", "s": "El café cuesta diez euros.", "z": 1 },
+      { "w": "año", "tr": "yıl, yaş", "d": "periodo de doce meses", "s": "Mi hijo tiene un año.", "z": 1 },
+      { "w": "edad", "tr": "yaş", "d": "años que tiene una persona", "s": "¿Qué edad tienes ahora?", "z": 2 },
+      { "w": "tener", "tr": "sahip olmak", "d": "poseer algo o tener una edad", "s": "Quiero tener un perro.", "z": 1 },
+      { "w": "cuánto", "tr": "ne kadar", "d": "pregunta por cantidad o precio", "s": "¿Cuánto cuesta el café?", "z": 1 }
+    ]
+  },
+  {
+    "n": 6,
+    "level": "A1",
+    "title": { "en": "Food & drink", "tr": "Yiyecek ve içecek" },
+    "can": { "en": "order food and talk about what you eat", "tr": "Yemek siparişi verebilir ve ne yediğimden konuşabilirim" },
+    "grammar": {
+      "name": "Querer y pedir",
+      "note": { "tr": "İstemek için querer: yo quiero, tú quieres, él quiere. Sipariş verirken 'Quiero un café' ya da daha kibar biçimde 'Quisiera un café' denir." },
+      "examples": [
+        { "en": "Quiero un café, por favor.", "tr": "Bir kahve istiyorum, lütfen." },
+        { "en": "¿Qué quieres comer?", "tr": "Ne yemek istersin?" },
+        { "en": "Me gusta la comida española.", "tr": "İspanyol yemeğini severim." },
+        { "en": "Desayuno pan con queso.", "tr": "Kahvaltıda peynirli ekmek yerim." },
+        { "en": "El pollo está muy rico.", "tr": "Tavuk çok lezzetli." },
+        { "en": "Bebo agua cada día.", "tr": "Her gün su içerim." }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "Restoranda" },
+      "lines": [
+        { "who": "A", "en": "Buenas tardes, ¿qué desea?", "tr": "İyi günler, ne arzu edersiniz?" },
+        { "who": "B", "en": "Quiero un café, por favor.", "tr": "Bir kahve istiyorum, lütfen." },
+        { "who": "A", "en": "¿Algo de comer?", "tr": "Yiyecek bir şey?" },
+        { "who": "B", "en": "Sí, un bocadillo de pollo.", "tr": "Evet, tavuklu sandviç." },
+        { "who": "A", "en": "Muy bien. ¿Algo más?", "tr": "Pekâlâ. Başka bir şey?" },
+        { "who": "B", "en": "No, gracias.", "tr": "Hayır, teşekkürler." }
+      ]
+    },
+    "words": [
+      { "w": "comida", "tr": "yemek", "d": "alimento que se come", "s": "La comida está lista.", "z": 1 },
+      { "w": "café", "tr": "kahve", "d": "bebida hecha con granos tostados", "s": "Tomo café por la mañana.", "z": 1 },
+      { "w": "leche", "tr": "süt", "d": "líquido blanco que dan las vacas", "s": "Quiero leche en el café.", "z": 1 },
+      { "w": "manzana", "tr": "elma", "d": "fruta redonda, roja o verde", "s": "Como una manzana cada día.", "z": 1 },
+      { "w": "queso", "tr": "peynir", "d": "alimento hecho con leche", "s": "El queso es muy rico.", "z": 1 },
+      { "w": "huevo", "tr": "yumurta", "d": "alimento que ponen las gallinas", "s": "Desayuno un huevo con pan.", "z": 1 },
+      { "w": "pollo", "tr": "tavuk", "d": "ave de granja que se come", "s": "Hoy comemos pollo con arroz.", "z": 1 },
+      { "w": "arroz", "tr": "pirinç", "d": "cereal blanco que se cocina", "s": "El arroz está en el plato.", "z": 1 },
+      { "w": "comer", "tr": "yemek yemek", "d": "tomar alimento", "s": "Me gusta comer en casa.", "z": 1 },
+      { "w": "beber", "tr": "içmek", "d": "tomar un líquido", "s": "Me gusta beber mucha agua.", "z": 1 }
+    ]
+  },
+  {
+    "n": 7,
+    "level": "A1",
+    "title": { "en": "Daily routine & time", "tr": "Günlük rutin ve saat" },
+    "can": { "en": "tell the time and describe your day", "tr": "Saati söyleyebilir ve günümü anlatabilirim" },
+    "grammar": {
+      "name": "La hora y los verbos reflexivos",
+      "note": { "tr": "Saat sormak için '¿Qué hora es?' denir; cevap 'Son las siete' gibi verilir. Günlük rutinde dönüşlü fiiller kullanılır: levantarse (kalkmak), 'Me levanto a las siete' (Yedide kalkarım)." },
+      "examples": [
+        { "en": "¿Qué hora es?", "tr": "Saat kaç?" },
+        { "en": "Me levanto a las siete.", "tr": "Yedide kalkarım." },
+        { "en": "Por la mañana desayuno café.", "tr": "Sabah kahve içerim." },
+        { "en": "Trabajo por la tarde.", "tr": "Öğleden sonra çalışırım." },
+        { "en": "Duermo ocho horas.", "tr": "Sekiz saat uyurum." },
+        { "en": "Por la noche estudio español.", "tr": "Gece İspanyolca çalışırım." }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "Bir günün akışı" },
+      "lines": [
+        { "who": "A", "en": "¿A qué hora te levantas?", "tr": "Saat kaçta kalkarsın?" },
+        { "who": "B", "en": "Me levanto a las siete.", "tr": "Yedide kalkarım." },
+        { "who": "A", "en": "¿Y qué haces por la mañana?", "tr": "Sabah ne yaparsın?" },
+        { "who": "B", "en": "Desayuno y trabajo.", "tr": "Kahvaltı yapar ve çalışırım." },
+        { "who": "A", "en": "¿Estudias por la noche?", "tr": "Gece çalışır mısın?" },
+        { "who": "B", "en": "Sí, estudio después de cenar.", "tr": "Evet, akşam yemeğinden sonra çalışırım." }
+      ]
+    },
+    "words": [
+      { "w": "hora", "tr": "saat, zaman", "d": "momento del día medido en minutos", "s": "¿Qué hora es ahora?", "z": 1 },
+      { "w": "día", "tr": "gün", "d": "periodo de veinticuatro horas", "s": "Trabajo cinco días a la semana.", "z": 1 },
+      { "w": "mañana", "tr": "sabah; yarın", "d": "primera parte del día; también el día siguiente", "s": "Por la mañana bebo café.", "z": 1 },
+      { "w": "tarde", "tr": "öğleden sonra", "d": "parte del día después del mediodía", "s": "Por la tarde estudio español.", "z": 1 },
+      { "w": "noche", "tr": "gece", "d": "parte del día sin luz del sol", "s": "Duermo ocho horas por la noche.", "z": 1 },
+      { "w": "levantarse", "tr": "kalkmak (yataktan)", "d": "ponerse de pie al despertar", "s": "Es difícil levantarse temprano.", "z": 2 },
+      { "w": "trabajar", "tr": "çalışmak", "d": "hacer un trabajo", "s": "Me gusta trabajar aquí.", "z": 1 },
+      { "w": "estudiar", "tr": "okumak, çalışmak (ders)", "d": "aprender algo con esfuerzo", "s": "Quiero estudiar en la universidad.", "z": 1 },
+      { "w": "dormir", "tr": "uyumak", "d": "descansar con los ojos cerrados", "s": "Es importante dormir bien.", "z": 1 },
+      { "w": "desayunar", "tr": "kahvaltı yapmak", "d": "comer por la mañana", "s": "Vamos a desayunar juntos.", "z": 2 }
+    ]
+  },
+  {
+    "n": 8,
+    "level": "A1",
+    "title": { "en": "City & directions", "tr": "Şehir ve adres tarifi" },
+    "can": { "en": "ask where places are and give directions", "tr": "Yerlerin nerede olduğunu sorabilir ve tarif verebilirim" },
+    "grammar": {
+      "name": "Estar, hay y la dirección",
+      "note": { "tr": "Bir şeyin nerede olduğunu sormak için '¿Dónde está…?' kullanılır. 'Hay' var demektir: 'Hay una tienda' (Bir dükkân var). Yakınlık için cerca, uzaklık için lejos denir." },
+      "examples": [
+        { "en": "¿Dónde está el banco?", "tr": "Banka nerede?" },
+        { "en": "El banco está cerca.", "tr": "Banka yakın." },
+        { "en": "Hay una tienda en la calle.", "tr": "Sokakta bir dükkân var." },
+        { "en": "El hospital está lejos.", "tr": "Hastane uzak." },
+        { "en": "Vivo en esta calle.", "tr": "Bu sokakta yaşıyorum." },
+        { "en": "Los niños juegan en el parque.", "tr": "Çocuklar parkta oynuyor." }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "Yol sorma" },
+      "lines": [
+        { "who": "A", "en": "Perdón, ¿dónde está el banco?", "tr": "Affedersiniz, banka nerede?" },
+        { "who": "B", "en": "Está cerca, en la plaza.", "tr": "Yakın, meydanda." },
+        { "who": "A", "en": "¿Hay una tienda aquí?", "tr": "Burada bir dükkân var mı?" },
+        { "who": "B", "en": "Sí, al lado del parque.", "tr": "Evet, parkın yanında." },
+        { "who": "A", "en": "Muchas gracias.", "tr": "Çok teşekkürler." },
+        { "who": "B", "en": "De nada.", "tr": "Bir şey değil." }
+      ]
+    },
+    "words": [
+      { "w": "calle", "tr": "sokak, cadde", "d": "camino entre edificios", "s": "Vivo en esta calle.", "z": 1 },
+      { "w": "plaza", "tr": "meydan", "d": "espacio abierto en una ciudad", "s": "Hay una fuente en la plaza.", "z": 1 },
+      { "w": "tienda", "tr": "dükkân, mağaza", "d": "lugar donde se vende algo", "s": "La tienda abre a las nueve.", "z": 1 },
+      { "w": "banco", "tr": "banka; bank", "d": "lugar para guardar dinero; también asiento", "s": "El banco está cerrado hoy.", "z": 1 },
+      { "w": "hospital", "tr": "hastane", "d": "lugar donde cuidan a los enfermos", "s": "El hospital está cerca.", "z": 1 },
+      { "w": "cerca", "tr": "yakın", "d": "a poca distancia", "s": "Mi casa está cerca del centro.", "z": 1 },
+      { "w": "lejos", "tr": "uzak", "d": "a mucha distancia", "s": "La playa está lejos.", "z": 1 },
+      { "w": "dónde", "tr": "nerede", "d": "pregunta por un lugar", "s": "¿Dónde está la estación?", "z": 1 },
+      { "w": "mapa", "tr": "harita", "d": "dibujo de un lugar", "s": "Mira el mapa de la ciudad.", "z": 1 },
+      { "w": "parque", "tr": "park", "d": "lugar con árboles para pasear", "s": "Los niños juegan en el parque.", "z": 1 }
+    ]
+  },
+  {
+    "n": 9,
+    "level": "A1",
+    "title": { "en": "Shopping & prices", "tr": "Alışveriş ve fiyatlar" },
+    "can": { "en": "ask prices, shop and pay", "tr": "Fiyat sorabilir, alışveriş yapabilir ve ödeme yapabilirim" },
+    "grammar": {
+      "name": "Demostrativos y precios",
+      "note": { "tr": "Yakındaki şey için este/esta, uzaktaki için ese/esa kullanılır. Fiyat sormak: '¿Cuánto cuesta?' (Ne kadar?), çoğul için '¿Cuánto cuestan?'. Ödeme: 'pago con tarjeta'." },
+      "examples": [
+        { "en": "¿Cuánto cuesta esta camisa?", "tr": "Bu gömlek ne kadar?" },
+        { "en": "Este libro es barato.", "tr": "Bu kitap ucuz." },
+        { "en": "Ese coche es muy caro.", "tr": "Şu araba çok pahalı." },
+        { "en": "Quiero comprar una bolsa.", "tr": "Bir poşet almak istiyorum." },
+        { "en": "Pago con tarjeta.", "tr": "Kartla ödüyorum." },
+        { "en": "No tengo dinero.", "tr": "Param yok." }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "Mağazada" },
+      "lines": [
+        { "who": "A", "en": "¿Cuánto cuesta esta bolsa?", "tr": "Bu çanta ne kadar?" },
+        { "who": "B", "en": "Cuesta veinte euros.", "tr": "Yirmi euro." },
+        { "who": "A", "en": "Es un poco caro.", "tr": "Biraz pahalı." },
+        { "who": "B", "en": "Pero es muy bueno.", "tr": "Ama çok iyi." },
+        { "who": "A", "en": "Vale, la compro.", "tr": "Tamam, alıyorum." },
+        { "who": "B", "en": "¿Paga con tarjeta?", "tr": "Kartla mı ödeyeceksiniz?" }
+      ]
+    },
+    "words": [
+      { "w": "dinero", "tr": "para", "d": "lo que se usa para comprar", "s": "No tengo mucho dinero.", "z": 1 },
+      { "w": "precio", "tr": "fiyat", "d": "cantidad de dinero que cuesta algo", "s": "El precio es alto.", "z": 1 },
+      { "w": "caro", "tr": "pahalı", "d": "que cuesta mucho dinero", "s": "Ese coche es muy caro.", "z": 1 },
+      { "w": "barato", "tr": "ucuz", "d": "que cuesta poco dinero", "s": "Este libro es barato.", "z": 1 },
+      { "w": "comprar", "tr": "satın almak", "d": "pagar para obtener algo", "s": "Quiero comprar una camisa.", "z": 1 },
+      { "w": "pagar", "tr": "ödemek", "d": "dar dinero por algo", "s": "¿Puedo pagar con tarjeta?", "z": 1 },
+      { "w": "euro", "tr": "euro", "d": "moneda de Europa", "s": "El libro cuesta veinte euros.", "z": 1 },
+      { "w": "bolsa", "tr": "poşet, çanta", "d": "objeto para llevar cosas", "s": "¿Quieres una bolsa de papel?", "z": 1 },
+      { "w": "mercado", "tr": "pazar, market", "d": "lugar donde se venden alimentos", "s": "Compramos fruta en el mercado.", "z": 1 },
+      { "w": "tarjeta", "tr": "kart", "d": "tarjeta para pagar o identificar", "s": "Pago siempre con tarjeta.", "z": 1 }
+    ]
+  },
+  {
+    "n": 10,
+    "level": "A1",
+    "title": { "en": "Weather & seasons", "tr": "Hava durumu ve mevsimler" },
+    "can": { "en": "talk about the weather and the seasons", "tr": "Hava durumu ve mevsimler hakkında konuşabilirim" },
+    "grammar": {
+      "name": "Hacer para el tiempo",
+      "note": { "tr": "Hava durumu için hacer fiili kullanılır: 'Hace frío' (hava soğuk), 'Hace calor' (hava sıcak), 'Hace sol' (hava güneşli). Mevsimler: verano (yaz), invierno (kış)." },
+      "examples": [
+        { "en": "Hoy hace sol.", "tr": "Bugün hava güneşli." },
+        { "en": "En invierno hace frío.", "tr": "Kışın hava soğuk." },
+        { "en": "En verano hace calor.", "tr": "Yazın hava sıcak." },
+        { "en": "Hay mucho viento.", "tr": "Çok rüzgâr var." },
+        { "en": "El cielo está nublado.", "tr": "Gökyüzü bulutlu." },
+        { "en": "La lluvia es fuerte.", "tr": "Yağmur şiddetli." }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "Hava nasıl?" },
+      "lines": [
+        { "who": "A", "en": "¿Qué tiempo hace hoy?", "tr": "Bugün hava nasıl?" },
+        { "who": "B", "en": "Hace sol, pero hace frío.", "tr": "Güneşli ama soğuk." },
+        { "who": "A", "en": "¿Llueve mucho aquí?", "tr": "Burada çok yağmur yağar mı?" },
+        { "who": "B", "en": "Sí, sobre todo en invierno.", "tr": "Evet, özellikle kışın." },
+        { "who": "A", "en": "Me gusta más el verano.", "tr": "Ben yazı daha çok severim." },
+        { "who": "B", "en": "A mí también.", "tr": "Ben de." }
+      ]
+    },
+    "words": [
+      { "w": "sol", "tr": "güneş", "d": "estrella que da luz y calor a la Tierra", "s": "Hoy hace sol en la playa.", "z": 1 },
+      { "w": "lluvia", "tr": "yağmur", "d": "agua que cae de las nubes", "s": "La lluvia es fuerte.", "z": 1 },
+      { "w": "frío", "tr": "soğuk", "d": "temperatura baja", "s": "Hace frío en invierno.", "z": 1 },
+      { "w": "calor", "tr": "sıcaklık", "d": "temperatura alta", "s": "En verano hace calor.", "z": 1 },
+      { "w": "viento", "tr": "rüzgâr", "d": "aire que se mueve", "s": "Hay mucho viento hoy.", "z": 1 },
+      { "w": "nieve", "tr": "kar", "d": "agua congelada que cae en copos", "s": "La nieve cubre la montaña.", "z": 1 },
+      { "w": "verano", "tr": "yaz", "d": "estación más calurosa del año", "s": "Me gusta el verano.", "z": 1 },
+      { "w": "invierno", "tr": "kış", "d": "estación más fría del año", "s": "El invierno es largo.", "z": 1 },
+      { "w": "tiempo", "tr": "hava; zaman", "d": "estado de la atmósfera; también tiempo cronológico", "s": "¿Qué tiempo hace hoy?", "z": 1 },
+      { "w": "nublado", "tr": "bulutlu", "d": "cielo cubierto de nubes", "s": "El cielo está nublado.", "z": 2 }
+    ]
+  },
+  {
+    "n": 11,
+    "level": "A1",
+    "title": { "en": "Likes & free time", "tr": "Zevkler ve boş zaman" },
+    "can": { "en": "say what you like and do in your free time", "tr": "Neleri sevdiğimi ve boş zamanımda ne yaptığımı söyleyebilirim" },
+    "grammar": {
+      "name": "El verbo gustar",
+      "note": { "tr": "Sevdiğin şeyler için gustar kullanılır: 'Me gusta la música' (Müziği severim). Çoğul şeylerde 'Me gustan los libros' olur. Fiil kullanılacaksa 'Me gusta leer' denir." },
+      "examples": [
+        { "en": "Me gusta la música.", "tr": "Müziği severim." },
+        { "en": "¿Te gusta el deporte?", "tr": "Sporu sever misin?" },
+        { "en": "Nos gusta viajar.", "tr": "Seyahat etmeyi severiz." },
+        { "en": "Me gusta leer novelas.", "tr": "Roman okumayı severim." },
+        { "en": "Ella sabe bailar.", "tr": "O dans etmeyi bilir." },
+        { "en": "La fiesta es muy divertida.", "tr": "Parti çok eğlenceli." }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "Boş zaman" },
+      "lines": [
+        { "who": "A", "en": "¿Te gusta la música?", "tr": "Müziği sever misin?" },
+        { "who": "B", "en": "Sí, me gusta mucho.", "tr": "Evet, çok severim." },
+        { "who": "A", "en": "¿Qué tipo de música escuchas?", "tr": "Ne tür müzik dinlersin?" },
+        { "who": "B", "en": "Música española, sobre todo.", "tr": "Özellikle İspanyol müziği." },
+        { "who": "A", "en": "¿Y bailar?", "tr": "Peki dans etmek?" },
+        { "who": "B", "en": "No sé bailar bien.", "tr": "İyi dans edemem." }
+      ]
+    },
+    "words": [
+      { "w": "gustar", "tr": "hoşuna gitmek, sevmek", "d": "sentir agrado por algo", "s": "Me gusta la música.", "z": 1 },
+      { "w": "música", "tr": "müzik", "d": "sonidos organizados que se escuchan", "s": "Escucho música todos los días.", "z": 1 },
+      { "w": "deporte", "tr": "spor", "d": "actividad física para ejercitar el cuerpo", "s": "Hago deporte por la mañana.", "z": 1 },
+      { "w": "cine", "tr": "sinema", "d": "lugar donde se ven películas", "s": "Vamos al cine esta noche.", "z": 1 },
+      { "w": "playa", "tr": "plaj, sahil", "d": "lugar con arena junto al mar", "s": "En verano vamos a la playa.", "z": 1 },
+      { "w": "viajar", "tr": "seyahat etmek", "d": "ir de un lugar a otro", "s": "Quiero viajar a España.", "z": 1 },
+      { "w": "leer", "tr": "okumak", "d": "comprender un texto escrito", "s": "Me gusta leer novelas.", "z": 1 },
+      { "w": "bailar", "tr": "dans etmek", "d": "mover el cuerpo con música", "s": "Nos gusta bailar los viernes.", "z": 1 },
+      { "w": "cantar", "tr": "şarkı söylemek", "d": "hacer música con la voz", "s": "Ella sabe cantar bien.", "z": 1 },
+      { "w": "divertido", "tr": "eğlenceli", "d": "que da diversión o alegría", "s": "La fiesta es muy divertida.", "z": 2 }
+    ]
+  },
+  {
+    "n": 12,
+    "level": "A1",
+    "title": { "en": "Plans & near future", "tr": "Planlar ve yakın gelecek" },
+    "can": { "en": "talk about plans with ir a + infinitive", "tr": "ir a + mastar ile planlarımdan konuşabilirim" },
+    "grammar": {
+      "name": "Ir a + infinitivo (futuro cercano)",
+      "note": { "tr": "Yakın gelecek için ir a + mastar kullanılır: 'Voy a viajar' (Seyahat edeceğim). '¿Qué vas a hacer?' (Ne yapacaksın?) plan sorar." },
+      "examples": [
+        { "en": "Voy a viajar a España.", "tr": "İspanya'ya seyahat edeceğim." },
+        { "en": "¿Qué vas a hacer hoy?", "tr": "Bugün ne yapacaksın?" },
+        { "en": "Vamos a comer juntos.", "tr": "Birlikte yemek yiyeceğiz." },
+        { "en": "Quiero ir a la playa.", "tr": "Plaja gitmek istiyorum." },
+        { "en": "¿Puedes venir mañana?", "tr": "Yarın gelebilir misin?" },
+        { "en": "Nos vemos pronto.", "tr": "Yakında görüşürüz." }
+      ]
+    },
+    "dialogue": {
+      "title": { "tr": "Hafta sonu planı" },
+      "lines": [
+        { "who": "A", "en": "¿Qué planes tienes para el fin de semana?", "tr": "Hafta sonu için planların ne?" },
+        { "who": "B", "en": "Voy a viajar a la costa.", "tr": "Kıyıya seyahat edeceğim." },
+        { "who": "A", "en": "¡Qué bien! ¿Vas con amigos?", "tr": "Ne güzel! Arkadaşlarınla mı gidiyorsun?" },
+        { "who": "B", "en": "Sí, vamos en coche.", "tr": "Evet, arabayla gidiyoruz." },
+        { "who": "A", "en": "¿Puedes venir el lunes?", "tr": "Pazartesi gelebilir misin?" },
+        { "who": "B", "en": "No, no puedo. Hasta pronto.", "tr": "Hayır, gelemem. Yakında görüşürüz." }
+      ]
+    },
+    "words": [
+      { "w": "plan", "tr": "plan", "d": "idea de lo que se va a hacer", "s": "¿Tienes planes para el fin de semana?", "z": 1 },
+      { "w": "viaje", "tr": "yolculuk, seyahat", "d": "ida de un lugar a otro", "s": "El viaje es mañana.", "z": 1 },
+      { "w": "futuro", "tr": "gelecek", "d": "tiempo que todavía no ha llegado", "s": "En el futuro quiero vivir aquí.", "z": 2 },
+      { "w": "ir", "tr": "gitmek", "d": "moverse de un lugar a otro", "s": "Quiero ir a la playa.", "z": 1 },
+      { "w": "venir", "tr": "gelmek", "d": "moverse hacia el lugar donde está quien habla", "s": "¿Puedes venir mañana a casa?", "z": 1 },
+      { "w": "querer", "tr": "istemek", "d": "desear algo", "s": "Querer es poder en la vida.", "z": 1 },
+      { "w": "poder", "tr": "yapabilmek, -ebilmek", "d": "tener la capacidad de hacer algo", "s": "El saber es poder.", "z": 1 },
+      { "w": "hacer", "tr": "yapmak", "d": "realizar una acción", "s": "¿Qué vas a hacer hoy?", "z": 1 },
+      { "w": "semana", "tr": "hafta", "d": "periodo de siete días", "s": "La semana empieza el lunes.", "z": 1 },
+      { "w": "pronto", "tr": "yakında", "d": "en poco tiempo", "s": "Nos vemos pronto en Madrid.", "z": 1 }
+    ]
+  }
+]
