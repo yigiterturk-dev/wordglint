@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v38"; // v38: result moment, sounds, mascot
+const CACHE = "yol-v39"; // v39: sayfa network-first (güncellemeler ilk ziyarette gelsin)
 const ASSETS = [
   "./",
   "./index.html",
@@ -31,7 +31,19 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const { request } = e;
   if (request.method !== "GET") return;
-  // Cache-first; ağ varsa arka planda tazele (fontlar dahil)
+  // Sayfa: önce ağ, çevrimdışıysa önbellek — yoksa yeni sürüm hep bir ziyaret gecikir
+  if (request.mode === "navigate") {
+    e.respondWith(
+      fetch(request, { cache: "no-cache" })
+        .then((res) => {
+          if (res && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("./index.html", copy)); }
+          return res;
+        })
+        .catch(() => caches.match("./index.html").then((c) => c || caches.match("./")))
+    );
+    return;
+  }
+  // Diğerleri: cache-first; ağ varsa arka planda tazele (fontlar dahil)
   e.respondWith(
     caches.match(request).then((cached) => {
       const net = fetch(request)
