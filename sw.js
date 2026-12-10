@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v39"; // v39: sayfa network-first (güncellemeler ilk ziyarette gelsin)
+const CACHE = "yol-v40"; // v40: 3D maskot görselleri
 const ASSETS = [
   "./",
   "./index.html",
@@ -14,6 +14,9 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
+  "./brand/masc-happy.webp",
+  "./brand/masc-cheer.webp",
+  "./brand/masc-sad.webp",
 ];
 
 self.addEventListener("install", (e) => {
