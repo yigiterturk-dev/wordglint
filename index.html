@@ -1184,6 +1184,25 @@
   .rtile b small{font-size:14px;margin-left:2px;color:var(--ink3)}
   .rtl{font-size:12px;color:var(--ink3)}
   @keyframes rtIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+
+  /* v38: maskot */
+  .masc{display:block;overflow:visible}
+  .masc .mo{display:none}
+  .masc.m-happy .mo-happy,.masc.m-cheer .mo-cheer,.masc.m-sad .mo-sad{display:inline}
+  .masc.m-sad .mtrail{opacity:.35}
+  .masc .mbody{transform-origin:60px 60px}
+  .masc.m-cheer .mbody{animation:mFly 1.6s var(--ease) infinite alternate}
+  .masc.m-happy .mbody{animation:mHop .5s var(--ease) both}
+  .masc.m-sad .mbody{transform:rotate(8deg) translateY(4px)}
+  @keyframes mFly{from{transform:translateY(2px) rotate(-3deg)}to{transform:translateY(-6px) rotate(2deg)}}
+  @keyframes mHop{0%{transform:translateY(6px) scale(.9)}60%{transform:translateY(-4px)}100%{transform:none}}
+  .resMasc{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+  .resMasc .masc{width:104px;flex:0 0 104px}
+  .resMasc .bubble{position:relative;flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:15px;font-weight:600;color:var(--ink);box-shadow:0 2px 0 var(--edge)}
+  .resMasc .bubble::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+  .lfb .masc{width:56px;flex:0 0 56px;margin:-8px 0 -4px}
+  #lFailMasc .masc{width:140px;margin:0 auto}
+  @media(prefers-reduced-motion:reduce){.masc .mbody{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1352,6 +1371,7 @@
   <!-- RESULT -->
   <section id="result" class="screen">
     <div class="result-scroll">
+      <div class="resMasc" id="resMasc"></div>
       <div class="card-share" id="shareCard">
         <div class="halo"></div>
         <div class="cap"><span class="lg">YOL <span class="capPlane" data-yi="plane"></span></span><span class="eyebrow" id="scMode"></span></div>
@@ -1593,7 +1613,7 @@
       <button class="btn primary" id="lBtn" onclick="lessonCheck()">Check</button>
     </div>
     <div class="lfail" id="lFail">
-      <div class="big">💔</div>
+      <div class="big" id="lFailMasc"></div>
       <div class="disp" id="lFailTitle" style="font-size:22px;font-weight:700">Out of hearts</div>
       <p class="faint" id="lFailSub" style="margin:8px 0 22px;line-height:1.45"></p>
       <button class="btn primary" onclick="lessonRetry()">Try again</button>
@@ -2187,6 +2207,22 @@ function shake(scrId){
   const el=$("#"+scrId); if(!el) return;
   el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
   setTimeout(()=>el.classList.remove("shake"),320);
+}
+
+/* v38: maskot — logodaki kâğıt uçak, üç ruh hali (happy / cheer / sad) */
+function mascot(mood){
+  return `<svg class="masc m-${mood||"happy"}" viewBox="0 0 120 104" aria-hidden="true">
+  <path class="mtrail" d="M6 86C22 100 44 102 52 94" fill="none" stroke="#c4532f" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+  <g class="mbody">
+  <path d="M58 68 50 92 84 92Z" fill="#ead9c4" stroke="#28241e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M8 52 112 12 84 92 58 68Z" fill="#fffaf1" stroke="#28241e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M8 52 58 68 112 12" fill="none" stroke="#28241e" stroke-width="2.4" stroke-linejoin="round"/>
+  <ellipse cx="41" cy="54" rx="4.5" ry="3" fill="#e88b6f" opacity=".7"/><ellipse cx="78" cy="42" rx="4.5" ry="3" fill="#e88b6f" opacity=".7"/>
+  <g class="meyes"><ellipse cx="49" cy="44" rx="4.6" ry="5.6" fill="#28241e"/><ellipse cx="69" cy="37" rx="4.6" ry="5.6" fill="#28241e"/><circle cx="50.6" cy="41.8" r="1.7" fill="#fff"/><circle cx="70.6" cy="34.8" r="1.7" fill="#fff"/></g>
+  <path class="mo mo-happy" d="M53 52Q60 58 66 48" fill="none" stroke="#28241e" stroke-width="2.6" stroke-linecap="round"/>
+  <path class="mo mo-cheer" d="M52 50Q60 61 68 46Z" fill="#8a3420" stroke="#28241e" stroke-width="2.4" stroke-linejoin="round"/>
+  <g class="mo mo-sad"><path d="M54 55Q60 49 66 51" fill="none" stroke="#28241e" stroke-width="2.6" stroke-linecap="round"/><path d="M43 36l9 1M64 30l8-4" stroke="#28241e" stroke-width="2.2" stroke-linecap="round"/></g>
+  </g></svg>`;
 }
 const CONF=["#c4532f","#f2b33d","#3d7a70","#5c9a5e","#e88b6f"];
 function rainBolts(){
@@ -3207,6 +3243,10 @@ function finish(g){
     ? (S.lang==="ar" ? `أحسنت! +${gained} XP` : S.lang==="tr" ? `Harika! +${gained} XP` : `Nice! +${gained} XP`)
     : (S.lang==="ar" ? `+${gained} XP · 80%+ يحافظ على سلسلتك` : S.lang==="tr" ? `+${gained} XP · %80+ seriyi korur` : `+${gained} XP · 80%+ keeps your daily streak`);
   $("#xpGain").textContent = xpMsg + (comboXP>0 ? ` (${comboXP} ${S.lang==="ar"?"مكافأة كومبو":S.lang==="tr"?"kombo bonusu":"combo bonus"})` : "");
+  const rm=$("#resMasc");
+  if(rm){ const md=pct>=80?"cheer":pct>=50?"happy":"sad";
+    const say=pct===100?T("Perfect round","Kusursuz tur","جولة مثالية"):pct>=80?T("Great work, keep the streak going","Harika gidiyorsun, seriyi sürdür","عمل رائع، حافظ على السلسلة"):pct>=50?T("Not bad, one more round","Fena değil, bir tur daha","ليس سيئًا، جولة أخرى"):T("Tough one, let's try again","Zor bir turdu, tekrar deneyelim","كانت صعبة، لنحاول مجددًا");
+    rm.innerHTML=mascot(md)+`<div class="bubble">${esc(say)}</div>`; }
   // v38: sonuç kutuları (sayarak dolar) + kutlama
   const rt=$("#resTiles");
   if(rt){
@@ -3638,6 +3678,7 @@ function translatePrompt(){ const es=S.course==="es"; return S.lang==="tr"?(es?"
 function typePrompt(){ const es=S.course==="es"; return S.lang==="tr"?(es?"İspanyolca yaz…":"İngilizce yaz…"):S.lang==="ar"?(es?"اكتب بالإسبانية…":"اكتب بالإنجليزية…"):(es?"type in Spanish…":"type in English…"); }
 function sayPrompt(){ const es=S.course==="es"; return S.lang==="tr"?(es?"İspanyolca söyle":"İngilizce söyle"):S.lang==="ar"?(es?"قلها بالإسبانية":"قلها بالإنجليزية"):(es?"Say it in Spanish":"Say it in English"); }
 Array.from(document.querySelectorAll("[data-yi]")).forEach(el=>{ el.innerHTML=YI[el.dataset.yi]||""; });
+{ const fm=document.getElementById("lFailMasc"); if(fm) fm.innerHTML=mascot("sad"); }
 Array.from(document.querySelectorAll("[data-yic]")).forEach(el=>{ el.innerHTML=YIC[el.dataset.yic]||""; });
 function pthSave(){ LS.set("path",PTH); }
 const PTH_STEPS=["a","b","c","t"];
@@ -4301,7 +4342,7 @@ function speakSelf(){
   onCorrect();
 }
 const LES_PRAISE_EN=["Nice!","Correct!","Yes!","Great!","Exactly!"];
-const LES_PRAISE_TR=["Harika!","Doğru!","Evet!","Süper!","Tam isabet!"];
+const LES_PRAISE_TR=["Harika","Doğru","Evet, bu","Süper","Tam isabet"];
 const LES_PRAISE_AR=["أحسنت!","صحيح!","ممتاز!","بالضبط!","رائع!"];
 function lesPraise(){ const a=S.lang==="ar"?LES_PRAISE_AR:S.lang==="tr"?LES_PRAISE_TR:LES_PRAISE_EN; return a[(Math.random()*a.length)|0]; }
 function lessonCheck(){
@@ -4348,12 +4389,12 @@ function lessonCheck(){
   lesHearts();
   const fb=$("#lFb"), foot=$("#lFoot");
   if(ok){
-    fb.className="lfb lf-ok"; fb.innerHTML='<span class="ico">✓</span><span>'+esc(lesPraise())+'</span>';
+    fb.className="lfb lf-ok"; fb.innerHTML=mascot("cheer")+'<span>'+esc(lesPraise())+'</span>';
     if(foot) foot.className="lfoot lf-ok";
   } else {
     const long=(ex.t==="order"||ex.t==="dictation"||ex.t==="tr");
     const msg=long ? T("Correct sentence: ","Doğru cümle: ","الجملة الصحيحة: ")+ex.o.s : T("Correct answer: "+ex.o.w, "Doğru cevap: "+ex.o.w, "الإجابة الصحيحة: "+ex.o.w);
-    fb.className="lfb lf-no"; fb.innerHTML='<span class="ico">✗</span><span class="'+(long?"fbm":"")+'">'+esc(msg)+'</span>';
+    fb.className="lfb lf-no"; fb.innerHTML=mascot("sad")+'<span class="'+(long?"fbm":"")+'">'+esc(msg)+'</span>';
     if(foot) foot.className="lfoot lf-no";
     const hs=$("#lHearts"); if(hs){ hs.classList.remove("hit"); void hs.offsetWidth; hs.classList.add("hit"); }
   }
