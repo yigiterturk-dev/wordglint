@@ -1005,6 +1005,157 @@
   @media(prefers-reduced-motion:reduce){
     .pnode,.daily,.mode,.pack,.week .wd i{transition:none!important}
   }
+
+  /* v36: tek ritim (4px), dokunsal butonlar, sakin kartlar. Önceki katmanları bilerek ezer. */
+  :root{--press:#7c2f1d;--edge:#d6c8b0;--ease:cubic-bezier(.2,.7,.3,1)}
+  body{background:var(--bg)}
+  .screen{padding:calc(20px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom))}
+
+  /* üst çubuk */
+  .top{min-height:44px}
+  .logo{font-size:20px;letter-spacing:2px;gap:8px}
+  .gear{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 0 var(--edge);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+  .gear:active{transform:translateY(2px);box-shadow:0 0 0 var(--edge)}
+  .gear svg{width:20px;height:20px}
+
+  /* ana ekran: tek parça kaydırma, CTA altta sabit */
+  #home{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:0}
+  #home::-webkit-scrollbar{display:none}
+  #home .scroll{flex:none;overflow:visible;margin:0;padding:0 0 24px}
+  #home .cta{position:sticky;bottom:0;margin:0 -20px;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(243,236,223,0),var(--bg) 28%);z-index:3}
+
+  /* seri kartı */
+  .hero{margin:20px 0 0;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 2px 0 var(--edge)}
+  .hero::after{display:none}
+  .streakBox{gap:12px}
+  .streakBox .flame{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#f6e4da;color:var(--spark1);animation:none;filter:none}
+  .streakBox .flame svg{width:26px;height:26px}
+  .streakNum b{font-size:36px;line-height:1}
+  .streakNum small{font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink3);margin-top:4px;font-family:var(--ui)}
+  .streakBest{font-size:12px}
+  .streakBest b{font-size:20px;margin-top:2px}
+  .week{margin-top:20px;gap:4px}
+  .week .wd{gap:8px}
+  .week .wd span{font-size:11px;letter-spacing:0}
+  .week .wd i{width:32px;height:32px;border-width:1.5px;font-size:12px}
+  .heroLvl{margin-top:20px}
+  .heroLvl .row{font-size:12px;letter-spacing:0}
+  .heroLvl .row b{font-size:13px}
+  .heroLvl .track{height:8px;margin-top:8px;background:var(--track)}
+  .heroGoal{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;letter-spacing:0;gap:12px}
+  .heroGoal b{font-size:13px}
+  .goalDots{gap:6px}
+  .goalDots i{width:8px;height:8px}
+
+  /* kartlar */
+  .daily{margin-top:12px;gap:16px;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 0 var(--edge);transition:transform .12s var(--ease),box-shadow .12s var(--ease),border-color .12s}
+  #home .scroll>.daily:first-child{margin-top:24px}
+  .daily::after{display:none}
+  .daily:active{transform:translateY(2px);box-shadow:0 0 0 var(--edge)}
+  .pathcard{background:var(--card);border-color:var(--line)}
+  .daily .emo,.pathcard .emo{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:var(--bg2);color:var(--spark1)}
+  .pathcard .emo{background:var(--spark1);color:#fffaf1}
+  .daily .emo svg{width:22px;height:22px}
+  .daily .t b{font-size:16px;font-weight:600;letter-spacing:0}
+  .daily .t .d{font-size:13px;line-height:1.4;color:var(--ink3);margin-top:4px}
+  .daily .badge,.pathcard .badge,.pack .badge{background:transparent;color:var(--spark2);font-family:var(--ui);font-size:13px;font-weight:600;letter-spacing:0;padding:0;border-radius:0}
+  .daily .badge::after{content:"›";margin-left:6px;font-size:16px}
+
+  /* bölüm başlıkları: büyük harf yerine gerçek başlık */
+  .lbl{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);margin:32px 0 12px}
+  .lbl:first-child{margin-top:24px}
+
+  /* modlar */
+  .modes{gap:12px;padding:0 0 4px;margin:0}
+  .mode{flex:0 0 140px;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 0 var(--edge);transition:transform .12s var(--ease),box-shadow .12s var(--ease),border-color .12s}
+  .mode:active{transform:translateY(2px);box-shadow:0 0 0 var(--edge)}
+  .mode .e{color:var(--ink2)}
+  .mode .t{font-size:14px;margin-top:12px;font-weight:600}
+  .mode .d{font-size:12px;margin-top:4px}
+  .mode.sel,.pack.sel{border-color:var(--spark1);box-shadow:0 2px 0 var(--spark1),inset 0 0 0 1px var(--spark1)}
+  .mode.sel .e{color:var(--spark1)}
+
+  /* paketler */
+  .packs{gap:12px}
+  .pack{gap:16px;padding:16px;border-radius:16px;box-shadow:0 2px 0 var(--edge)}
+  .pack .emo{width:44px;height:44px;border-radius:12px;background:var(--bg2)}
+  .pack .t b{font-size:15px}
+  .pack .t .d{font-size:12px;margin-top:4px}
+
+  /* segment */
+  .seg{gap:8px}
+  .seg button{height:44px;padding:0;border-radius:12px;font-size:14px;font-weight:500;border:1px solid var(--line);box-shadow:0 2px 0 var(--edge)}
+  .seg button.sel{background:var(--ink);color:var(--card);border-color:var(--ink);box-shadow:0 2px 0 #000}
+
+  /* butonlar: basılınca çöken dokunsal tuş */
+  .btn{min-height:56px;padding:16px 20px;border-radius:16px;font-family:var(--ui);font-size:16px;font-weight:600;letter-spacing:0;transition:transform .1s var(--ease),box-shadow .1s var(--ease),background-color .12s}
+  .btn.primary{background:var(--spark1);color:#fffaf1;box-shadow:0 4px 0 var(--press)}
+  .btn.primary:active{background:var(--spark1);transform:translateY(4px);box-shadow:0 0 0 var(--press)}
+  .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 3px 0 var(--edge)}
+  .btn.ghost:active{transform:translateY(3px);box-shadow:0 0 0 var(--edge)}
+  .btn:disabled,.btn:disabled:active{opacity:1;background:var(--bg2);color:var(--ink3);box-shadow:0 4px 0 var(--edge);transform:none}
+  .goalchip{font-size:13px;padding:4px 8px}
+  #home .cta>div{display:none!important}
+
+  /* yol ekranı */
+  .pathmeta{gap:8px;margin-top:16px}
+  .pathmeta span{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink3)}
+  .pathmeta b{font-size:15px;color:var(--ink)}
+  .pathchips{margin-top:16px;gap:8px}
+  .pchip{border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 2px 0 var(--edge)}
+  .pathsub{margin-top:12px;font-size:13px;line-height:1.5}
+  .pchapter{font-family:var(--serif);font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink2);margin:32px 0 24px}
+  .prow{margin:12px 0}
+  .pnode,.pnode.done,.pnode.now{background:var(--spark1);color:#fffaf1;box-shadow:0 6px 0 var(--press);animation:none}
+  .pnode.done{background:var(--mint);box-shadow:0 6px 0 #26492f}
+  .pnode.lock{background:var(--bg2);color:var(--ink3);border:none;box-shadow:0 6px 0 var(--edge)}
+  .pnode:not(.lock)::after,.pnode.now::before{display:none}
+  .pnode:not(.lock):active{box-shadow:0 0 0 var(--press);transform:translateY(6px) translateX(var(--node-shift,0))}
+  .pnode .pstart{top:-28px;font-size:12px;letter-spacing:0;text-transform:none;color:#fffaf1;background:var(--ink);padding:4px 10px;border-radius:8px}
+  .pnode .pbest{font-size:11px;padding:2px 8px}
+  .plabel b{font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);line-height:1.3}
+  .plabel .pw{font-size:12px;margin-top:4px;color:var(--ink3);opacity:1;font-style:normal;font-family:var(--ui)}
+  #path .cta{padding-top:16px}
+
+  /* ders ekranı */
+  .lbar{height:12px;border-radius:8px;background:var(--track);margin-top:12px}
+  .lbar>i{background:var(--spark1);border-radius:8px}
+  .lmeta{margin-top:12px;gap:12px}
+  .lmeta .lunit{font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink3);flex:1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .lq{font-family:var(--ui);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink3);margin-bottom:16px}
+  .lword{font-family:var(--serif);font-weight:600;margin:8px 0}
+  .lsent,.lmean{font-size:18px;color:var(--ink)}
+  .lopts{gap:12px;margin-top:24px}
+  .lopt{padding:16px;border-radius:16px;border:1.5px solid var(--line);font-size:16px;box-shadow:0 3px 0 var(--edge);transition:transform .1s var(--ease),box-shadow .1s var(--ease),border-color .12s,background-color .12s}
+  .lopt:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 var(--edge)}
+  .lopt .k{width:28px;height:28px;border-radius:8px;font-size:12px}
+  .lopt.sel{border-color:var(--spark1);background:#fbeee6;box-shadow:0 3px 0 var(--spark1)}
+  .lopt.ok{border-color:var(--mint);background:#e9f0e2;box-shadow:0 3px 0 var(--mint)}
+  .lopt.no{border-color:var(--miss);background:#f8e7e2;box-shadow:0 3px 0 var(--miss)}
+  .ltype{gap:12px;margin-top:24px}
+  .ltype input{border:1.5px solid var(--line);border-radius:16px;padding:16px;min-height:56px}
+  .ltype button{flex:0 0 56px;width:56px;border-radius:16px;background:var(--spark1);box-shadow:0 4px 0 var(--press)}
+  .ltype button:active{transform:translateY(4px);box-shadow:0 0 0 var(--press)}
+  .lslot,.ltok{padding:10px 14px;border-radius:12px;font-size:15px;box-shadow:0 2px 0 var(--edge)}
+  .ltokens,.lslots{gap:8px}
+  .lfoot{margin:0 -20px -16px;padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;transition:background-color .2s}
+  .lfoot.lf-ok{background:#e4ecdc}
+  .lfoot.lf-no{background:#f5e2dc}
+  .lfb{font-family:var(--ui);font-size:16px;font-weight:600;min-height:24px;margin-bottom:12px;justify-content:flex-start;gap:12px}
+  .lfb .ico{width:28px;height:28px;font-size:14px;color:#fffaf1}
+  .lfoot.lf-ok .btn.primary{background:var(--mint);box-shadow:0 4px 0 #26492f}
+  .lfoot.lf-no .btn.primary{background:var(--miss);box-shadow:0 4px 0 #6e241e}
+
+  /* ünite sayfası */
+  .unitSheetPanel{display:flex;flex-direction:column;gap:16px}
+  .uProgress,.uAccordion{border-radius:16px}
+
+  .statHero .flameBig{color:var(--spark1);filter:none}
+  .statHero .flameBig svg{width:44px;height:44px}
+  @media(max-height:700px){
+    .hero{padding:16px;margin-top:16px}
+    .week{margin-top:16px}.heroLvl{margin-top:16px}
+  }
 </style>
 </head>
 <body>
@@ -1034,7 +1185,7 @@
     <div class="hero" id="homeHero">
       <div class="heroTop">
         <div class="streakBox">
-          <span class="flame">🔥</span>
+          <span class="flame" data-yi="flame"></span>
           <div class="streakNum"><b id="streakN">0</b><small id="streakLbl">day streak</small></div>
         </div>
         <div class="streakBest"><span id="bestLbl">Best</span> <b id="bestStreakN">0</b></div>
@@ -1225,7 +1376,7 @@
   <section id="stats" class="screen">
     <div class="backrow"><div class="bk" onclick="go('home')">‹</div><h2>Stats</h2></div>
     <div class="statHero">
-      <span class="flameBig">🔥</span>
+      <span class="flameBig" data-yi="flame"></span>
       <div class="streakBig"><b id="stStreak">0</b><span id="stStreakLbl">day streak</span></div>
       <div class="streakBest"><span id="stBestLbl">Best</span> <b id="stBestStreak">0</b></div>
       <div class="week" id="stWeek"></div>
@@ -2105,6 +2256,8 @@ const MODES=[
   {id:"time",  emo:"⏱", t:"Beat the Clock",   d:"How many in 60 seconds?", tTr:"Zamana Karşı", dTr:"60 sn'de kaç doğru?"},
 ];
 const YI={
+  flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.6-8.3.5 1.7 1.4 2.8 2.6 3.4.3-2.8 1.6-5.2 3.6-6.9.1 3.6 3.2 5.9 3.2 9.9 0 4.4-2.6 8.1-6.5 8.1z"/><path d="M12 21c-1.6 0-2.8-1.1-2.8-2.8 0-1.9 1.6-2.7 2.2-4.2.9 1.1 3.4 2 3.4 4.4 0 1.5-1.2 2.6-2.8 2.6z"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.4C4 4.1 5 3 6.3 3H11v17H6.3A2.3 2.3 0 0 1 4 17.7z"/><path d="M20 5.4C20 4.1 19 3 17.7 3H13v17h4.7a2.3 2.3 0 0 0 2.3-2.3z"/></svg>',
   medal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.4" r="5.2"/><path d="M9.3 13.9 8 21l4-2.2L16 21l-1.3-7.1"/><path d="M12 7.4l.8 1.6 1.8.2-1.3 1.2.4 1.8-1.7-1-1.7 1 .4-1.8-1.3-1.2 1.8-.2z"/></svg>',
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg>',
@@ -2299,7 +2452,7 @@ function renderMistakesCard(){
   const n=Object.keys(S.mistakes||{}).length;
   if(!n){ el.style.display="none"; return; }
   el.style.display="";
-  el.innerHTML=`<span class="emo">🔁</span><span class="t"><b>${T("Mistakes","Hatalarım","أخطائي")}</b><div class="d">${n} ${T("items to review","tekrar edilecek","عنصر للمراجعة")}</div></span><span class="badge">${T("Practice","Çalış","تدرّب")}</span>`;
+  el.innerHTML=`<span class="emo">${YI.repeat}</span><span class="t"><b>${T("Mistakes","Hatalarım","أخطائي")}</b><div class="d">${n} ${T("items to review","tekrar edilecek","عنصر للمراجعة")}</div></span><span class="badge">${T("Practice","Çalış","تدرّب")}</span>`;
 }
 function openMistakes(){ renderMistakes(); go("mistakes"); }
 function renderMistakes(){
@@ -2355,7 +2508,7 @@ function renderQuestsCard(){
   const qlist=activeQuests();
   const done=qlist.filter(q=>questProg(q)>=q.goal).length;
   const claimable=qlist.filter(q=>questProg(q)>=q.goal&&!qs.claimed[q.id]).length;
-  el.innerHTML=`<span class="emo">🎯</span><span class="t"><b>${T("Daily quests","Günlük görevler","مهام يومية")}</b><div class="d">${done}/${qlist.length} · ${claimable?T("Claim your XP","XP'ni al","استلم نقاطك"):T("Keep going","Devam et","واصل")}</div></span><span class="badge">${claimable?T("Claim","Al","استلم"):T("Open","Aç","افتح")}</span>`;
+  el.innerHTML=`<span class="emo">${YI.target}</span><span class="t"><b>${T("Daily quests","Günlük görevler","مهام يومية")}</b><div class="d">${done}/${qlist.length} · ${claimable?T("Claim your XP","XP'ni al","استلم نقاطك"):T("Keep going","Devam et","واصل")}</div></span><span class="badge">${claimable?T("Claim","Al","استلم"):T("Open","Aç","افتح")}</span>`;
 }
 function openQuests(){ renderQuests(); go("quests"); }
 function renderQuests(){
@@ -2414,7 +2567,7 @@ function renderStoriesCard(){
   if(!STORIES.length){ el.style.display="none"; return; }
   el.style.display="";
   const read=Object.keys(S.stories||{}).length;
-  el.innerHTML=`<span class="emo">📖</span><span class="t"><b>${T("Stories","Hikâyeler","قصص")}</b><div class="d">${read}/${STORIES.length} ${T("read","okundu","مقروءة")} · ${T("listen and answer","dinle ve cevapla","استمع وأجب")}</div></span><span class="badge">${T("Read","Oku","اقرأ")}</span>`;
+  el.innerHTML=`<span class="emo">${YI.book}</span><span class="t"><b>${T("Stories","Hikâyeler","قصص")}</b><div class="d">${read}/${STORIES.length} ${T("read","okundu","مقروءة")} · ${T("listen and answer","dinle ve cevapla","استمع وأجب")}</div></span><span class="badge">${T("Read","Oku","اقرأ")}</span>`;
 }
 function openStories(){ renderStories(); go("stories"); }
 function renderStories(){
@@ -4147,6 +4300,8 @@ function lessonCheck(){
   $("#lBar").style.width=((LES.i+1)/LES.ex.length*100)+"%";
   $("#lBtn").textContent=T("Continue","Devam","متابعة"); $("#lBtn").disabled=false;
   if(LES.hearts<=0) setTimeout(()=>{ if(LES&&LES.hearts<=0) showLesFail(); }, 900);
+  // Doğru cevapta kısa onaydan sonra kendiliğinden geç; yanlışta kullanıcı doğru cevabı okusun
+  if(ok){ const at=LES.i, run=LES; setTimeout(()=>{ if(LES===run && LES.i===at && LES.answered) lessonAdvance(); }, 900); }
 }
 function lessonAdvance(){
   if(!LES) return;
