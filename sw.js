@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v35"; // v35: focused unit sheet and paper UI polish
+const CACHE = "yol-v36"; // v36: tactile buttons, spacing rhythm, auto-advance
 const ASSETS = [
   "./",
   "./index.html",
