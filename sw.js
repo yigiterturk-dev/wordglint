@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v40"; // v40: 3D maskot görselleri
+const CACHE = "yol-v41"; // v41: 3D ikonlar
 const ASSETS = [
   "./",
   "./index.html",
@@ -17,6 +17,22 @@ const ASSETS = [
   "./brand/masc-happy.webp",
   "./brand/masc-cheer.webp",
   "./brand/masc-sad.webp",
+  "./brand/ic/flame.webp",
+  "./brand/ic/map.webp",
+  "./brand/ic/cal.webp",
+  "./brand/ic/book.webp",
+  "./brand/ic/target.webp",
+  "./brand/ic/repeat.webp",
+  "./brand/ic/layers.webp",
+  "./brand/ic/eye.webp",
+  "./brand/ic/bulb.webp",
+  "./brand/ic/pen.webp",
+  "./brand/ic/clock.webp",
+  "./brand/ic/paper.webp",
+  "./brand/ic/speech.webp",
+  "./brand/ic/cap.webp",
+  "./brand/ic/books.webp",
+  "./brand/ic/bolt.webp",
 ];
 
 self.addEventListener("install", (e) => {
