@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<meta name="theme-color" content="#f5eddc" />
+<meta name="theme-color" content="#f3ecdf" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -25,15 +25,15 @@
 <meta name="twitter:title" content="Yol — English, step by step" />
 <meta name="twitter:description" content="A1–C1 English path: words, listening, sentences and unit tests. Works offline." />
 <meta name="twitter:image" content="https://yol.nocturndev.com/brand/og-yol.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#150826; --bg2:#1e0f34; --card:#251241; --card2:#2d1650; --line:#3a2160;
-    --ink:#f7f2ff; --ink2:#b7abda; --ink3:#7a6ea0;
-    --spark1:#ffb23e; --spark2:#ff5470; --cool:#8b7cff; --mint:#39e29a; --miss:#ff5470;
-    --disp:"Space Grotesk",-apple-system,system-ui,sans-serif;
+    --bg:#f3ecdf; --bg2:#ece2d1; --card:#fffaf1; --card2:#f7f0e4; --line:#d9cdb8;
+    --ink:#28241e; --ink2:#5d5548; --ink3:#817665;
+    --spark1:#a9432b; --spark2:#87331f; --cool:#38645e; --mint:#3c704c; --miss:#a83b32;
+    --disp:"Schibsted Grotesk",-apple-system,system-ui,sans-serif;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --ui:"Schibsted Grotesk",-apple-system,system-ui,sans-serif;
+    --track:#e7dcc8;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;width:100%;max-width:100%;overflow-x:hidden}
@@ -559,6 +559,29 @@
   .usrow .ust small{font-size:11.5px;color:var(--ink3)}
   .usrow .usp{font-family:var(--disp);font-size:11px;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 8px;flex:0 0 auto}
   .usrow.done .usp{color:var(--mint);border-color:rgba(57,226,154,.3)}
+  .unitSheetPanel{position:relative;max-height:min(88dvh,760px);overflow-y:auto;overscroll-behavior:contain}
+  .uSheetTop{display:flex;justify-content:flex-end;margin:-5px -5px -8px}
+  .uClose{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink2);font-size:21px;line-height:1;cursor:pointer}
+  .uProgress{padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:13px}
+  .uProgressRow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink3)}
+  .uProgressRow b{font-family:var(--serif);font-size:16px;color:var(--ink)}
+  .uProgress .track{height:6px;border-radius:99px;background:var(--track);overflow:hidden;margin-top:9px}
+  .uProgress .track i{display:block;width:0;height:100%;background:var(--spark1);border-radius:inherit;transition:width .25s ease}
+  .uContinue{flex:0 0 auto}
+  .uAccordion{border:1px solid var(--line);border-radius:13px;background:rgba(255,250,241,.65);overflow:hidden}
+  .uAccordion summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 14px;cursor:pointer;list-style:none;font-size:13px;font-weight:650;color:var(--ink)}
+  .uAccordion summary::-webkit-details-marker{display:none}
+  .uAccordion summary::after{content:"+";font-size:18px;color:var(--ink3);font-weight:400}
+  .uAccordion[open] summary::after{content:"−"}
+  .uAccordion summary small{margin-left:auto;color:var(--ink3);font-size:11px;font-weight:500}
+  .uAccordion .ussteps{padding:0 10px 10px;gap:7px}
+  .uAccordion .usrow{padding:10px 11px;background:var(--card)}
+  .uAccordion .uswords{max-height:155px;padding:0 12px 12px;gap:6px}
+  .uAccordion .uswords span{font-size:11px;padding:4px 8px}
+  @media(min-width:700px){
+    .unitSheetPanel{width:min(100%,640px);max-height:min(82dvh,760px);margin-bottom:20px;border:1px solid var(--line);border-radius:22px;padding:16px 22px 20px;box-shadow:0 22px 70px rgba(40,36,30,.2)}
+    .unitSheetPanel .grab{display:none}
+  }
 
   /* ============================================================
      v10 — Yol: kâğıt + mürekkep + rota kırmızısı
@@ -568,15 +591,6 @@
   @font-face{font-family:"Schibsted Grotesk";src:url("fonts/schibsted-latin.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
   @font-face{font-family:"Schibsted Grotesk";src:url("fonts/schibsted-latin-ext.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
 
-  :root{
-    --bg:#f5eddc; --bg2:#efe3cc; --card:#fffaf0; --card2:#f8efdd; --line:#dccdad;
-    --ink:#211d16; --ink2:#514839; --ink3:#756a57;
-    --spark1:#c9482a; --spark2:#8f2b14; --cool:#2f5f5b; --mint:#2f6b45; --miss:#b3392c;
-    --disp:"Schibsted Grotesk",-apple-system,system-ui,sans-serif;
-    --serif:"Fraunces",Georgia,"Times New Roman",serif;
-    --ui:"Schibsted Grotesk",-apple-system,system-ui,sans-serif;
-    --track:#e9dcc3;
-  }
   body{
     font-family:var(--ui);color:var(--ink);
     background:
@@ -606,11 +620,13 @@
   .lvl .track>i{background:linear-gradient(90deg,#c9482a,#8f2b14)}
   .daily{background:linear-gradient(180deg,#fffaf0,#f8eeda)}
   .daily::after{display:none}
+  #home.stag .daily{animation:none}
   .daily .badge,.pack .badge{background:#f3e2cc;color:var(--spark2)}
   .pathcard{background:linear-gradient(180deg,#fffaf0,#f7ecd7)}
   .pathcard .badge{background:#f0dcae;color:#6b4a12}
   .mode.sel{animation:none;border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
   .mode.sel::before{display:none}
+  .mode.sel{animation:none}
   .pack.sel{animation:none;border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
   .seg button{background:var(--card);border:1.5px solid var(--line);color:var(--ink2)}
   .seg button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -916,6 +932,79 @@
   .mText b{display:block;font-family:var(--disp);font-size:14px;color:var(--ink)}
   .mText span{display:block;margin-top:2px;font-size:11.5px;color:var(--ink3)}
   .mCount{flex:0 0 auto;font-family:var(--disp);font-size:11px;color:var(--miss);font-weight:700}
+
+  /* v35: calm the paper interface and make hierarchy do the work. */
+  body{
+    background:
+      radial-gradient(rgba(40,36,30,.025) .5px,transparent .65px) 0 0/7px 7px,
+      linear-gradient(180deg,#f8f2e8 0%,var(--bg) 56%,#efe6d8 100%);
+  }
+  .screen{padding-left:22px;padding-right:22px}
+  .logo{letter-spacing:1.8px}
+  .gear{width:42px;height:42px;border-radius:12px;box-shadow:none}
+  .gear:active,.daily:active,.mode:active,.pack:active{transform:translateY(1px)}
+  .hero{background:var(--card);border-radius:16px;padding:13px 15px 11px;box-shadow:0 2px 0 rgba(40,36,30,.035)}
+  .hero::after{display:none}
+  .streakBox .flame{animation:none;filter:none}
+  .streakNum b{font-size:35px}
+  .week .wd i{transition:background-color .16s,border-color .16s}
+  .week .wd.on i{background:var(--spark1);color:#fffaf1}
+  .week .wd.today i,.week .wd.on.today i{box-shadow:0 0 0 2px rgba(169,67,43,.12)}
+  .heroLvl .track>i,.statCard .track>i,.qBar i{background:var(--spark1)}
+  .heroGoal{letter-spacing:.15px}
+  .goalDots i.on{box-shadow:none}
+  .daily{border-radius:13px;padding:14px;transition:transform .14s,border-color .14s,background-color .14s}
+  .daily::after{display:none}
+  .daily .t b{font-size:14px;letter-spacing:-.1px}
+  .daily .t .d{font-size:12px;line-height:1.4;color:var(--ink3)}
+  .daily .badge{font-size:10px;letter-spacing:.25px}
+  .pathcard{background:#f6efe3;border-color:#d9cbb5}
+  .pathcard .badge{background:#ead9c4;color:#75402c}
+  .lbl{font-size:10px;letter-spacing:1.8px;margin-top:18px}
+  .mode,.pack{border-radius:13px;box-shadow:none}
+  .mode.sel,.pack.sel{border-color:var(--spark1);box-shadow:inset 0 0 0 1px var(--spark1)}
+  .mode.sel::before{display:none}
+  .mode .d{font-size:11px;line-height:1.4}
+  .seg button{border-radius:10px}
+  .seg button.sel{background:var(--ink);color:var(--card);border-color:var(--ink)}
+  .btn{border-radius:12px;padding:16px;font-size:15px}
+  .btn.primary{background:var(--spark1);box-shadow:0 2px 0 rgba(87,32,19,.22),inset 0 -2px 0 rgba(0,0,0,.12);letter-spacing:.1px}
+  .btn.primary:active{background:#963b25;transform:translateY(1px)}
+  .goalchip{border-radius:9px;background:transparent;border-color:transparent;padding:5px 8px}
+  .backrow h2{font-size:28px}
+  .pathmeta{gap:6px}
+  .pathmeta span{border-radius:7px;background:transparent;box-shadow:none;padding:5px 8px;font-size:9px;letter-spacing:1px}
+  .pathmeta b{font-size:14px}
+  .pathchips{margin-top:10px}
+  .pchip{border-radius:9px;padding:8px 11px;font-size:12px}
+  .pchip.sel{background:var(--ink);color:var(--card)}
+  .pathsub{font-size:11.5px;line-height:1.55;color:var(--ink3)}
+  .pchapter{font-size:10px;letter-spacing:2px;margin:22px 0 26px}
+  .prow{margin:7px 0}
+  .pnode{transition:transform .14s,background-color .14s,border-color .14s}
+  .pnode:not(.lock):active{transform:translateY(2px) translateX(var(--node-shift,0))}
+  .pnode.side1{--node-shift:-56px}.pnode.side2{--node-shift:56px}
+  .pnode.now{box-shadow:0 3px 0 rgba(111,43,27,.3)}
+  .pnode.now::before{display:none}
+  .pnode .pstart{font-size:9px;letter-spacing:1.6px}
+  .plabel{max-width:190px}
+  .plabel b{letter-spacing:1px;font-size:10px}
+  .plabel .pw{font-size:13px}
+  .ptrail path[stroke="#3a2160"]{stroke:#cfc2ad}
+  .lbar{height:7px}
+  .lopt,.mopt,.tile,.ltype input,.dsearch,.setrow,.mcard{border-radius:12px}
+  .lopt,.mopt{box-shadow:none}
+  .lopt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  :focus-visible{outline:3px solid rgba(169,67,43,.42);outline-offset:3px}
+  @media(max-height:700px){
+    .screen{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+    .hero{padding-top:10px;padding-bottom:9px;margin-top:6px}
+    .week{margin-top:8px}.heroLvl{margin-top:8px}.heroGoal{margin-top:8px}
+    #home .cta{padding-top:8px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .pnode,.daily,.mode,.pack,.week .wd i{transition:none!important}
+  }
 </style>
 </head>
 <body>
@@ -1285,16 +1374,18 @@
 
   <!-- ÜNİTE SAYFASI (v9) -->
   <div id="unitSheet" class="modal">
-    <div class="sheet">
+    <div class="sheet unitSheetPanel">
       <div class="grab"></div>
+      <div class="uSheetTop"><button class="uClose" onclick="closeUnit()" aria-label="Close">×</button></div>
       <div class="uHead">
         <div class="uEmo" id="usEmo">📘</div>
         <div><div class="uName disp" id="usName">Unit 1</div><div class="uDesc" id="usDesc"></div></div>
       </div>
       <div class="usdone" id="usDone"></div>
-      <div class="uswords" id="usWords"></div>
-      <div class="ussteps" id="usSteps"></div>
-      <button class="btn ghost" onclick="closeUnit()">Close</button>
+      <div class="uProgress"><div class="uProgressRow"><span id="usProgressLabel">Course progress</span><b id="usProgressValue">0/4</b></div><div class="track"><i id="usProgressBar"></i></div></div>
+      <button class="btn primary uContinue" id="usContinue" onclick="continueUnit()">Continue</button>
+      <details class="uAccordion"><summary><span id="usStepsTitle">Lesson steps</span><small id="usStepsCount"></small></summary><div class="ussteps" id="usSteps"></div></details>
+      <details class="uAccordion"><summary><span id="usWordsTitle">Word preview</span><small id="usWordsCount"></small></summary><div class="uswords" id="usWords"></div></details>
     </div>
   </div>
 
@@ -3574,6 +3665,16 @@ function renderUnit(){
   const cu=u.course;
   $("#usName").textContent=cu?(cu.title[S.lang]||cu.title.en):T("Unit "+(i+1),"Ünite "+(i+1),"الوحدة "+(i+1));
   $("#usDesc").textContent=cu?((cu.can[S.lang]||cu.can.en)+" · "+u.words.length+" "+T("words","kelime","كلمة")):((PACKS[pk].name)+" · "+u.words.length+" "+T("words","kelime","كلمة")+" · "+prog+"/4 "+T("steps","adım","خطوات"));
+  $("#usProgressLabel").textContent=done?T("Unit complete","Ünite tamamlandı","اكتملت الوحدة"):T("Course progress","Kurs ilerlemesi","تقدم الدورة");
+  $("#usProgressValue").textContent=prog+"/4";
+  $("#usProgressBar").style.width=(prog/4*100)+"%";
+  $("#usStepsTitle").textContent=T("Lesson steps","Ders adımları","خطوات الدرس");
+  $("#usStepsCount").textContent=prog+"/4";
+  $("#usWordsTitle").textContent=T("Word preview","Kelime önizlemesi","معاينة الكلمات");
+  $("#usWordsCount").textContent=u.words.length+" "+T("words","kelime","كلمة");
+  const nextKey=pthNextStep(pk,i), nextInfo=nextKey&&stepInfo(pk,nextKey), continueBtn=$("#usContinue");
+  continueBtn.textContent=nextKey?T("Continue · "+(nextInfo.t||""),"Devam et · "+(nextInfo.tTr||nextInfo.t||""),"تابع · "+(nextInfo.tAr||nextInfo.t||"")):T("Unit complete","Ünite tamamlandı","اكتملت الوحدة");
+  continueBtn.disabled=!nextKey;
   const ud=$("#usDone");
   if(ud){
     if(done){ ud.style.display="flex"; ud.innerHTML=`<span>${T("Unit completed","Ünite tamamlandı","اكتملت الوحدة")}</span><b>%${best}</b>`; }
@@ -3596,6 +3697,7 @@ function renderUnit(){
     </button>`;
   }).join("");
 }
+function continueUnit(){ if(!US) return; const key=pthNextStep(US.pk,US.i); if(key) startStep(key); }
 function startStep(key){
   if(!US) return;
   if(!pthStepOpen(US.pk,US.i,key)) return;

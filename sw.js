@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v34"; // v34: İspanyolca kursu (course-es.json)
+const CACHE = "yol-v35"; // v35: focused unit sheet and paper UI polish
 const ASSETS = [
   "./",
   "./index.html",
