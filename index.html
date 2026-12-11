@@ -771,8 +771,8 @@
   .card-share .chip{display:inline-flex;align-items:center;gap:5px}
   .pnode>svg{width:26px;height:26px;opacity:.7}
   .ob .big{filter:none;font-size:inherit}
-  .ob .big svg{width:150px;height:150px}
-  .ob .obplane{display:inline-flex;color:var(--ink)}
+  .ob .big .masc{width:200px;margin:0 auto}
+  .ob .big .yic{width:120px;height:120px;margin:0 auto}
   .ob h1{font-family:var(--serif);font-weight:600;font-size:32px;letter-spacing:.2px}
   .ob .opt .oi svg{width:24px;height:24px}
   .ob .opt .oi{color:var(--ink2)}
@@ -3424,11 +3424,11 @@ function renderDictList(){
 
 /* ============ ONBOARDING ============ */
 const OB=[
-  {e:`<span class="obplane">${YI.plane}</span>`,h:"Language, one stop at a time",p:"Every unit is four stops: words, listening, sentences and a unit test. Ten minutes a day, offline.",hTr:"Dil, adım adım",pTr:"Her ünite dört durak: kelime, dinleme, cümle ve ünite testi. Günde on dakika, çevrimdışı.",hAr:"اللغة، محطة بعد محطة",pAr:"كل وحدة أربع محطات: كلمات، استماع، جمل واختبار وحدة. عشر دقائق يوميًا، دون اتصال."},
-  {e:YI.brain,h:"Words in use, not in lists",p:"Meet the word, type it, hear it, then fill it into a real sentence. Recognition turns into use.",hTr:"Liste değil, kullanım",pTr:"Kelimeyi tanı, yaz, duy, sonra gerçek bir cümlede yerleştir. Tanıma, kullanıma dönüşür.",hAr:"الكلمات في الاستخدام، لا في القوائم",pAr:"تعرّف على الكلمة، اكتبها، استمع إليها، ثم ضعها في جملة حقيقية. التحوّل من المعرفة إلى الاستخدام."},
-  {e:YI.bolt,h:"Build a streak, beat a friend",p:"Keep your daily goal, collect XP, send a duel link. Progress is saved on your device.",hTr:"Seri yap, arkadaşını geç",pTr:"Günlük hedefini tut, XP topla, düello linki gönder. İlerleme cihazında saklanır.",hAr:"ابنِ سلسلة، وتفوّق على صديق",pAr:"حافظ على هدفك اليومي، اجمع النقاط، وأرسل رابط تحدٍّ. يُحفظ تقدمك على جهازك."},
-  {e:YI.map,native:true,h:"Which language do you speak?",p:"We will show the courses you can take from your language.",hTr:"Hangi dili konuşuyorsun?",pTr:"Dilinden başlayabileceğin kursları göstereceğiz.",hAr:"ما هي لغتك؟",pAr:"سنعرض الدورات المتاحة من لغتك."},
-  {e:YI.map,course:true,h:"What do you want to learn?",p:"Courses available from your language.",hTr:"Ne öğrenmek istiyorsun?",pTr:"Dilinden başlayabileceğin kurslar.",hAr:"ماذا تريد أن تتعلم؟",pAr:"الدورات المتاحة من لغتك."}
+  {e:mascot("cheer"),h:"Language, one stop at a time",p:"Every unit is four stops: words, listening, sentences and a unit test. Ten minutes a day, offline.",hTr:"Dil, adım adım",pTr:"Her ünite dört durak: kelime, dinleme, cümle ve ünite testi. Günde on dakika, çevrimdışı.",hAr:"اللغة، محطة بعد محطة",pAr:"كل وحدة أربع محطات: كلمات، استماع، جمل واختبار وحدة. عشر دقائق يوميًا، دون اتصال."},
+  {e:YIC.speech,h:"Words in use, not in lists",p:"Meet the word, type it, hear it, then fill it into a real sentence. Recognition turns into use.",hTr:"Liste değil, kullanım",pTr:"Kelimeyi tanı, yaz, duy, sonra gerçek bir cümlede yerleştir. Tanıma, kullanıma dönüşür.",hAr:"الكلمات في الاستخدام، لا في القوائم",pAr:"تعرّف على الكلمة، اكتبها، استمع إليها، ثم ضعها في جملة حقيقية. التحوّل من المعرفة إلى الاستخدام."},
+  {e:YIC.bolt,h:"Build a streak, beat a friend",p:"Keep your daily goal, collect XP, send a duel link. Progress is saved on your device.",hTr:"Seri yap, arkadaşını geç",pTr:"Günlük hedefini tut, XP topla, düello linki gönder. İlerleme cihazında saklanır.",hAr:"ابنِ سلسلة، وتفوّق على صديق",pAr:"حافظ على هدفك اليومي، اجمع النقاط، وأرسل رابط تحدٍّ. يُحفظ تقدمك على جهازك."},
+  {e:YIC.map,native:true,h:"Which language do you speak?",p:"We will show the courses you can take from your language.",hTr:"Hangi dili konuşuyorsun?",pTr:"Dilinden başlayabileceğin kursları göstereceğiz.",hAr:"ما هي لغتك؟",pAr:"سنعرض الدورات المتاحة من لغتك."},
+  {e:YIC.map,course:true,h:"What do you want to learn?",p:"Courses available from your language.",hTr:"Ne öğrenmek istiyorsun?",pTr:"Dilinden başlayabileceğin kurslar.",hAr:"ماذا تريد أن تتعلم؟",pAr:"الدورات المتاحة من لغتك."}
 ];
 let obI=0, obDemoT=null;
 const OB_DEMO=["coherent","threshold","viable"];
