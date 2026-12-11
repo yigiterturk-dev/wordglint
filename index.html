@@ -2333,8 +2333,7 @@ const YI={
   plane:'<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 58 106 18 80 104 56 74Z" fill="#fffaf0"/><path d="M14 58 56 74 106 18"/><path d="M56 74 52 94"/><path d="M19 82c16 12 36 16 54 12" stroke="#c9482a" stroke-width="2" stroke-dasharray="2 5"/><circle cx="74" cy="94" r="2.8" fill="#c9482a" stroke="none"/></svg>'
 };
 /* v40: 3D kil ikonlar (Higgsfield Seedream, yeşil perde kesimi) — brand/ic/*.webp */
-const YIC=Object.fromEntries(["flame","map","cal","book","target","repeat","layers","eye","bulb","pen","clock","paper","speech","cap","books","bolt"].map(n=>[n,`<img class="yic" src="brand/ic/${n}.webp" alt="" aria-hidden="true" decoding="async">`]));
-YIC.star='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6.2 12.6 13.8 2-10 9.8 2.4 13.8L24 35.6l-12.4 6.6L14 28.4 4 18.6l13.8-2z" fill="#f2b33d"/><path d="M24 4l6.2 12.6 13.8 2-10 9.8 2.4 13.8L24 35.6z" fill="#e0a63a"/></svg>'; // shortcut: yıldız henüz çizim, 3D sürümü üretilince brand/ic/star.webp'ye geç
+const YIC=Object.fromEntries(["flame","map","cal","book","target","repeat","layers","eye","bulb","pen","clock","paper","speech","cap","books","bolt","star"].map(n=>[n,`<img class="yic" src="brand/ic/${n}.webp" alt="" aria-hidden="true" decoding="async">`]));
 const MODE_ICON={order:"layers",recog:"eye",mean:"bulb",write:"pen",time:"clock",exam:"paper"};
 function packIcon(k){ return ({course:YIC.book,cefr:YIC.map,core:YIC.speech,academic:YIC.cap,exam:YIC.books,mix:YIC.bolt,fav:YIC.star,weak:YIC.repeat})[k]||""; }
 

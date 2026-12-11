@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v41"; // v41: 3D ikonlar
+const CACHE = "yol-v42"; // v42: 3D yıldız
 const ASSETS = [
   "./",
   "./index.html",
@@ -33,6 +33,7 @@ const ASSETS = [
   "./brand/ic/cap.webp",
   "./brand/ic/books.webp",
   "./brand/ic/bolt.webp",
+  "./brand/ic/star.webp",
 ];
 
 self.addEventListener("install", (e) => {

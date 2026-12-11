@@ -5,14 +5,8 @@ cd "$(dirname "$0")/.."
 rm -rf www && mkdir -p www
 cp ../index.html ../manifest.webmanifest www/
 cp -R ../icons ../packs www/
-# Google Fonts yerine gömülü font: uygulama hiçbir dış sunucuya istek atmasın (App Store "Data Not Collected")
+mkdir -p www/brand && cp -R ../brand/ic ../brand/*.webp www/brand/
+# fontlar gömülü: uygulama hiçbir dış font sunucusuna istek atmasın (App Store "Data Not Collected")
 cp -R ../fonts www/fonts
-python3 - <<'PY'
-import re
-p='www/index.html'; s=open(p).read()
-s,n=re.subn(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\n<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>\n<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">','',s)
-assert n==1, "Google Fonts satırları bulunamadı"
-assert "googleapis" not in s and "gstatic" not in s
-open(p,'w').write(s)
-PY
+if grep -qE 'googleapis|gstatic' www/index.html; then echo "HATA: index.html Google Fonts çağırıyor"; exit 1; fi
 echo "www hazır: $(ls www | tr '\n' ' ')"
