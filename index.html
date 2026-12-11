@@ -3621,9 +3621,9 @@ async function remPush(){
   if(LN){ // uygulama açılmazsa 7 gün sonra kendiliğinden susar
     await LN.cancel({notifications:REM_IDS});
     const body=T("Your lesson for today is waiting. Keep your streak!","Bugünkü dersin seni bekliyor. Serini koru!","درس اليوم بانتظارك. حافظ على سلسلتك!"), list=[];
-    REM_IDS.forEach(({id})=>{ const at=new Date(); at.setDate(at.getDate()+id-1); at.setHours(19,0,0,0);
+    REM_IDS.forEach(({id})=>{ const at=new Date(); /* eklenti yalnız Date kabul eder, ISO metin değil */ at.setDate(at.getDate()+id-1); at.setHours(19,0,0,0);
       if(at<=new Date()||(id===1&&last===localDay())) return;
-      list.push({id,title:"Yol",body,schedule:{at:at.toISOString()}}); });
+      list.push({id,title:"Yol",body,schedule:{at}}); });
     await LN.schedule({notifications:list});
   } else await pushPost("sync",{sub:(await pushSub()).toJSON(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone,lang:S.lang,last});
 }
