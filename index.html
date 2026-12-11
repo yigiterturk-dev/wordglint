@@ -1559,8 +1559,8 @@
     <div class="bpop">
       <div class="be" id="bpEmo">🏅</div>
       <div class="eyebrow">New badge!</div>
-      <div class="bn disp" id="bpName"></div>
-      <div class="bd" id="bpDesc"></div>
+      <div class="bn disp" id="bpName" dir="auto"></div>
+      <div class="bd" id="bpDesc" dir="auto"></div>
       <div class="faint" style="font-size:12px;margin-top:4px">tap to continue</div>
     </div>
   </div>
@@ -2305,7 +2305,7 @@ function fillBadges(){
     const has=!!badges[b.id];
     return `<div class="btile ${has?'got':'miss'}">
       ${has?"":'<span class="q">?</span>'}
-      <span class="e">${b.e}</span><span class="n">${bName(b)}</span><span class="h">${has?(T("earned · ","kazanıldı · ","نلتها · ")+badges[b.id].slice(5,7)+"/"+badges[b.id].slice(8,10)):bDesc(b)}</span>
+      <span class="e">${b.e}</span><span class="n" dir="auto">${bName(b)}</span><span class="h" dir="auto">${has?(T("earned · ","kazanıldı · ","نلتها · ")+badges[b.id].slice(5,7)+"/"+badges[b.id].slice(8,10)):bDesc(b)}</span>
     </div>`;
   }).join("");
 }
@@ -3226,7 +3226,7 @@ function finish(g){
     <span class="chip">${S.lang==="ar"?"المستوى":S.lang==="tr"?"Sv":"Lv"} <span class="hl">${levelInfo().lvl}</span></span>
     ${bestCombo>=2?`<span class="chip"><span class="hl">${bestCombo}x</span> ${S.lang==="ar"?"كومبو":S.lang==="tr"?"Kombo":"Combo"}</span>`:""}
     <span class="chip">+<span class="hl">${gained}</span> XP</span>
-    ${newBadges.map(b=>`<span class="chip">${YI.medal} <span class="hl">${bName(b)}</span></span>`).join("")}`;
+    ${newBadges.map(b=>`<span class="chip">${YI.medal} <span class="hl" dir="auto">${bName(b)}</span></span>`).join("")}`;
   const xpMsg = pct>=80
     ? (S.lang==="ar" ? `أحسنت! +${gained} XP` : S.lang==="tr" ? `Harika! +${gained} XP` : `Nice! +${gained} XP`)
     : (S.lang==="ar" ? `+${gained} XP · 80%+ يحافظ على سلسلتك` : S.lang==="tr" ? `+${gained} XP · %80+ seriyi korur` : `+${gained} XP · 80%+ keeps your daily streak`);
