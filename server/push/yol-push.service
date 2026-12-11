@@ -1,0 +1,19 @@
+[Unit]
+Description=Yol günlük ders hatırlatması (web push)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/yol-push
+ExecStart=/usr/bin/node /opt/yol-push/server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+Environment=HOME=/root
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/yol-push
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

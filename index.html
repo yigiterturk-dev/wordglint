@@ -1181,6 +1181,10 @@
   .bolt.conf{border-radius:2px;font-size:0}
   .btn.cool{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 3px 0 var(--edge)}
   .btn.cool:active{transform:translateY(3px);box-shadow:0 0 0 var(--edge)}
+  .remAsk{display:none;margin-top:16px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:15px;text-align:center}
+  .remAsk.on{display:block}
+  .remAsk div{display:flex;gap:10px;margin-top:12px}
+  .remAsk .btn{flex:1}
   .resTiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
   .rtile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 2px 0 var(--edge);animation:rtIn .45s var(--ease) both;animation-delay:var(--d)}
   .rti svg{width:32px;height:32px}
@@ -1379,6 +1383,7 @@
         <div class="chips" id="scChips"></div>
       </div>
       <div class="resTiles" id="resTiles"></div>
+      <div class="remAsk" id="remAsk" data-noloc></div>
       <div class="duelcmp" id="duelCmp"></div>
       <div class="xpline" id="xpGain"></div>
       <div class="brk" id="examBreak" style="display:none"></div>
@@ -1503,6 +1508,7 @@
     <div class="setrow">Haptics <div class="sw" id="swHaptic" onclick="toggleHaptic()"><i></i></div></div>
     <div class="setrow">Sound <div class="sw" id="swSound" onclick="toggleSound()"><i></i></div></div>
     <div class="setrow">Show meanings <div class="sw" id="swMean" onclick="toggleMean()"><i></i></div></div>
+    <div class="setrow" id="remRow" style="display:none"><span><span>Daily reminder</span> <span class="faint">19:00</span><small id="remMsg" class="faint" style="display:block"></small></span><div class="sw" id="swRem" onclick="toggleRemind()"><i></i></div></div>
     <div class="setrow" onclick="openCourseSetup()" style="cursor:pointer"><span id="setLangLabel">Language &amp; course</span> <span class="faint"><span id="setLang">English</span> · <span id="setCourse">—</span> ›</span></div>
     <div class="setrow" onclick="cycleGoal()" style="cursor:pointer">Your goal <span class="faint"><span id="setGoal">—</span> ›</span></div>
     <div class="setrow" onclick="openPro()" style="cursor:pointer">Yol Pro <span class="faint"><span id="proStatus">—</span> ›</span></div>
@@ -1511,6 +1517,8 @@
     <div class="setrow" onclick="reportIssue()" style="cursor:pointer"><span id="reportLbl">Report a problem</span> <span class="faint">›</span></div>
     <div class="setrow" onclick="go('badges')" style="cursor:pointer">My badges <span class="faint"><span id="setBadgeN"></span> ›</span></div>
     <div class="setrow" onclick="go('stats')" style="cursor:pointer">My stats <span class="faint">›</span></div>
+    <div class="setrow" onclick="backupSave()" style="cursor:pointer"><span>Back up progress</span> <span class="faint">›</span></div>
+    <label class="setrow" style="cursor:pointer"><span>Restore from backup</span> <span class="faint">›</span><input type="file" accept=".json,application/json" style="display:none" onchange="backupLoad(this)"></label>
     <div class="setrow" onclick="resetAll()" style="cursor:pointer;color:var(--miss)">Reset all data <span class="faint">›</span></div>
     <div style="text-align:center;color:var(--ink3);font-size:12px;margin-top:20px">Yol · works offline · v2</div>
     <div class="cta" style="margin-top:auto"><button class="btn primary" onclick="go('home')">Close</button></div>
@@ -1870,7 +1878,7 @@ const I18N_TR={
  "Words per round":"Kelime Sayısı","Speed":"Hız","Easy":"Rahat","Normal":"Normal","Lightning":"Şimşek",
  "Stats":"İstatistik","Badges":"Rozetler","Settings":"Ayarlar","Dictionary":"Sözlük","📖 Dictionary":"📖 Sözlük",
  "Best %":"En iyi %","Rounds":"Toplam tur","Average %":"Ortalama %","Total XP":"Toplam XP",
- "Haptics":"Titreşim","Sound":"Ses","Show meanings":"Anlamları göster","Language":"Dil","Your goal":"Hedefin","Dictionary & progress":"Sözlük & ilerleme",
+ "Haptics":"Titreşim","Daily reminder":"Günlük hatırlatma","Back up progress":"İlerlemeyi yedekle","Restore from backup":"Yedekten geri yükle","Sound":"Ses","Show meanings":"Anlamları göster","Language":"Dil","Your goal":"Hedefin","Dictionary & progress":"Sözlük & ilerleme",
  "My badges":"Rozetlerim","My stats":"İstatistiklerim","Reset all data":"Verileri sıfırla",
  "Recall the Order":"Sırayı Hatırla","Was It There?":"Tanıdın mı?","Pick the Meaning":"Anlamı Seç",
  "Type It Out":"Yaz Bakalım","Beat the Clock":"اضغط في الوقت","Mock Test":"Mini Deneme","Daily Spark":"Günlük Kıvılcım",
@@ -1899,7 +1907,7 @@ const I18N_TR={
  "Academic band verbs":"Akademik kelime","No exam, just fluency":"Sınavsız, keyfine",
  "Yol · works offline · v2":"Yol · يعمل دون اتصال · v2",
 };
-const I18N_AR={"Continue":"متابعة","Skip":"تخطٍ","Start":"ابدأ","Start ⚡":"ابدأ ⚡","Again":"مرة أخرى","Again ⚡":"مرة أخرى ⚡","Home":"الرئيسية","Share":"مشاركة","Duel":"مبارزة","Rematch":"مباراة إعادة","Close":"إغلاق","Show more":"عرض المزيد","Undo":"تراجع","Not now":"ليس الآن","Later":"لاحقًا","Accept ⚡":"قبول ⚡","Share 📤":"مشاركة 📤","Duel ⚔️":"مبارزة ⚔️","Rematch ⚔️":"مباراة إعادة ⚔️","STREAK":"سلسلة","Streak":"سلسلة","Level":"المستوى","Mode":"الوضع","Mock test":"اختبار تجريبي","Word pack":"حزمة كلمات","Difficulty":"الصعوبة","All":"الكل","Basic":"مبتدئ","Mid":"متوسط","Advanced":"متقدم","Words per round":"كلمات لكل جولة","Speed":"السرعة","Easy":"سهل","Normal":"عادي","Lightning":"برق","Stats":"الإحصائيات","Badges":"الشارات","Settings":"الإعدادات","Dictionary":"القاموس","📖 Dictionary":"📖 القاموس","Best %":"أفضل %","Rounds":"الجولات","Average %":"المتوسط %","Total XP":"إجمالي XP","Haptics":"الاهتزاز","Sound":"الصوت","Show meanings":"إظهار المعاني","Language":"اللغة","Your goal":"هدفك","Dictionary & progress":"القاموس والتقدم","My badges":"شاراتي","My stats":"إحصائياتي","Reset all data":"إعادة تعيين جميع البيانات","Recall the Order":"تذكّر الترتيب","Was It There?":"هل كان موجودًا؟","Pick the Meaning":"اختر المعنى","Type It Out":"اكتبها","Beat the Clock":"اضغط في الوقت","Mock Test":"اختبار تجريبي","Daily Spark":"شرارة يومية","Rebuild the sequence":"أعد ترتيب التسلسل","Swipe seen / not seen":"اسحب: رأيت / لم أرَ","Four options, one right":"أربعة خيارات، واحد صحيح","Meaning in, word out":"المعنى أولًا، ثم اكتب الكلمة","How many in 60 seconds?":"كم كلمة في 60 ثانية؟","Academic band vocabulary":"مفردات نطاق أكاديمي","Academic reading & writing":"قراءة وكتابة أكاديمية","The Academic Word List":"قائمة الكلمات الأكاديمية","ORDER":"الترتيب","RECOGNITION":"التعرف","MEANING":"المعنى","TYPING":"الكتابة","BEAT THE CLOCK":"اسبق الوقت","MOCK TEST":"اختبار تجريبي","Seen":"رأيت","New":"جديد","Learning":"قيد التعلم","Weak":"ضعيف","Learned":"متعلم","✓ Seen":"✓ رأيت","✗ New":"✗ جديد","Free":"مجاني","Unlocked":"مفتوح","Play ⚡":"العب ⚡","🎯 Your goal":"🎯 هدفك","🔒 Your goal":"🔒 هدفك","🔒 Locked":"🔒 مقفل","No results":"لا توجد نتائج","Everyday English":"الإنجليزية اليومية","Academic Core":"الأساس الأكاديمي","Spark Mix":"مزيج سبارك","IELTS & TOEFL":"آيلتس وتوفل","Weak Words":"كلمات ضعيفة","Starred":"المفضلة","New badge!":"شارة جديدة!","tap to continue":"انقر للمتابعة","Duel!":"مبارزة!","Pack":"حزمة","Choose how to unlock this pack:":"اختر كيف تريد فتح هذه الحزمة:","Watch an ad":"شاهد إعلانًا","Buy this pack":"اشترِ هذه الحزمة","Yol Pro":"Yol Pro","Which is the meaning?":"ما المعنى الصحيح؟","This is the meaning — what is the word?":"هذا هو المعنى — ما الكلمة؟","💡 sentence hint":"💡 تلميح في جملة","type the word…":"اكتب الكلمة…","search word or meaning…":"ابحث عن كلمة أو معنى…","Vocabulary at spark speed":"مفردات بسرعة الوميض","Remember what you saw":"تذكّر ما رأيت","Build a streak, beat a friend":"بنِ سلسلة يومية وتحدَّ صديقًا","What are you working towards?":"ما الذي تسعى إليه؟","University study":"دراسة جامعية","Just everyday English":"إنجليزية الحياة اليومية فقط","Academic band verbs":"أفعال المستوى الأكاديمي","No exam, just fluency":"بلا امتحان، الطلاقة فقط","Yol · works offline · v2":"Yol · يعمل دون اتصال · v2","Report a problem":"أبلغ عن مشكلة","Grammar reference":"مرجع القواعد"};
+const I18N_AR={"Daily reminder":"تذكير يومي","Back up progress":"نسخ التقدّم احتياطيًا","Restore from backup":"استعادة من نسخة احتياطية","Continue":"متابعة","Skip":"تخطٍ","Start":"ابدأ","Start ⚡":"ابدأ ⚡","Again":"مرة أخرى","Again ⚡":"مرة أخرى ⚡","Home":"الرئيسية","Share":"مشاركة","Duel":"مبارزة","Rematch":"مباراة إعادة","Close":"إغلاق","Show more":"عرض المزيد","Undo":"تراجع","Not now":"ليس الآن","Later":"لاحقًا","Accept ⚡":"قبول ⚡","Share 📤":"مشاركة 📤","Duel ⚔️":"مبارزة ⚔️","Rematch ⚔️":"مباراة إعادة ⚔️","STREAK":"سلسلة","Streak":"سلسلة","Level":"المستوى","Mode":"الوضع","Mock test":"اختبار تجريبي","Word pack":"حزمة كلمات","Difficulty":"الصعوبة","All":"الكل","Basic":"مبتدئ","Mid":"متوسط","Advanced":"متقدم","Words per round":"كلمات لكل جولة","Speed":"السرعة","Easy":"سهل","Normal":"عادي","Lightning":"برق","Stats":"الإحصائيات","Badges":"الشارات","Settings":"الإعدادات","Dictionary":"القاموس","📖 Dictionary":"📖 القاموس","Best %":"أفضل %","Rounds":"الجولات","Average %":"المتوسط %","Total XP":"إجمالي XP","Haptics":"الاهتزاز","Sound":"الصوت","Show meanings":"إظهار المعاني","Language":"اللغة","Your goal":"هدفك","Dictionary & progress":"القاموس والتقدم","My badges":"شاراتي","My stats":"إحصائياتي","Reset all data":"إعادة تعيين جميع البيانات","Recall the Order":"تذكّر الترتيب","Was It There?":"هل كان موجودًا؟","Pick the Meaning":"اختر المعنى","Type It Out":"اكتبها","Beat the Clock":"اضغط في الوقت","Mock Test":"اختبار تجريبي","Daily Spark":"شرارة يومية","Rebuild the sequence":"أعد ترتيب التسلسل","Swipe seen / not seen":"اسحب: رأيت / لم أرَ","Four options, one right":"أربعة خيارات، واحد صحيح","Meaning in, word out":"المعنى أولًا، ثم اكتب الكلمة","How many in 60 seconds?":"كم كلمة في 60 ثانية؟","Academic band vocabulary":"مفردات نطاق أكاديمي","Academic reading & writing":"قراءة وكتابة أكاديمية","The Academic Word List":"قائمة الكلمات الأكاديمية","ORDER":"الترتيب","RECOGNITION":"التعرف","MEANING":"المعنى","TYPING":"الكتابة","BEAT THE CLOCK":"اسبق الوقت","MOCK TEST":"اختبار تجريبي","Seen":"رأيت","New":"جديد","Learning":"قيد التعلم","Weak":"ضعيف","Learned":"متعلم","✓ Seen":"✓ رأيت","✗ New":"✗ جديد","Free":"مجاني","Unlocked":"مفتوح","Play ⚡":"العب ⚡","🎯 Your goal":"🎯 هدفك","🔒 Your goal":"🔒 هدفك","🔒 Locked":"🔒 مقفل","No results":"لا توجد نتائج","Everyday English":"الإنجليزية اليومية","Academic Core":"الأساس الأكاديمي","Spark Mix":"مزيج سبارك","IELTS & TOEFL":"آيلتس وتوفل","Weak Words":"كلمات ضعيفة","Starred":"المفضلة","New badge!":"شارة جديدة!","tap to continue":"انقر للمتابعة","Duel!":"مبارزة!","Pack":"حزمة","Choose how to unlock this pack:":"اختر كيف تريد فتح هذه الحزمة:","Watch an ad":"شاهد إعلانًا","Buy this pack":"اشترِ هذه الحزمة","Yol Pro":"Yol Pro","Which is the meaning?":"ما المعنى الصحيح؟","This is the meaning — what is the word?":"هذا هو المعنى — ما الكلمة؟","💡 sentence hint":"💡 تلميح في جملة","type the word…":"اكتب الكلمة…","search word or meaning…":"ابحث عن كلمة أو معنى…","Vocabulary at spark speed":"مفردات بسرعة الوميض","Remember what you saw":"تذكّر ما رأيت","Build a streak, beat a friend":"بنِ سلسلة يومية وتحدَّ صديقًا","What are you working towards?":"ما الذي تسعى إليه؟","University study":"دراسة جامعية","Just everyday English":"إنجليزية الحياة اليومية فقط","Academic band verbs":"أفعال المستوى الأكاديمي","No exam, just fluency":"بلا امتحان، الطلاقة فقط","Yol · works offline · v2":"Yol · يعمل دون اتصال · v2","Report a problem":"أبلغ عن مشكلة","Grammar reference":"مرجع القواعد"};
 
 function detectLang(){
   // Konuşulan dil (native) açıkça seçildiyse o. Yoksa cihaz diline bak.
@@ -3180,6 +3188,7 @@ function finish(g){
   if(g.exam) S.examRuns=(S.examRuns||0)+1; // v7
   S.wordsSeen=(S.wordsSeen||0)+(g.timed?g.rows.length:sequence.length); // v6: zamana karşı → cevaplanan kadar
   save();
+  LS.set("lesDay",localDay()); remSync();
   LS.set("srs",SRS); // v5: tur boyunca biriken SRS dokunuşlarını tek seferde yaz
   buzz(pct>=80?[15,50,15]:20);
   combo=0; updCombo();
@@ -3216,6 +3225,7 @@ function finish(g){
   if(rm){ const md=pct>=80?"cheer":pct>=50?"happy":"sad";
     const say=pct===100?T("Perfect round","Kusursuz tur","جولة مثالية"):pct>=80?T("Great work, keep the streak going","Harika gidiyorsun, seriyi sürdür","عمل رائع، حافظ على السلسلة"):pct>=50?T("Not bad, one more round","Fena değil, bir tur daha","ليس سيئًا، جولة أخرى"):T("Tough one, let's try again","Zor bir turdu, tekrar deneyelim","كانت صعبة، لنحاول مجددًا");
     rm.innerHTML=mascot(md)+`<div class="bubble">${esc(say)}</div>`; }
+  renderRemAsk();
   // v38: sonuç kutuları (sayarak dolar) + kutlama
   const rt=$("#resTiles");
   if(rt){
@@ -3557,6 +3567,7 @@ function fillStats(){
   $$("#segSpeed button").forEach(b=>b.classList.toggle("sel",+b.dataset.ms===speed));
   $("#swHaptic").classList.toggle("on",S.haptic);
   $("#swSound").classList.toggle("on",S.sound);
+  $("#swRem").classList.toggle("on",!!LS.get("rem",null));
   $("#swMean").classList.toggle("on",effShowMean());
   const bn=$("#setBadgeN"); if(bn) bn.textContent=Object.keys(badges).filter(id=>BADGES.some(b=>b.id===id)).length+"/"+BADGES.length;
   // v7: toplam ilerleme satırı ("2.211 kelimeden 312'si çalışıldı" karşılığı) + hedef sınav
@@ -3571,6 +3582,117 @@ function fillStats(){
   const sc=$("#setCourse"); if(sc) sc.textContent = S.course ? courseName(S.course) : "—";
   const ps=$("#proStatus"); if(ps) ps.textContent=proStatus();
   const sll=$("#setLangLabel"); if(sll) sll.textContent = S.lang==="ar" ? "اللغة والدورة" : S.lang==="tr" ? "Dil ve kurs" : "Language & course";
+}
+
+/* ============ anonim sayaç (GoatCounter, kendi sunucumuz) ============
+   Kimlik/çerez yok: "ertesi gün döndü mü" hesabı cihazda yapılır, sunucuya yalnız olay adı gider. */
+const YOL_API="https://oyun.nocturndev.com/yol-api";
+const LIVE=NATIVE_FREE||location.hostname==="yol.nocturndev.com"; // yerel denemeler sayılmasın
+function localDay(){ return new Date().toLocaleDateString("sv-SE"); } // YYYY-MM-DD, cihazın günü
+let M=LS.get("m",null);
+if(!M||typeof M!=="object"){ M={f:(S.runs||S.seenOnb)?"":localDay()}; LS.set("m",M); } // f: ilk gün; sayaçtan önceki kullanıcıda boş
+function ev(name,val){ // aynı olay+değer cihaz başına bir kez
+  val=val||1; if(!LIVE||M[name]===val) return;
+  const i=new Image(); // shortcut: çevrimdışı olay kuyruğa girmez, kayıp sayı önem kazanırsa kuyruk ekle
+  i.onload=()=>{ M[name]=val; LS.set("m",M); };
+  i.src=YOL_API+"/count?e=true&p="+encodeURIComponent("yol/"+(NATIVE_FREE?"ios":"web")+"/"+S.lang+"/"+name)+"&r="+encodeURIComponent(document.referrer)+"&rnd="+Date.now();
+}
+function evOpen(){
+  ev("open",localDay());
+  if(!M.f) return;
+  ev("new");
+  const d=Math.round((Date.parse(localDay())-Date.parse(M.f))/864e5);
+  if(d===1) ev("d1");
+  if(d>=7&&d<14) ev("d7");
+}
+
+/* ============ günlük hatırlatma: iOS'ta yerel bildirim, web'de push ============ */
+const VAPID="BHONSxha8RdQ9nuiDq8aR2jFzTgLpLbnRijTzdZDBXaTzRBa_yYANwY-AIFYwc7WnyiKTVnqO9VuNL4t6BSZ5FA";
+const LN=NATIVE_FREE&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+const REM_OK=NATIVE_FREE?!!LN:(LIVE&&"PushManager" in window&&"Notification" in window&&"serviceWorker" in navigator);
+const REM_IDS=[1,2,3,4,5,6,7].map(id=>({id}));
+async function pushSub(){
+  const pm=(await navigator.serviceWorker.ready).pushManager;
+  return (await pm.getSubscription())||pm.subscribe({userVisibleOnly:true,applicationServerKey:VAPID});
+}
+function pushPost(path,body){ return fetch(YOL_API+"/push/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>{ if(!r.ok) throw new Error(r.status); }); }
+async function remPush(){
+  const last=LS.get("lesDay",null)||localDay();
+  if(LN){ // uygulama açılmazsa 7 gün sonra kendiliğinden susar
+    await LN.cancel({notifications:REM_IDS});
+    const body=T("Your lesson for today is waiting. Keep your streak!","Bugünkü dersin seni bekliyor. Serini koru!","درس اليوم بانتظارك. حافظ على سلسلتك!"), list=[];
+    REM_IDS.forEach(({id})=>{ const at=new Date(); at.setDate(at.getDate()+id-1); at.setHours(19,0,0,0);
+      if(at<=new Date()||(id===1&&last===localDay())) return;
+      list.push({id,title:"Yol",body,schedule:{at:at.toISOString()}}); });
+    await LN.schedule({notifications:list});
+  } else await pushPost("sync",{sub:(await pushSub()).toJSON(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone,lang:S.lang,last});
+}
+function remSync(){ // izin geri alındıysa sessizce kapat; ağ hatasında bir sonraki açılış dener
+  if(!REM_OK||!LS.get("rem",null)) return;
+  if(!LN&&Notification.permission!=="granted"){ LS.set("rem",false); return; }
+  remPush().catch(()=>{});
+}
+async function remindOn(){
+  let msg="";
+  try{
+    const ok=LN?(await LN.requestPermissions()).display==="granted":(await Notification.requestPermission())==="granted";
+    if(ok){ await remPush(); LS.set("rem",true); ev("remind-on"); }
+    else msg=T("Notifications are blocked. Allow them in your phone settings.","Bildirim izni kapalı. Telefon ayarlarından izin ver.","الإشعارات محظورة. اسمح بها من إعدادات الهاتف.");
+  }catch(e){ msg=T("Could not turn it on. Check your connection.","Açılamadı. Bağlantını kontrol et.","تعذّر التفعيل. تحقق من الاتصال."); }
+  $("#remMsg").textContent=msg; $("#swRem").classList.toggle("on",!!LS.get("rem",null));
+  return msg;
+}
+async function remindOff(){
+  LS.set("rem",false); $("#swRem").classList.remove("on"); $("#remMsg").textContent="";
+  try{
+    if(LN) return await LN.cancel({notifications:REM_IDS});
+    const sub=await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+    if(sub){ const endpoint=sub.endpoint; await sub.unsubscribe(); await pushPost("off",{endpoint}); }
+  }catch(e){} // abonelik tarayıcıda kapandıysa sunucu ilk denemede 410 alıp siler
+}
+function toggleRemind(){ buzz(6); return LS.get("rem",null)?remindOff():remindOn(); }
+function renderRemAsk(){ // ilk dersten sonra bir kez sor; "Şimdi değil" denirse Ayarlar'da kalır
+  const el=$("#remAsk"), on=REM_OK&&rMode==="lesson"&&LS.get("rem",null)===null;
+  el.classList.toggle("on",on); if(!on) return;
+  el.innerHTML=`<span dir="auto">${T("Remind you at 19:00 on days you haven't practised?","Ders yapmadığın günlerde saat 19:00'da hatırlatayım mı?","هل نذكّرك الساعة 19:00 في الأيام التي لم تتدرب فيها؟")}</span>
+    <div><button class="btn ghost" onclick="remAnswer(false)">${T("Not now","Şimdi değil","ليس الآن")}</button><button class="btn cool" onclick="remAnswer(true)">${T("Remind me","Hatırlat","ذكّرني")}</button></div>`;
+}
+async function remAnswer(yes){
+  const el=$("#remAsk");
+  if(!yes){ LS.set("rem",false); el.classList.remove("on"); return; }
+  const msg=await remindOn();
+  if(msg&&LS.get("rem",null)===null) LS.set("rem",false);
+  el.textContent=msg||T("Done. See you tomorrow!","Tamam, yarın görüşürüz!","تم. نراك غدًا!");
+}
+
+/* ============ yedek: ilerleme tek dosya, hesap yok ============ */
+const lsKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith("wspk_")&&k!=="wspk_rem"); // bildirim izni cihaza özel
+async function backupSave(){
+  const data={}; lsKeys().forEach(k=>data[k]=localStorage.getItem(k));
+  const f=new File([JSON.stringify({app:"yol",v:1,data})],"yol-yedek-"+localDay()+".json",{type:"application/json"});
+  if(NATIVE_FREE||(navigator.canShare&&navigator.canShare({files:[f]}))){ // iOS: "Dosyalar'a Kaydet"; WKWebView indirme bağlantısını açmaz
+    try{ await navigator.share({files:[f]}); return; }catch(e){ if(NATIVE_FREE||e.name==="AbortError") return; }
+  }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(f); a.download=f.name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+function backupParse(txt){ // geçersizse null
+  try{
+    const b=JSON.parse(txt); if(b.app!=="yol"||!b.data) return null;
+    const e=Object.entries(b.data);
+    // "<" hiçbir gerçek kayıtta yok; başkasından gelen dosyayla HTML sokulmasın
+    if(!e.length||!e.every(([k,v])=>/^wspk_\w+$/.test(k)&&typeof v==="string"&&!/<|\\u003c/i.test(v)&&(JSON.parse(v),true))) return null;
+    return e.filter(([k])=>k!=="wspk_rem");
+  }catch(e){ return null; }
+}
+async function backupLoad(inp){
+  const f=inp.files[0]; inp.value=""; if(!f) return;
+  const e=f.size<5e6?backupParse(await f.text()):null;
+  if(!e){ alert(T("This is not a Yol backup file.","Bu bir Yol yedek dosyası değil.","هذا ليس ملف نسخة احتياطية من Yol.")); return; }
+  if(!confirm(T("Replace the progress on this device with the backup?","Bu cihazdaki ilerleme yedektekiyle değiştirilsin mi?","هل تريد استبدال التقدّم على هذا الجهاز بالنسخة الاحتياطية؟"))) return;
+  const old=lsKeys().map(k=>[k,localStorage.getItem(k)]);
+  const put=list=>{ lsKeys().forEach(k=>localStorage.removeItem(k)); list.forEach(([k,v])=>localStorage.setItem(k,v)); };
+  try{ put(e); }catch(err){ put(old); alert(T("Not enough space on this device.","Cihazda yeterli yer yok.","لا توجد مساحة كافية على الجهاز.")); return; }
+  location.reload();
 }
 
 /* ============ init ============ */
@@ -3618,8 +3740,11 @@ function fillStats(){
       // Arka plana geçince aktif turu iptal et — iOS timer donması turu bozar
       const running=INGAME.some(id=>$("#"+id).classList.contains("on"));
       if(running){ session++; combo=0; updCombo(); go("home"); }
-    } else { refreshHome(); }
+    } else { refreshHome(); evOpen(); remSync(); }
   });
+  evOpen(); remSync();
+  if($("#remRow") && REM_OK) $("#remRow").style.display="";
+  if(navigator.storage&&navigator.storage.persist&&S.runs) navigator.storage.persist().catch(()=>{}); // tarayıcı yer açarken ilerlemeyi silmesin
   loadPacks(); // v5: JSON paketleri (SW precache → offline'da da başarılı); inline listeler anlık fallback
   loadStories();
   if("serviceWorker" in navigator && !(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
@@ -4054,6 +4179,7 @@ function startCourseLesson(ui, step){
   pthPack="course"; LS.set("pathPack","course");
   const f=$("#lFail"); if(f) f.classList.remove("on");
   go("lesson"); renderLesEx();
+  if(M.f) ev("lesson-start");
 }
 /* ---------- ders akışı ---------- */
 function startLesson(pk, ui, step){
@@ -4069,6 +4195,7 @@ function startLesson(pk, ui, step){
   const f=$("#lFail"); if(f) f.classList.remove("on");
   go("lesson");
   renderLesEx();
+  if(M.f) ev("lesson-start");
 }
 function lesOptsHTML(){
   const keys=["A","B","C","D"];
@@ -4383,6 +4510,7 @@ function lesFinish(){
   const total=LES.rows.length||1;
   const ok=LES.rows.filter(r=>r.c).length;
   const pct=Math.round(ok/total*100);
+  if(M.f) ev("lesson-done");
   if(!LES.review){ pthSet(LES.pack, LES.unit, LES.step||"c", pct); pthSave(); }
   const units=pthUnits(LES.pack);
   const seq=(units[LES.unit]&&units[LES.unit].words)||[];

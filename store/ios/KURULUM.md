@@ -29,7 +29,7 @@ appstoreconnect.apple.com → Apps → **+** → New App
 | Category | Education |
 | Price | Free |
 | Age rating | 4+ (ankette uygunsuz içerik yok) |
-| App Privacy | Audio Data (mikrofon/konuşma) — **not linked**, **not used for tracking**; başka veri yok |
+| App Privacy | Audio Data (mikrofon/konuşma) — **not linked**, **not used for tracking** · Product Interaction + Coarse Location (ülke; anonim sayaç, amaç Analytics) — **not linked**, **not used for tracking** |
 | Privacy Policy URL | https://yol.nocturndev.com/store/privacy-policy.html |
 | Support URL | https://yol.nocturndev.com/ |
 | Marketing URL | https://yol.nocturndev.com/ |
@@ -44,6 +44,6 @@ Xcode → cihaz **Any iOS Device (arm64)** → **Product → Archive** → Organ
 
 ## Notlar
 - iOS'ta **harici Pro satın alma gizli**; ekranda “Pro yakında” görünür. Apple kuralı gereği IAP gelene kadar böyle.
-- Reklam yok, hesap yok, analitik yok.
+- Reklam yok, hesap yok, takip yok. Çerezsiz anonim sayaç var (gizlilik politikası 1.4).
 - Mikrofon yalnızca konuşma pratiğinde; ses bizde saklanmaz. Info.plist'te izin açıklamaları hazır.
-- Review notu: “All content is free and offline. No account, no ads, no tracking. Microphone is used only for optional speaking practice.”
+- Review notu: “All content is free and offline. No account, no ads, no tracking; only anonymous, cookieless usage counts. Reminders are local notifications. Microphone is used only for optional speaking practice.”

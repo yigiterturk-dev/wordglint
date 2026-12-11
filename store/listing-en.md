@@ -45,7 +45,7 @@ translations. Learning English from Turkish? Turn on Turkish. Studying in Englis
 Leave it in English.
 
 WORKS OFFLINE
-Everything is on your device. No account, no sign-up, no tracking.
+Your progress stays on your device. No account, no sign-up, no tracking.
 
 **Category:** Education
 **Tags:** vocabulary, English, IELTS, TOEFL, academic English, flashcards, offline

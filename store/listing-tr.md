@@ -37,4 +37,4 @@ SENİ GERİ GETİREN ŞEYLER
 Anlamlar ve tüm arayüz iki dil arasında geçiş yapar.
 
 ÇEVRİMDIŞI ÇALIŞIR
-Her şey cihazında. Hesap yok, kayıt yok, takip yok.
+İlerlemen cihazında kalır. Hesap yok, kayıt yok, takip yok.

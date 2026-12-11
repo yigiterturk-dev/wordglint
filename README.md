@@ -10,7 +10,8 @@ meaning, typing, listening, gap fill, sentence building and dictation.
 - **Bilingual.** Interface and word meanings switch between English and Turkish
   (Settings → Language). Defaults to English; Turkish is opt-in.
 - **Offline.** Service worker precaches the app, fonts and word packs.
-- **No backend.** Duels, the daily deck and all progress are local + seeded RNG.
+- **No account.** Duels, the daily deck and all progress are local + seeded RNG; progress can be saved to and restored from a file.
+- **Small backend.** A cookieless event counter (GoatCounter) and an opt-in daily web-push reminder (`server/push/`). `sh scripts/olcum.sh` prints the funnel.
 - **Single file.** `index.html` is the whole app; fonts and word packs sit beside it.
 
 ## Word packs — where the data comes from

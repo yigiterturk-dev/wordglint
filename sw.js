@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v43"; // v43: tanıtım ekranı 3D
+const CACHE = "yol-v44"; // v44: anonim sayaç, hatırlatma, yedek
 const ASSETS = [
   "./",
   "./index.html",
@@ -78,4 +78,13 @@ self.addEventListener("fetch", (e) => {
       return cached || net;
     })
   );
+});
+
+self.addEventListener("push", (e) => {
+  const d = e.data ? e.data.json() : {};
+  e.waitUntil(self.registration.showNotification(d.title || "Yol", { body: d.body || "", icon: "./icons/icon-192.png", tag: "yol-daily" }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({ type: "window" }).then((w) => (w[0] ? w[0].focus() : clients.openWindow("./"))));
 });
