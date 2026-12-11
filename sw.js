@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v44"; // v44: anonim sayaç, hatırlatma, yedek
+const CACHE = "yol-v45"; // v45: Arapça eksikleri, gün yerel saate göre
 const ASSETS = [
   "./",
   "./index.html",
