@@ -3528,7 +3528,7 @@ function obCourseOptions(){
     const l=COURSE_LANGS[k];
     return `<button type="button" class="langrow" onclick="obCourse('${k}')">
       <span class="lcode" aria-hidden="true">${l.code}</span>
-      <span class="lname"><b dir="auto">${courseName(k)}</b><small dir="auto">${l.native} · ${courseMeta(k)}</small></span>
+      <span class="lname"><b dir="auto">${courseName(k)}</b><small dir="auto"><bdi>${l.native}</bdi> · ${courseMeta(k)}</small></span>
       <span class="lchev" aria-hidden="true">›</span>
     </button>`;
   }).join("");
@@ -3536,7 +3536,7 @@ function obCourseOptions(){
     const l=COURSE_LANGS[k];
     return `<div class="langrow off">
       <span class="lcode" aria-hidden="true">${l.code}</span>
-      <span class="lname"><b dir="auto">${courseName(k)}</b><small dir="auto">${l.native} · ${obPick("Coming soon","Yakında","قريبًا")}</small></span>
+      <span class="lname"><b dir="auto">${courseName(k)}</b><small dir="auto"><bdi>${l.native}</bdi> · ${obPick("Coming soon","Yakında","قريبًا")}</small></span>
     </div>`;
   }).join("");
   const links=`<div class="oblinks">
