@@ -3516,7 +3516,7 @@ function obCourse(t){
   S.seenOnb=true; save(); location.reload(); // dil + kurs + paket baştan çizilsin
 }
 let obLang0=null;
-function openCourseSetup(){ obLang0=S.lang; obI=OB.findIndex(o=>o.native); renderOb(); go("onb"); }
+function openCourseSetup(){ obLang0=S.lang; obI=OB.findIndex(o=>S.seenOnb?o.course:o.native); renderOb(); go("onb"); }
 function obCancel(){
   if(obLang0 && obLang0!==S.lang){
     if(S.course && !(COURSE_OFFER[S.native]||[]).includes(S.course)){
