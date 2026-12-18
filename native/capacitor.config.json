@@ -2,9 +2,9 @@
   "appId": "com.nocturndev.yol",
   "appName": "Yol",
   "webDir": "www",
-  "backgroundColor": "#f5eddc",
+  "backgroundColor": "#f3ecdf",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#f5eddc"
+    "backgroundColor": "#f3ecdf"
   }
 }

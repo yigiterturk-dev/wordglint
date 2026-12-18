@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v54"; // v54: sözlük paket şeridi tek satırda kayar
+const CACHE = "yol-v55"; // v55: yeni Yol ikonu (koyu) ve açılış ekranı
 const ASSETS = [
   "./",
   "./index.html",
