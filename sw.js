@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v49"; // v49: Almanca 480 kelime, 24 ünite (A1-A2)
+const CACHE = "yol-v50"; // v50: Almanca 600 kelime, 30 ünite (A1-B1)
 const ASSETS = [
   "./",
   "./index.html",
