@@ -1537,6 +1537,7 @@
       <div class="setrow">Show meanings <div class="sw" id="swMean" onclick="toggleMean()"><i></i></div></div>
       <div class="setrow" onclick="cycleGoal()" style="cursor:pointer">Your goal <span class="faint"><span id="setGoal">—</span> ›</span></div>
       <div class="setrow" onclick="openCourseSetup()" style="cursor:pointer"><span id="setLangLabel">Language &amp; course</span> <span class="faint"><span id="setLang">English</span> · <span id="setCourse">—</span> ›</span></div>
+      <div class="setrow" id="shareCourseRow" onclick="shareCourseLink()" style="cursor:pointer"><span id="shareCourseLbl">Share this course</span> <span class="faint">›</span></div>
       <div class="setrow" onclick="go('dict')" style="cursor:pointer">Dictionary & progress <span class="faint">›</span></div>
     </div>
     <div class="setlbl">App</div>
@@ -1969,6 +1970,15 @@ function detectLang(){
 S.lang=detectLang();
 function T(en,tr,ar){ return S.lang==="ar"?(ar||en):S.lang==="tr"?tr:en; }
 const PRO_HASHES=["6ec4454de26bf31c0b11b8f1f2207f98ef20f62a72588b93fb27678b1e097fbc", "efea77becb6f3ca0d7ec0655922f09bec01afe2af7c37bb121a89dc3281b6da0", "f086c8d61796984e97f46a0776fe8e588e60fa461d104f4baaa76a17979c8901", "7fb5dbc35c35ac85bc96cddd00964542c967a1f76bb8e06d480b36181eb22c9a", "c32224d2ccafd79f214baa76038a51e565fca7e74fdc409e7c4e625f09cc0e66", "6bc880621da43e1afc5d61dec0b8e686fdce6103461f7b966d775c05632000b5", "82ca0001aacdef0b481d362f6d675b6382bdd5aac49e4647d0d72965996fef71", "dc2a421724f00723ae4d8d2cc3c130abae98c4034d9364aecaf8cadaa857daa5", "91f79fc87f430c94ef24161d8b73c90654651a59205e0acfe603d18ada1648ef", "3e64797d0edd9808d009f42ab27e4b24ac5b33abdd19ccf267f0f3b8d8ce337b", "57ed1accd98c948499cfdc3853a489002f1ac21c19da4fa07b799e25ad51535b", "c14446378c5731f5fc6c8e151a8257103703a7a2109a155078c9d4f204d055fa"];
+/* Kurs davet linki: ?c=de&n=tr → doğrudan o kursa açılır (paylaşılabilir bağlantı) */
+try{
+  const _q=new URLSearchParams(location.search);
+  const _dc=(_q.get("c")||"").toLowerCase(), _dn=(_q.get("n")||"tr").toLowerCase();
+  if(_dc && COURSE_PACKS[_dc] && (COURSE_OFFER[_dn]||[]).includes(_dc)){
+    S.native=_dn; S.lang=_dn; S.course=_dc; S.goal="daily"; S.seenOnb=true;
+    LS.set("native",_dn); LS.set("lang",_dn); LS.set("langUser",_dn); LS.set("course",_dc); LS.set("seenOnb",true);
+  }
+}catch(e){}
 if(!S.native) S.native=S.lang;
 if(!S.course) S.course=(COURSE_OFFER[S.native]||[])[0]||null;
 if(S.course && !COURSE_PACKS[S.course]) S.course="en"; // eski/bilinmeyen kurs değeri → İngilizce
@@ -2064,6 +2074,19 @@ function setLang(l){
   location.reload(); // en temiz yol: tüm ekranlar kaynak dilden yeniden basılır
 }
 function cycleLang(){ setLang(S.lang==="en"?"tr":S.lang==="tr"?"ar":"en"); }
+/* Kursun paylaşılabilir davet linki: açan kişi doğrudan bu kursa düşer */
+function courseLink(k){
+  if(NATIVE_FREE) return null;
+  return location.origin+location.pathname+"?c="+(k||S.course||"en")+"&n="+(S.native||"tr");
+}
+async function shareCourseLink(){
+  const url=courseLink(S.course);
+  const txt=T(`Learn ${courseName(S.course||"en")} on Yol`,"Yol'da "+courseName(S.course||"en")+" öğren","تعلّم "+courseName(S.course||"en")+" على Yol");
+  try{
+    if(navigator.share){ await navigator.share({title:"Yol", text:txt, url}); }
+    else { await navigator.clipboard.writeText(txt+": "+url); alert(T("Course link copied — send it to a friend","Kurs linki kopyalandı — birine gönder","تم نسخ رابط الدورة — أرسله لصديق")); }
+  }catch(e){}
+}
 new MutationObserver(ms=>{
   if(S.lang==="en") return;
   ms.forEach(m=>m.addedNodes.forEach(n=>{
@@ -3435,7 +3458,7 @@ function shareText(){
     const t=today(); const dt=t.slice(8,10)+"."+t.slice(5,7);
     return {txt:T(`Yol Daily ${dt} ⚡ ${r.pct}% 🔥${effStreak()}-day streak`,`Yol Günlük ${dt} ⚡ %${r.pct} 🔥${effStreak()} günlük seri`,`Yol اليومي ${dt} ⚡ ${r.pct}% 🔥 سلسلة ${effStreak()} يوم`), url:duelLink(r)};
   }
-  return {txt:T(`I scored ${r.pct}% on Yol ⚡ 🔥 ${effStreak()}-day streak, level ${levelInfo().lvl}. Try it:`,`Yol'da %${r.pct} yaptım ⚡ 🔥 ${effStreak()} günlük seri, seviye ${levelInfo().lvl}. Sen de dene:`,`حصلت على ${r.pct}% في Yol ⚡ 🔥 سلسلة ${effStreak()} يوم، المستوى ${levelInfo().lvl}. جرّبه:`), url:null};
+  return {txt:T(`I scored ${r.pct}% on Yol ⚡ 🔥 ${effStreak()}-day streak, level ${levelInfo().lvl}. Try it:`,`Yol'da %${r.pct} yaptım ⚡ 🔥 ${effStreak()} günlük seri, seviye ${levelInfo().lvl}. Sen de dene:`,`حصلت على ${r.pct}% في Yol ⚡ 🔥 سلسلة ${effStreak()} يوم، المستوى ${levelInfo().lvl}. جرّبه:`), url:courseLink(S.course)};
 }
 async function share(){
   const {txt,url}=shareText();
@@ -3675,6 +3698,8 @@ function fillStats(){
   const sc=$("#setCourse"); if(sc) sc.textContent = S.course ? courseName(S.course) : "—";
   const ps=$("#proStatus"); if(ps) ps.textContent=proStatus();
   const sll=$("#setLangLabel"); if(sll) sll.textContent = S.lang==="ar" ? "اللغة والدورة" : S.lang==="tr" ? "Dil ve kurs" : "Language & course";
+  const scl=$("#shareCourseLbl"); if(scl) scl.textContent = S.lang==="ar" ? "شارك هذه الدورة" : S.lang==="tr" ? "Bu kursu paylaş" : "Share this course";
+  const scr=$("#shareCourseRow"); if(scr) scr.style.display = NATIVE_FREE ? "none" : "";
 }
 
 /* ============ anonim sayaç (GoatCounter, kendi sunucumuz) ============
