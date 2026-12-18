@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v46"; // v46: Almanca A1 kursu
+const CACHE = "yol-v47"; // v47: Almanca 240 kelime + artikel/çekim dersleri
 const ASSETS = [
   "./",
   "./index.html",

@@ -4191,11 +4191,14 @@ function gapOf(o){
   return {a:s.slice(0,m.index), word:m[1], b:s.slice(m.index+m[1].length)};
 }
 const LES_PLAN={
-  a:{mean:4, write:2, listen:0, order:0, dict:0, gap:2},
-  b:{mean:1, write:1, listen:2, order:2, dict:0, gap:2},
-  c:{mean:2, write:1, listen:1, order:2, dict:1, gap:2},
-  t:{mean:3, write:2, listen:1, order:2, dict:2, gap:2}
+  a:{mean:4, write:2, listen:0, order:0, dict:0, gap:2, art:2},
+  b:{mean:1, write:1, listen:2, order:2, dict:0, gap:2, art:1},
+  c:{mean:2, write:1, listen:1, order:2, dict:1, gap:2, art:1},
+  t:{mean:3, write:2, listen:1, order:2, dict:2, gap:2, art:1}
 };
+/* Artikel (der/die/das) yardımcıları — yalnız artikelli isimlerde çalışır */
+function artOf(o){ const m=/^(der|die|das)\s+(.+)$/i.exec((o&&o.w)||""); return m?{art:m[1].toLowerCase(), noun:m[2]}:null; }
+function lesPick(arr,k){ const c=lesShuffle(arr.slice()); return c.slice(0,k); }
 function lesBuild(pk, words, step){
   const plan=LES_PLAN[step]||LES_PLAN.c;
   const mix=lesShuffle(words);
@@ -4214,6 +4217,9 @@ function lesBuild(pk, words, step){
   const gaps=lesShuffle(gapAll.filter(o=>!used.has(o))).concat(lesShuffle(gapAll.filter(o=>used.has(o))));
   let gi=0;
   for(let k=0;k<plan.gap && gaps.length;k++){ const o=gaps[gi++%gaps.length]; ex.push({t:"gap", o, sen:gapOf(o)}); }
+  const artPool=lesShuffle(words.filter(artOf));
+  let ai=0;
+  for(let k=0;k<(plan.art||0) && artPool.length;k++){ const o=artPool[ai++%artPool.length]; ex.push({t:"art", o}); }
   if(!ex.length) words.slice(0,4).forEach(o=>ex.push({t:"mean", o}));
   const first=ex.shift();
   return [first].concat(lesShuffle(ex));
@@ -4251,6 +4257,19 @@ function courseExampleObj(unit, ex, idx){
   const w=(unit.words&&unit.words[idx%unit.words.length])||{};
   return { w:w.w, m:w.m, s:ex.en, en:ex.en, ar:ex.ar, tr:ex.tr, mt:ex.mt, nat:natOf(ex), z:w.z, lvl:w.lvl };
 }
+/* Fiil çekimi alıştırması: unit.grammar.conj = {verb, rows:[[kişi,form],...]} */
+function courseConjEx(unit){
+  const g=unit.grammar&&unit.grammar.conj;
+  if(!g||!Array.isArray(g.rows)||!g.rows.length) return null;
+  const row=g.rows[(Math.random()*g.rows.length)|0];
+  const others=Array.from(new Set(g.rows.map(r=>r[1]))).filter(f=>f!==row[1]);
+  const opts=lesShuffle([row[1]].concat(lesPick(others,2)));
+  return {t:"conj", o:{w:row[1], m:"", s:"", verb:g.verb, who:row[0], opts}};
+}
+function courseArtEx(words){
+  const pool=(words||[]).filter(artOf); if(!pool.length) return null;
+  return {t:"art", o:pool[(Math.random()*pool.length)|0]};
+}
 function courseBuild(unit, step){
   const words=unit.words||[], exs=(unit.grammar&&unit.grammar.examples)||[];
   if(!words.length||!exs.length) return [];
@@ -4273,10 +4292,14 @@ function courseBuild(unit, step){
     out.push({t:"note", o:unit});
     pushTr(0); pushTr(1); pushTr(2);
     out.push({t:"dialogue", o:unit});
+    const a1=courseArtEx(words); if(a1) out.push(a1);
+    const c1=courseConjEx(unit); if(c1) out.push(c1);
   } else if(step==="b"){
     for(let i=0;i<3;i++) pushOrder(i);
     for(let i=0;i<2;i++) pushGap(i);
     pushSpeak(0);
+    const a2=courseArtEx(words); if(a2) out.push(a2);
+    const c2=courseConjEx(unit); if(c2) out.push(c2);
   } else if(step==="c"){
     const base=lesBuild("course", words, "c");
     pushSpeak(1);
@@ -4286,6 +4309,8 @@ function courseBuild(unit, step){
     pushSpeak(1);
     const mix=lesShuffle(words);
     out.push({t:"mean", o:mix[0]}, {t:"write", o:mix[1]}, {t:"listen", o:mix[2]}, {t:"mean", o:mix[3]});
+    const a3=courseArtEx(words); if(a3) out.push(a3);
+    const c3=courseConjEx(unit); if(c3) out.push(c3);
   }
   return out.filter(Boolean);
 }
@@ -4384,6 +4409,17 @@ function renderLesEx(){
     LES.opts=opts.map(x=>({t:x.w, ok:x===ex.o}));
     body.innerHTML=`<div class="lq">${T("Fill in the blank","Boşluğu doldur","أكمل الفراغ")}</div>
       <div class="lsent">${esc(ex.sen.a)}<span class="blank" id="lBlank">____</span>${esc(ex.sen.b)}</div>${lesOptsHTML()}`;
+  } else if(ex.t==="art"){
+    const a=artOf(ex.o)||{art:"der",noun:ex.o.w};
+    LES.opts=["der","die","das"].map(x=>({t:x, ok:x===a.art}));
+    body.innerHTML=`<div class="lq">${T("Which article?","Hangi artikel?","أي أداة تعريف؟")}</div>
+      <div class="lword">${pivot(a.noun)}</div>
+      <div class="faint" style="font-size:14px;margin-top:-4px" dir="auto">${esc(ex.o.m||"")}</div>${lesOptsHTML()}`;
+  } else if(ex.t==="conj"){
+    LES.opts=(ex.o.opts||[]).map(f=>({t:f, ok:f===ex.o.w}));
+    body.innerHTML=`<div class="lq">${T("Choose the correct form","Doğru çekimi seç","اختر التصريف الصحيح")}</div>
+      <div class="lword">${esc(ex.o.who)} ___</div>
+      <div class="faint" style="font-size:14px;margin-top:-4px">${esc(ex.o.verb)}</div>${lesOptsHTML()}`;
   } else if(ex.t==="note"){
     const u=ex.o, note=(u.grammar.note[S.lang]||u.grammar.note.en||u.grammar.note.tr||u.grammar.note.ar||"");
     const exs=(u.grammar.examples||[]).slice(0,3);
@@ -4589,8 +4625,8 @@ function lessonCheck(){
     given=LES.opts[LES.sel]?LES.opts[LES.sel].t:"";
   }
   LES.answered=true;
-  if(ok){ LES.ok++; clearMistake(ex); onCorrect(); } else { addMistake(ex); if(!S.pro) LES.hearts--; onWrong("lesson"); }
-  if(ex.t!=="tr") srsTouch(ex.o, ok);
+  if(ok){ LES.ok++; if(ex.t!=="conj") clearMistake(ex); onCorrect(); } else { if(ex.t!=="conj") addMistake(ex); if(!S.pro) LES.hearts--; onWrong("lesson"); }
+  if(ex.t!=="tr" && ex.t!=="conj") srsTouch(ex.o, ok);
   LES.rows.push(ex.t==="tr"
     ? {w:ex.o.en, m:ex.o.nat, s:"", c:ok, qt:"tr", a:given}
     : {w:ex.o.w, m:ex.o.m, s:ex.o.s, c:ok, qt:ex.t, a:given});
