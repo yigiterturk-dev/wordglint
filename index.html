@@ -1233,6 +1233,67 @@
   .obsep{color:var(--ink3);font-size:12px}
   .oblink{border:0;background:none;padding:8px 2px;font-family:var(--ui);font-size:13px;color:var(--ink3);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .oblink:focus-visible{outline:2px solid var(--spark1);outline-offset:2px;border-radius:4px}
+
+  /* v48: kalan krom emojileri tek çizgi ikon setine, istatistik etiketleri sakin tipe */
+  .backrow h2{display:flex;align-items:center;gap:10px}
+  .hico svg{vertical-align:0}
+  .dico .yic,.dprog .yic{width:20px;height:20px;display:inline-block;vertical-align:-4px}
+  .hico .yic{width:24px;height:24px;vertical-align:-5px}
+
+  /* yol başlığı: üç kutu yerine tek sakin ölçü satırı */
+  .pathmeta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 0;margin:14px 2px 0;font-family:var(--ui);font-size:12.5px;color:var(--ink3)}
+  .pathmeta span{border:0;background:none;box-shadow:none;border-radius:0;padding:0;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--ink3)}
+  .pathmeta span+span::before{content:"·";color:#c9bca6;margin:0 12px}
+  .pathmeta b{font-family:var(--ui);font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+  .pathchips{flex-wrap:nowrap;overflow-x:auto;margin:12px -20px 0;padding:2px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+  .pathchips::-webkit-scrollbar{display:none}
+  .pchip{box-shadow:none;font-size:12.5px;padding:8px 12px}
+  .plabel .pw{white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+  /* istatistik */
+  .streakBig span{font-family:var(--ui);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink3)}
+  .chartCard .chHead{font-family:var(--ui);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink3)}
+  .chartCard .chHead b{font-family:var(--ui);font-size:13px;font-weight:600;color:var(--spark2);font-variant-numeric:tabular-nums}
+  .mcard .k{font-family:var(--ui);font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink3)}
+  .mcard .v{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.05;font-variant-numeric:tabular-nums}
+  .chart .bar i{background:var(--spark1);border-radius:4px;max-width:24px}
+  .chart .bar.zero i{background:var(--track)}
+  .chart .bar b,.chart .bar span{font-family:var(--ui);font-variant-numeric:tabular-nums}
+  .chart.empty{height:auto;display:block;margin-top:8px}
+  .chartEmpty{font-size:13px;line-height:1.5;color:var(--ink3);padding:14px 0 12px}
+
+  /* sözlük */
+  .fstar{padding:0;color:var(--ink3)}
+  .fstar svg{width:19px;height:19px}
+  .fstar.on{color:var(--spark1)}
+  .fstar.on svg{fill:currentColor}
+  .drow .dt{gap:10px}
+  .drow .dt b{font-size:16px}
+  .drow .dm{font-size:13px}
+  .opt .oi svg{width:22px;height:22px;color:var(--ink2)}
+  .proStar svg{width:38px;height:38px;color:var(--spark1);filter:none}
+  .proHero .proStar{filter:none}
+  .proRedeem .btn{flex:0 0 auto;width:auto;min-height:48px;padding:12px 18px;font-size:14px}
+  .proRedeem input{min-height:48px}
+  .proList li{display:flex;align-items:center;gap:10px}
+  .proList .pli{display:inline-flex;color:var(--ink3)}
+  .proList .pli svg{width:18px;height:18px}
+
+  /* anahtarlar: kroma renk değil mürekkep */
+  .sw.on{background:var(--ink);border-color:var(--ink)}
+  .sw i{background:var(--card)}
+
+  /* rozetler: emoji yerine çizgi ikon, parıltısız kazanım */
+  .btile .e{display:grid;place-items:center;width:44px;height:44px;color:#a99e8b;font-size:0}
+  .btile .e svg{width:26px;height:26px}
+  .btile.got{border-color:var(--line);background:var(--card);box-shadow:0 2px 0 var(--edge)}
+  .btile.got .e{color:var(--spark1);filter:none}
+  .btile.miss .e{filter:none;color:#a99e8b}
+  .btile .q{top:8px;right:10px;transform:none;font-size:12px;font-family:var(--ui);font-weight:500}
+  .btile.got .q{display:none}
+  .bpop .be svg{width:52px;height:52px;color:var(--spark1)}
+  .bpop .be{animation:none;filter:none}
 </style>
 </head>
 <body>
@@ -1426,7 +1487,7 @@
 
   <!-- SÖZLÜK & İLERLEME (v7) -->
   <section id="dict" class="screen">
-    <div class="backrow"><div class="bk" onclick="go('home')">‹</div><h2><span class="hico" data-yi="book"></span>Dictionary</h2></div>
+    <div class="backrow"><div class="bk" onclick="go('home')">‹</div><h2><span class="hico" data-yic="book"></span>Dictionary</h2></div>
     <div class="seg" id="dictSeg" style="margin-top:8px"></div>
     <div class="dprog" id="dictProg"></div>
     <input id="dictSearch" class="dsearch" type="text" autocapitalize="off" autocomplete="off" placeholder="search word or meaning…" oninput="dictSearch(this.value)" />
@@ -1572,17 +1633,17 @@
       <p class="uLead">Choose how to unlock this pack:</p>
 
       <button class="opt" onclick="watchAd()">
-        <span class="oi">📺</span>
+        <span class="oi" data-yi="play"></span>
         <span class="ot"><b>Watch an ad</b><span>Unlock this pack for today, free</span></span>
         <span class="op">Free</span>
       </button>
       <button class="opt" onclick="buyPack()">
-        <span class="oi">🔓</span>
+        <span class="oi" data-yi="key"></span>
         <span class="ot"><b>Buy this pack</b><span>Yours for good, one payment</span></span>
         <span class="op" id="uPrice">$3.99</span>
       </button>
       <button class="opt best" onclick="buyPro()">
-        <span class="oi">⚡</span>
+        <span class="oi" data-yi="bolt"></span>
         <span class="ot"><b>Yol Pro</b><span>Every pack, no ads, for good</span></span>
         <span class="op">$9.99</span>
       </button>
@@ -1611,7 +1672,7 @@
         <div><div class="uName disp">Duel!</div><div class="uDesc" id="dlDesc"></div></div>
       </div>
       <p class="uLead" id="dlLead"></p>
-      <button class="btn primary" onclick="acceptDuel()">Accept ⚡</button>
+      <button class="btn primary" onclick="acceptDuel()">Accept</button>
       <button class="btn ghost" onclick="closeDuelIntro()">Later</button>
     </div>
   </div>
@@ -1883,7 +1944,7 @@ function courseName(k){ const c=COURSE_LANGS[k]||{}; return S.lang==="ar"?(c.ar|
 const COURSE_META={
   en:{en:"A1–C1 · 7,449 words",tr:"A1–C1 · 7.449 kelime",ar:"A1–C1 · 7,449 كلمة"},
   es:{en:"A1 · 12 units",tr:"A1 · 12 ünite",ar:"A1 · 12 وحدة"},
-  de:{en:"A1 · 12 units",tr:"A1 · 12 ünite",ar:"A1 · 12 وحدة"},
+  de:{en:"A1–B1 · 36 units",tr:"A1–B1 · 36 ünite",ar:"A1–B1 · 36 وحدة"},
 };
 function courseMeta(k){ const m=COURSE_META[k]; return m?(m[S.lang]||m.en):""; }
 function goalMax(){ return (GOALS[S.goal]||{}).goal||3; }
@@ -1921,7 +1982,7 @@ function effShowMean(k){ k=k||pack; if(S.showMean!==null) return S.showMean; ret
 const I18N_TR={
  "Continue":"Devam","Skip":"Atla","Start":"Başla","Start ⚡":"Başla ⚡","Again":"Tekrar","Again ⚡":"Tekrar ⚡","Home":"Ana Sayfa","Share":"Paylaş","Duel":"Düello","Rematch":"Rövanş",
  "Close":"Kapat","Show more":"Daha fazla","Undo":"Geri Al","Not now":"Vazgeç","Later":"Sonra",
- "Accept ⚡":"Kabul et ⚡","Share 📤":"Paylaş 📤","Duel ⚔️":"Düello ⚔️","Rematch ⚔️":"Rövanş ⚔️","Rematch":"Rövanş",
+ "Accept":"Kabul et","Accept ⚡":"Kabul et","Share 📤":"Paylaş 📤","Duel ⚔️":"Düello ⚔️","Rematch ⚔️":"Rövanş ⚔️","Rematch":"Rövanş",
  "STREAK":"SERİ","Streak":"Seri","Level":"Seviye","Mode":"Mod","Mock test":"Deneme","Word pack":"Kelime Paketi",
  "Difficulty":"Zorluk","All":"Hepsi","Basic":"Temel","Mid":"Orta","Advanced":"İleri",
  "Words per round":"Kelime Sayısı","Speed":"Hız","Easy":"Rahat","Normal":"Normal","Lightning":"Şimşek",
@@ -1956,8 +2017,12 @@ const I18N_TR={
  "University study":"Üniversite","Just everyday English":"Sadece günlük İngilizce",
  "Academic band verbs":"Akademik kelime","No exam, just fluency":"Sınavsız, keyfine",
  "Yol · works offline · v2":"Yol · çevrimdışı çalışır · v2",
+ "Unlock this pack for today, free":"Bu paketi bugünlük ücretsiz aç",
+ "Yours for good, one payment":"Tek ödemeyle kalıcı senin",
+ "Every pack, no ads, for good":"Tüm paketler, reklamsız, kalıcı",
+ "Playing ad…":"Reklam oynatılıyor…",
 };
-const I18N_AR={"Daily reminder":"تذكير يومي","Back up progress":"نسخ التقدّم احتياطيًا","Restore from backup":"استعادة من نسخة احتياطية","Continue":"متابعة","Skip":"تخطٍ","Start":"ابدأ","Start ⚡":"ابدأ ⚡","Again":"مرة أخرى","Again ⚡":"مرة أخرى ⚡","Home":"الرئيسية","Share":"مشاركة","Duel":"مبارزة","Rematch":"مباراة إعادة","Close":"إغلاق","Show more":"عرض المزيد","Undo":"تراجع","Not now":"ليس الآن","Later":"لاحقًا","Accept ⚡":"قبول ⚡","Share 📤":"مشاركة 📤","Duel ⚔️":"مبارزة ⚔️","Rematch ⚔️":"مباراة إعادة ⚔️","STREAK":"سلسلة","Streak":"سلسلة","Level":"المستوى","Mode":"الوضع","Mock test":"اختبار تجريبي","Word pack":"حزمة كلمات","Difficulty":"الصعوبة","All":"الكل","Basic":"مبتدئ","Mid":"متوسط","Advanced":"متقدم","Words per round":"كلمات لكل جولة","Speed":"السرعة","Easy":"سهل","Normal":"عادي","Lightning":"برق","Stats":"الإحصائيات","Badges":"الشارات","Settings":"الإعدادات","Dictionary":"القاموس","📖 Dictionary":"📖 القاموس","Best %":"أفضل %","Rounds":"الجولات","Average %":"المتوسط %","Total XP":"إجمالي XP","Haptics":"الاهتزاز","Sound":"الصوت","Show meanings":"إظهار المعاني","Language":"اللغة","Your goal":"هدفك","Dictionary & progress":"القاموس والتقدم","My badges":"شاراتي","My stats":"إحصائياتي","Reset all data":"إعادة تعيين جميع البيانات","Recall the Order":"تذكّر الترتيب","Was It There?":"هل كان موجودًا؟","Pick the Meaning":"اختر المعنى","Type It Out":"اكتبها","Beat the Clock":"اسبق الوقت","Mock Test":"اختبار تجريبي","Daily Spark":"شرارة يومية","Rebuild the sequence":"أعد ترتيب التسلسل","Swipe seen / not seen":"اسحب: رأيت / لم أرَ","Four options, one right":"أربعة خيارات، واحد صحيح","Meaning in, word out":"المعنى أولًا، ثم اكتب الكلمة","How many in 60 seconds?":"كم كلمة في 60 ثانية؟","Academic band vocabulary":"مفردات نطاق أكاديمي","Academic reading & writing":"قراءة وكتابة أكاديمية","The Academic Word List":"قائمة الكلمات الأكاديمية","ORDER":"الترتيب","RECOGNITION":"التعرف","MEANING":"المعنى","TYPING":"الكتابة","BEAT THE CLOCK":"اسبق الوقت","MOCK TEST":"اختبار تجريبي","Seen":"رأيت","New":"جديد","Learning":"قيد التعلم","Weak":"ضعيف","Learned":"متعلم","✓ Seen":"✓ رأيت","✗ New":"✗ جديد","Free":"مجاني","Unlocked":"مفتوح","Play ⚡":"العب ⚡","🎯 Your goal":"🎯 هدفك","🔒 Your goal":"🔒 هدفك","🔒 Locked":"🔒 مقفل","No results":"لا توجد نتائج","Everyday English":"الإنجليزية اليومية","Academic Core":"الأساس الأكاديمي","Spark Mix":"مزيج سبارك","IELTS & TOEFL":"آيلتس وتوفل","Weak Words":"كلمات ضعيفة","Starred":"المفضلة","New badge!":"شارة جديدة!","tap to continue":"انقر للمتابعة","Duel!":"مبارزة!","Pack":"حزمة","Choose how to unlock this pack:":"اختر كيف تريد فتح هذه الحزمة:","Watch an ad":"شاهد إعلانًا","Buy this pack":"اشترِ هذه الحزمة","Yol Pro":"Yol Pro","Which is the meaning?":"ما المعنى الصحيح؟","This is the meaning — what is the word?":"هذا هو المعنى — ما الكلمة؟","💡 sentence hint":"💡 تلميح في جملة","type the word…":"اكتب الكلمة…","search word or meaning…":"ابحث عن كلمة أو معنى…","Vocabulary at spark speed":"مفردات بسرعة الوميض","Remember what you saw":"تذكّر ما رأيت","Build a streak, beat a friend":"ابنِ سلسلة يومية وتحدَّ صديقًا","What are you working towards?":"ما الذي تسعى إليه؟","University study":"دراسة جامعية","Just everyday English":"إنجليزية الحياة اليومية فقط","Academic band verbs":"أفعال المستوى الأكاديمي","No exam, just fluency":"بلا امتحان، الطلاقة فقط","Yol · works offline · v2":"Yol · يعمل دون اتصال · v2","Report a problem":"أبلغ عن مشكلة","Grammar reference":"مرجع القواعد","Study":"الدراسة","App":"التطبيق","Data":"البيانات"};
+const I18N_AR={"Daily reminder":"تذكير يومي","Back up progress":"نسخ التقدّم احتياطيًا","Restore from backup":"استعادة من نسخة احتياطية","Continue":"متابعة","Skip":"تخطٍ","Start":"ابدأ","Start ⚡":"ابدأ ⚡","Again":"مرة أخرى","Again ⚡":"مرة أخرى ⚡","Home":"الرئيسية","Share":"مشاركة","Duel":"مبارزة","Rematch":"مباراة إعادة","Close":"إغلاق","Show more":"عرض المزيد","Undo":"تراجع","Not now":"ليس الآن","Later":"لاحقًا","Accept":"قبول","Accept ⚡":"قبول","Share 📤":"مشاركة 📤","Duel ⚔️":"مبارزة ⚔️","Rematch ⚔️":"مباراة إعادة ⚔️","STREAK":"سلسلة","Streak":"سلسلة","Level":"المستوى","Mode":"الوضع","Mock test":"اختبار تجريبي","Word pack":"حزمة كلمات","Difficulty":"الصعوبة","All":"الكل","Basic":"مبتدئ","Mid":"متوسط","Advanced":"متقدم","Words per round":"كلمات لكل جولة","Speed":"السرعة","Easy":"سهل","Normal":"عادي","Lightning":"برق","Stats":"الإحصائيات","Badges":"الشارات","Settings":"الإعدادات","Dictionary":"القاموس","📖 Dictionary":"📖 القاموس","Best %":"أفضل %","Rounds":"الجولات","Average %":"المتوسط %","Total XP":"إجمالي XP","Haptics":"الاهتزاز","Sound":"الصوت","Show meanings":"إظهار المعاني","Language":"اللغة","Your goal":"هدفك","Dictionary & progress":"القاموس والتقدم","My badges":"شاراتي","My stats":"إحصائياتي","Reset all data":"إعادة تعيين جميع البيانات","Recall the Order":"تذكّر الترتيب","Was It There?":"هل كان موجودًا؟","Pick the Meaning":"اختر المعنى","Type It Out":"اكتبها","Beat the Clock":"اسبق الوقت","Mock Test":"اختبار تجريبي","Daily Spark":"شرارة يومية","Rebuild the sequence":"أعد ترتيب التسلسل","Swipe seen / not seen":"اسحب: رأيت / لم أرَ","Four options, one right":"أربعة خيارات، واحد صحيح","Meaning in, word out":"المعنى أولًا، ثم اكتب الكلمة","How many in 60 seconds?":"كم كلمة في 60 ثانية؟","Academic band vocabulary":"مفردات نطاق أكاديمي","Academic reading & writing":"قراءة وكتابة أكاديمية","The Academic Word List":"قائمة الكلمات الأكاديمية","ORDER":"الترتيب","RECOGNITION":"التعرف","MEANING":"المعنى","TYPING":"الكتابة","BEAT THE CLOCK":"اسبق الوقت","MOCK TEST":"اختبار تجريبي","Seen":"رأيت","New":"جديد","Learning":"قيد التعلم","Weak":"ضعيف","Learned":"متعلم","✓ Seen":"✓ رأيت","✗ New":"✗ جديد","Free":"مجاني","Unlocked":"مفتوح","Play ⚡":"العب ⚡","🎯 Your goal":"🎯 هدفك","🔒 Your goal":"🔒 هدفك","🔒 Locked":"🔒 مقفل","No results":"لا توجد نتائج","Everyday English":"الإنجليزية اليومية","Academic Core":"الأساس الأكاديمي","Spark Mix":"مزيج سبارك","IELTS & TOEFL":"آيلتس وتوفل","Weak Words":"كلمات ضعيفة","Starred":"المفضلة","New badge!":"شارة جديدة!","tap to continue":"انقر للمتابعة","Duel!":"مبارزة!","Pack":"حزمة","Choose how to unlock this pack:":"اختر كيف تريد فتح هذه الحزمة:","Watch an ad":"شاهد إعلانًا","Buy this pack":"اشترِ هذه الحزمة","Yol Pro":"Yol Pro","Which is the meaning?":"ما المعنى الصحيح؟","This is the meaning — what is the word?":"هذا هو المعنى — ما الكلمة؟","💡 sentence hint":"💡 تلميح في جملة","type the word…":"اكتب الكلمة…","search word or meaning…":"ابحث عن كلمة أو معنى…","Vocabulary at spark speed":"مفردات بسرعة الوميض","Remember what you saw":"تذكّر ما رأيت","Build a streak, beat a friend":"ابنِ سلسلة يومية وتحدَّ صديقًا","What are you working towards?":"ما الذي تسعى إليه؟","University study":"دراسة جامعية","Just everyday English":"إنجليزية الحياة اليومية فقط","Academic band verbs":"أفعال المستوى الأكاديمي","No exam, just fluency":"بلا امتحان، الطلاقة فقط","Yol · works offline · v2":"Yol · يعمل دون اتصال · v2","Report a problem":"أبلغ عن مشكلة","Grammar reference":"مرجع القواعد","Study":"الدراسة","App":"التطبيق","Data":"البيانات","Unlock this pack for today, free":"افتح هذه الحزمة اليوم مجانًا","Yours for good, one payment":"تبقى لك للأبد بدفعة واحدة","Every pack, no ads, for good":"كل الحزم، بلا إعلانات، للأبد","Playing ad…":"جارٍ تشغيل الإعلان…"};
 
 function detectLang(){
   // Konuşulan dil (native) açıkça seçildiyse o. Yoksa cihaz diline bak.
@@ -2353,6 +2418,9 @@ const BADGES=[
 ];
 /*__END_BADGES__*/
 const bName=b=>T(b.n,b.nTr,b.nAr), bDesc=b=>T(b.d,b.dTr,b.dAr);
+/* v48: rozet kromu tek çizgi ikon setine geçti — emoji yalnız içerik/kelime katmanında kalır */
+const BADGE_IC={first:"bolt",perfect:"star",combo5:"link",combo10:"layers",streak3:"flame",streak7:"flame",words100:"book",words250:"books",duel:"speech",daily5:"cal",night:"moon",dawn:"sun",weak80:"repeat",speed20:"bolt",exam1:"paper",exam90:"medal"};
+const bIcon=b=>YI[BADGE_IC[b.id]]||b.e;
 function checkBadges(ctx){
   const news=[];
   for(const b of BADGES){ if(!badges[b.id] && b.c(ctx)){ badges[b.id]=today(); news.push(b); } }
@@ -2365,7 +2433,7 @@ function popBadge(){ // dokununca sıradakini göster, sıra bitince kapan
   const b=badgeQ.shift();
   const m=$("#badgePop");
   if(!b){ m.classList.remove("on"); return; }
-  $("#bpEmo").textContent=b.e; $("#bpName").textContent=bName(b); $("#bpDesc").textContent=bDesc(b);
+  $("#bpEmo").innerHTML=bIcon(b); $("#bpName").textContent=bName(b); $("#bpDesc").textContent=bDesc(b);
   m.classList.remove("on"); void m.offsetWidth; m.classList.add("on");
   sFanfare(); buzz([10,40,10]);
   setTimeout(()=>{ const a=$(".app").getBoundingClientRect(); burstXY(a.width/2,a.height/2-60,10); },140);
@@ -2378,7 +2446,7 @@ function fillBadges(){
     const has=!!badges[b.id];
     return `<div class="btile ${has?'got':'miss'}">
       ${has?"":'<span class="q">?</span>'}
-      <span class="e">${b.e}</span><span class="n" dir="auto">${bName(b)}</span><span class="h" dir="auto">${has?(T("earned · ","kazanıldı · ","نلتها · ")+badges[b.id].slice(5,7)+"/"+badges[b.id].slice(8,10)):bDesc(b)}</span>
+      <span class="e">${bIcon(b)}</span><span class="n" dir="auto">${bName(b)}</span><span class="h" dir="auto">${has?(T("earned · ","kazanıldı · ","نلتها · ")+badges[b.id].slice(5,7)+"/"+badges[b.id].slice(8,10)):bDesc(b)}</span>
     </div>`;
   }).join("");
 }
@@ -2412,6 +2480,13 @@ const YI={
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   paper:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5V8h4"/><path d="M9 12h6M9 15.5h4"/></svg>',
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.2" width="14" height="9.8" rx="2.6"/><path d="M8.6 10.2V7.6a3.4 3.4 0 0 1 6.8 0v2.6"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M4.8 12H2.4M21.6 12h-2.4M6.3 6.3 4.6 4.6M19.4 19.4l-1.7-1.7M17.7 6.3l1.7-1.7M4.6 19.4l1.7-1.7"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l8 8M16 16l2-2M18.5 18.5 20.5 16.5"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-9.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 3.1C19.5 15.4 12 20 12 20z"/></svg>',
+  ban:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>',
   arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg>',
   plane:'<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 58 106 18 80 104 56 74Z" fill="#fffaf0"/><path d="M14 58 56 74 106 18"/><path d="M56 74 52 94"/><path d="M19 82c16 12 36 16 54 12" stroke="#c9482a" stroke-width="2" stroke-dasharray="2 5"/><circle cx="74" cy="94" r="2.8" fill="#c9482a" stroke="none"/></svg>'
 };
@@ -2471,8 +2546,8 @@ function afterUnlock(){ pack=pending; closeUnlock(); renderPacks(); refreshHome(
 function watchAd(){
   const k=pending;
   // gerçek sürümde AdMob ödüllü video; şimdilik simülasyon
-  const b=event&&event.currentTarget; if(b){ b.style.pointerEvents="none"; b.querySelector("b").textContent="Reklam oynatılıyor…"; }
-  setTimeout(()=>{ if(b){b.style.pointerEvents="";b.querySelector("b").textContent="Reklam izle";} if(pending!==k) return; adUnlock[k]=today(); LS.set("adUnlock",adUnlock); afterUnlock(); }, 1200);
+  const b=event&&event.currentTarget; if(b){ b.style.pointerEvents="none"; b.querySelector("b").textContent=T("Playing ad…","Reklam oynatılıyor…","جارٍ تشغيل الإعلان…"); }
+  setTimeout(()=>{ if(b){b.style.pointerEvents="";b.querySelector("b").textContent=T("Watch an ad","Reklam izle","شاهد إعلانًا");} if(pending!==k) return; adUnlock[k]=today(); LS.set("adUnlock",adUnlock); afterUnlock(); }, 1200);
 }
 function buyPack(){ const k=pending; if(!S.owned.includes(k)) S.owned.push(k); save(); afterUnlock(); }
 function buyPro(){ S.pro=true; save(); afterUnlock(); }
@@ -2525,7 +2600,10 @@ function renderHomeHero(){
 function renderChart(el){
   if(!el) return;
   const cells=last7Cells(), vals=cells.map(c=>((S.hist&&S.hist[c.d])||{}).xp||0), max=Math.max(1,...vals);
-  el.innerHTML=cells.map((c,i)=>{const v=vals[i], h=Math.max(6,Math.round(v/max*88)); return `<div class="bar ${v?'':'zero'}"><b>${v||''}</b><i style="height:${h}px"></i><span>${c.lbl}</span></div>`;}).join("");
+  const sum=vals.reduce((a,b)=>a+b,0);
+  el.classList.toggle("empty",sum===0);
+  if(sum===0){ el.innerHTML=`<div class="chartEmpty">${T("No XP this week yet — one round starts it.","Bu hafta henüz XP yok — bir tur başlatır.","لا نقاط هذا الأسبوع بعد — جولة واحدة تبدأ.")}</div>`; return; }
+  el.innerHTML=cells.map((c,i)=>{const v=vals[i], h=Math.max(8,Math.round(v/max*88)); return `<div class="bar ${v?'':'zero'}"><b>${v||''}</b><i style="height:${h}px"></i><span>${c.lbl}</span></div>`;}).join("");
 }
 function refreshHome(){
   renderHomeHero();
@@ -3496,7 +3574,8 @@ function dictPick(k){ dPk=k; dLimit=50; renderDict(); buzz(6); }
 function dictSearch(v){ dQ=trFold(v||""); dLimit=50; renderDictList(); }
 function dictMore(){ dLimit+=50; renderDictList(); buzz(6); }
 function renderDict(){
-  $("#dictSeg").innerHTML=dictPacks().map(k=>`<button class="${k===dPk?'sel':''}" onclick="dictPick('${k}')">${PACKS[k]?PACKS[k].name:k}</button>`).join("");
+  const dp=dictPacks(), seg=$("#dictSeg");
+  if(seg){ seg.style.display=dp.length>1?"":"none"; seg.innerHTML=dp.length>1?dp.map(k=>`<button class="${k===dPk?'sel':''}" onclick="dictPick('${k}')">${PACKS[k]?PACKS[k].name:k}</button>`).join(""):""; }
   const pr=packProgress(dPk);
   const pctW=pr.total?Math.round(pr.studied/pr.total*100):0;
     $("#dictProg").innerHTML=`${packIcon(dPk)||PACKS[dPk].emo} <b>${PACKS[dPk].name}</b>: <b>${pr.studied}</b>/${pr.total} ${T("studied","çalışıldı","مدروسة")} · <b>${pr.learned}</b> ${T("learned","öğrenildi","متقنة")} · <b>${pr.weak}</b> ${T("weak","zayıf","ضعيفة")}
@@ -3510,7 +3589,7 @@ function renderDictList(){
     const st=wordStatus(SRS[dPk+":"+o.w]), fav=!!FAV[dPk+":"+o.w], e=fe(o.w);
     return `<div class="drow" onclick="this.classList.toggle('open')">
       <div class="dt"><b>${e?e+" ":""}${o.w}</b><span class="stb ${st}">${statusLabel(st)}</span>
-        <span class="fstar ${fav?'on':''}" onclick="event.stopPropagation();favTog('${dPk}','${o.w.replace(/'/g,"\\'")}');this.classList.toggle('on')">⭐</span></div>
+        <span class="fstar ${fav?'on':''}" onclick="event.stopPropagation();favTog('${dPk}','${o.w.replace(/'/g,"\\'")}');this.classList.toggle('on')">${YI.star}</span></div>
       <div class="dm" dir="auto">${o.m}</div>${o.s?`<div class="ds">${o.s}</div>`:""}
     </div>`;
   }).join("") || '<div class="faint" style="text-align:center;padding:20px 0;font-size:13px">No results</div>';
@@ -3634,13 +3713,13 @@ function openPro(){ renderPro(); go("pro"); }
 function renderPro(){
   const el=$("#proBody"); if(!el) return;
   const st=!!S.pro;
-  el.innerHTML=`<div class="proHero"><div class="proStar">⭐</div><h3>Yol Pro</h3>
+  el.innerHTML=`<div class="proHero"><div class="proStar">${YI.star}</div><h3>Yol Pro</h3>
     <p>${T("Support Yol and unlock extras.","Yol'u destekle, ekstraları aç.","ادعم Yol وافتح المزايا.")}</p></div>
     <ul class="proList">
-      <li>❤️ ${T("Unlimited hearts in lessons","Derslerde sınırsız kalp","قلوب غير محدودة في الدروس")}</li>
-      <li>📚 ${T("All levels A1–C1 stay free","Tüm seviyeler A1–C1 ücretsiz kalır","جميع المستويات A1–C1 تبقى مجانية")}</li>
-      <li>🎯 ${T("Support new stories and levels","Yeni hikâye ve seviyeleri destekle","ادعم القصص والمستويات الجديدة")}</li>
-      <li>🚫 ${T("No ads, ever","Reklamsız","بدون إعلانات")}</li>
+      <li><span class="pli">${YI.heart}</span>${T("Unlimited hearts in lessons","Derslerde sınırsız kalp","قلوب غير محدودة في الدروس")}</li>
+      <li><span class="pli">${YI.cap}</span>${T("All levels A1–C1 stay free","Tüm seviyeler A1–C1 ücretsiz kalır","جميع المستويات A1–C1 تبقى مجانية")}</li>
+      <li><span class="pli">${YI.target}</span>${T("Support new stories and levels","Yeni hikâye ve seviyeleri destekle","ادعم القصص والمستويات الجديدة")}</li>
+      <li><span class="pli">${YI.ban}</span>${T("No ads, ever","Reklamsız","بدون إعلانات")}</li>
     </ul>
     <div class="proPrice">${st?proStatus():T("Lifetime · $9.99","Ömür boyu · $9.99","مدى الحياة · 9.99$")}</div>
     ${st?`<div class="proActive">✓ ${proStatus()}</div>`:(NATIVE_FREE?`<div class="proActive">${T("Pro is coming soon","Pro yakında","Pro قريبًا")}</div>`:`<button class="btn primary" onclick="proContact()">${T("Contact to buy","Satın almak için yaz","تواصل للشراء")}</button>
@@ -3696,9 +3775,9 @@ function fillStats(){
   const sd=$("#stDict");
   const dw=S.lang==="ar"?"كلمة مدروسة":S.lang==="tr"?"kelime çalışıldı":"words studied";
   const dsl=S.lang==="ar"?"القاموس":S.lang==="tr"?"Sözlük":"Dictionary";
-  if(sd) sd.innerHTML=`📖 <b>${stu.toLocaleString("en-US")}</b> / ${tot.toLocaleString("en-US")} ${dw} — ${dsl} ›
+  if(sd) sd.innerHTML=`<span class="dico">${YIC.book}</span> <b>${stu.toLocaleString("en-US")}</b> / ${tot.toLocaleString("en-US")} ${dw} — ${dsl} ›
     <div class="track"><i style="width:${tot?Math.round(stu/tot*100):0}%"></i></div>`;
-  const sg=$("#setGoal"); if(sg) sg.textContent = GOALS[S.goal] ? (GOALS[S.goal].e+" "+T(GOALS[S.goal].name,GOALS[S.goal].nameTr||GOALS[S.goal].name,GOALS[S.goal].nameAr)) : "—";
+  const sg=$("#setGoal"); if(sg) sg.textContent = GOALS[S.goal] ? T(GOALS[S.goal].name,GOALS[S.goal].nameTr||GOALS[S.goal].name,GOALS[S.goal].nameAr) : "—";
   const sl=$("#setLang"); if(sl) sl.textContent = S.lang==="tr" ? "Türkçe" : S.lang==="ar" ? "العربية" : "English";
   const sc=$("#setCourse"); if(sc) sc.textContent = S.course ? courseName(S.course) : "—";
   const ps=$("#proStatus"); if(ps) ps.textContent=proStatus();
@@ -3991,6 +4070,8 @@ function openPath(){ renderPath(); }
 function renderPathChips(){
   const el=$("#pathChips"); if(!el) return;
   const keys=(S.course==="en")?PTH_PACKS:["course"]; // İspanyolca kursta İngilizce pratik yolları gizlenir
+  el.style.display=keys.length>1?"":"none";
+  if(keys.length<2){ el.innerHTML=""; return; }
   el.innerHTML=keys.map(k=>{
     const p=PACKS[k]; if(!p) return "";
     const unl=isUnlocked(k);
@@ -4010,7 +4091,7 @@ function renderPath(){
   $("#pathTitle").textContent=T("Your path","Yolun","مسارك");
   const pp=$("#pathPractice"); if(pp) pp.textContent=T("Practice","Pratik","تدريب");
   const pm=$("#pathMeta");
-  if(pm) pm.innerHTML=`<span>${T("Streak","Seri","سلسلة")} <b>${effStreak()}</b></span><span>${T("Level","Sv","المستوى")} <b>${levelInfo().lvl}</b> · <b>${S.xp}</b> XP</span><span>${T("Steps","Adım","خطوات")} <b>${stepsDone}</b>/${u.length*4}</span>`;
+  if(pm) pm.innerHTML=`<span>${T("Streak","Seri","سلسلة")} <b>${effStreak()}</b></span><span>${T("Level","Seviye","المستوى")} <b>${levelInfo().lvl}</b></span><span><b>${S.xp}</b> XP</span><span>${T("Steps","Adım","خطوات")} <b>${stepsDone}</b>/${u.length*4}</span>`;
   const cLvls=(PACKS.course&&PACKS.course.levels)||[];
   const cLvlLabel=cLvls.length>2?(cLvls[0]+"–"+cLvls[cLvls.length-1]):(cLvls.join("–")||"A1");
   const subUnits = pk==="course"
