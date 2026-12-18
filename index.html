@@ -2635,7 +2635,7 @@ const QUESTS=[
   {id:"speak",icon:"🎤",goal:3,xp:20,en:"Speak 3 sentences",tr:"3 cümle söyle",ar:"قل 3 جمل"},
   {id:"xp",icon:"⚡",goal:40,xp:20,en:"Earn 40 XP",tr:"40 XP kazan",ar:"اجمع 40 نقطة"}
 ];
-function activeQuests(){ return S.course==="en"?QUESTS:QUESTS.filter(q=>q.id!=="stories"); } // İspanyolca kursta hikâye yok
+function activeQuests(){ return storiesForCourse().length?QUESTS:QUESTS.filter(q=>q.id!=="stories"); }
 function questToday(){ if(!S.quests||S.quests.date!==today()) S.quests={date:today(),lessons:0,stories:0,speak:0,claimed:{}}; return S.quests; }
 function questProg(q){ if(q.id==="xp") return ((S.hist&&S.hist[today()])||{}).xp||0; return (questToday()[q.id])||0; }
 function questAdd(key,n=1){ const q=questToday(); q[key]=(q[key]||0)+n; save(); renderQuestsCard(); if($("#quests").classList.contains("on")) renderQuests(); }
@@ -2699,13 +2699,15 @@ async function loadStories(){
   }catch(e){}
 }
 function storyTxt(o){ return o?(o[S.lang]||o.en||""):""; }
+/* Aktif kursun dilindeki hikâyeler (lang yoksa eski kayıt: İngilizce) */
+function storiesForCourse(){ return STORIES.filter(s=>(s.lang||"en")===S.course); }
 function renderStoriesCard(){
   const el=$("#storiesCard"); if(!el) return;
-  if(S.course!=="en"){ el.style.display="none"; return; }
-  if(!STORIES.length){ el.style.display="none"; return; }
+  const list=storiesForCourse();
+  if(!list.length){ el.style.display="none"; return; }
   el.style.display="";
-  const read=Object.keys(S.stories||{}).length;
-  el.innerHTML=`<span class="emo">${YIC.book}</span><span class="t"><b>${T("Stories","Hikâyeler","قصص")}</b><div class="d">${read}/${STORIES.length} ${T("read","okundu","مقروءة")} · ${T("listen and answer","dinle ve cevapla","استمع وأجب")}</div></span><span class="badge">${T("Read","Oku","اقرأ")}</span>`;
+  const read=list.filter(s=>S.stories&&S.stories[s.id]).length;
+  el.innerHTML=`<span class="emo">${YIC.book}</span><span class="t"><b>${T("Stories","Hikâyeler","قصص")}</b><div class="d">${read}/${list.length} ${T("read","okundu","مقروءة")} · ${T("listen and answer","dinle ve cevapla","استمع وأجب")}</div></span><span class="badge">${T("Read","Oku","اقرأ")}</span>`;
 }
 function openStories(){ renderStories(); go("stories"); }
 function renderStories(){
@@ -2713,9 +2715,10 @@ function renderStories(){
   const el=$("#storyList"); if(!el) return;
   const title=$("#storiesTitle"); if(title) title.textContent=T("Stories","Hikâyeler","قصص");
   const levels=["A1","A2","B1","B2","C1"];
+  const mine=storiesForCourse();
   let html="";
   levels.forEach(lv=>{
-    const list=STORIES.filter(s=>s.level===lv);
+    const list=mine.filter(s=>s.level===lv);
     if(!list.length) return;
     html+=`<div class="pchapter" style="margin-top:10px"><span><b>${lv}</b> · ${list.length} ${T("stories","hikâye","قصة")}</span></div>`;
     html+=list.map(s=>{
