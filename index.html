@@ -3467,7 +3467,9 @@ function obPick(en,tr,ar){ return S.lang==="ar"?(ar||en):S.lang==="tr"?(tr||en):
 function obNativeOptions(){
   return `<div class="goalopts">`+["ar","tr","en"].map(k=>{
     const l=COURSE_LANGS[k];
-    return `<button class="opt" onclick="obNative('${k}')"><span class="oi" style="font-size:24px">${l.flag}</span><span class="ot"><b>${l.native||l.name}</b><span>${l.name}</span></span></button>`;
+    const local=l[S.lang]||l.name;
+    const sub=String(local).toLowerCase()!==String(l.native||l.name).toLowerCase()?`<span>${local}</span>`:"";
+    return `<button class="opt" onclick="obNative('${k}')"><span class="oi" style="font-size:24px">${l.flag}</span><span class="ot"><b>${l.native||l.name}</b>${sub}</span></button>`;
   }).join("")+`</div>`;
 }
 function obCourseOptions(){
@@ -3476,13 +3478,13 @@ function obCourseOptions(){
   html+=avail.map(k=>`<button class="opt" onclick="obCourse('${k}')"><span class="oi" style="font-size:24px">${COURSE_LANGS[k].flag}</span><span class="ot"><b>${courseName(k)}</b><span>${obPick("Available","Açık","متاح")}</span></span></button>`).join("");
   html+=soon.map(k=>`<button class="opt" style="opacity:.55" onclick="obSoon('${k}')"><span class="oi" style="font-size:24px">${COURSE_LANGS[k].flag}</span><span class="ot"><b>${courseName(k)}</b><span>${obPick("Coming soon","Yakında","قريبًا")}</span></span></button>`).join("");
   html+=`</div><div class="faint" id="obNote" style="margin-top:10px;min-height:18px"></div>`;
-  if(!avail.length) html+=`<button class="btn ghost" style="margin-top:8px" onclick="obBack()">${obPick("Change language","Dili değiştir","تغيير اللغة")}</button>`;
+  html+=`<button class="btn ghost" style="margin-top:8px" onclick="obBack()">${obPick("Change language","Dili değiştir","تغيير اللغة")}</button>`;
   return html;
 }
 function renderOb(){
   const o=OB[obI];
   let extra = o.native ? obNativeOptions() : o.course ? obCourseOptions() : (o.demo?'<div class="obdemo" id="obDemo" data-noloc></div>':"");
-  if(S.seenOnb) extra+=`<button class="btn ghost" style="margin-top:12px" onclick="go('home')">${obPick("Cancel","Vazgeç","إلغاء")}</button>`;
+  if(S.seenOnb) extra+=`<button class="btn ghost" style="margin-top:12px" onclick="obCancel()">${obPick("Cancel","Vazgeç","إلغاء")}</button>`;
   $("#obBody").innerHTML=`<div class="big">${o.e||""}</div><h1>${obPick(o.h,o.hTr,o.hAr)}</h1><p>${obPick(o.p,o.pTr,o.pAr)}</p>${extra}`;
   $("#obDots").innerHTML=OB.map((_,i)=>`<i class="${i===obI?'on':''}"></i>`).join("");
   const btn=$("#obBtn");
@@ -3509,13 +3511,21 @@ function obSoon(t){
 }
 function obCourse(t){
   if(!(COURSE_OFFER[S.native]||[]).includes(t)) return obSoon(t);
-  const changed = S.course!==t;
   S.course=t; LS.set("course",t);
   setGoal("daily",true);
-  if(changed){ S.seenOnb=true; save(); location.reload(); return; } // yeni kurs paketi yüklensin
-  buzz([8,30,8]); obFinish();
+  S.seenOnb=true; save(); location.reload(); // dil + kurs + paket baştan çizilsin
 }
-function openCourseSetup(){ obI=OB.findIndex(o=>o.native); renderOb(); go("onb"); }
+let obLang0=null;
+function openCourseSetup(){ obLang0=S.lang; obI=OB.findIndex(o=>o.native); renderOb(); go("onb"); }
+function obCancel(){
+  if(obLang0 && obLang0!==S.lang){
+    if(S.course && !(COURSE_OFFER[S.native]||[]).includes(S.course)){
+      S.course=(COURSE_OFFER[S.native]||[])[0]||null; LS.set("course",S.course);
+    }
+    location.reload(); return;
+  }
+  go("home");
+}
 
 /* ============ AYARLAR ============ */
 function toggleHaptic(){ S.haptic=!S.haptic; save(); $("#swHaptic").classList.toggle("on",S.haptic); buzz(10); }
@@ -3716,7 +3726,7 @@ async function backupLoad(inp){
   applyMeaningLang();
   refreshHome();
   applyLang();
-  if(S.course && S.course!=="en"){ const nm=courseName(S.course); document.title=S.lang==="tr"?"Yol — "+nm+", adım adım":S.lang==="ar"?"Yol — "+nm+" خطوة بخطوة":"Yol — "+nm+", step by step"; }
+  { const nm=courseName(S.course||"en"); document.title=S.lang==="tr"?"Yol — "+nm+", adım adım":S.lang==="ar"?"Yol — "+nm+" خطوة بخطوة":"Yol — "+nm+", step by step"; }
   // XP/seviye görsel geri bildirimi: ana ekrana dönüşte artış varsa parla
   let uiXp=S.xp, uiLvl=levelInfo().lvl, stagT=null;
   function homeFx(){
