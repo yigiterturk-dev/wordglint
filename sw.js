@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v52"; // v52: istatistik, sözlük, rozet ve yol ekranı sadeleşti
+const CACHE = "yol-v53"; // v53: sonuç, görev, gramer, hikâye ve diyalog ekranları sadeleşti
 const ASSETS = [
   "./",
   "./index.html",

@@ -1294,6 +1294,38 @@
   .btile.got .q{display:none}
   .bpop .be svg{width:52px;height:52px;color:var(--spark1)}
   .bpop .be{animation:none;filter:none}
+  .bpop .eyebrow{font-family:var(--ui);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink3)}
+
+  /* v49: gramer, görevler, boş durumlar ve sonuç kartı sakinleşti */
+  .gname{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.3;color:var(--ink)}
+  .gname::first-letter{text-transform:uppercase}
+  .qIcon svg{width:20px;height:20px;color:var(--ink2)}
+  .qHint{font-size:13px;line-height:1.5;color:var(--ink3);margin:2px 2px 12px}
+  .emptyState{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:56px 24px}
+  .emptyState .es{display:inline-flex;color:var(--ink3)}
+  .emptyState .es svg{width:40px;height:40px}
+  .emptyState b{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--ink)}
+  .emptyState p{font-size:13.5px;line-height:1.5;color:var(--ink3);max-width:280px;margin:0}
+  .uHead .uEmo svg{width:30px;height:30px;color:var(--ink2)}
+  .duelcmp .vs{color:var(--ink3);font-weight:400}
+  .brk svg{width:16px;height:16px;vertical-align:-3px;color:var(--ink3)}
+  .card-share .eyebrow{font-family:var(--ui);font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink3)}
+  .card-share .halo{display:none}
+  .card-share .chip{font-family:var(--ui);font-weight:500}
+  .rrow .ok,.rrow .no{background:none;box-shadow:none;border:0;padding:0;border-radius:0;font-family:var(--ui);font-size:14px;min-width:20px;text-align:right}
+  .rrow .ok{color:var(--mint)}
+  .rrow .no{color:var(--miss)}
+
+  /* v50: mod şeridi kenarda kesilmesin, hedef rozeti çizgi ikon */
+  .modes{overflow-x:auto;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+  .modes::-webkit-scrollbar{display:none}
+  .pack .badge svg,.daily .badge svg{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
+  .goalchip svg{width:14px;height:14px;color:var(--spark1)}
+  .stLine .stPlay svg{width:16px;height:16px;color:var(--ink2)}
+  .ldline .ldplay svg{width:15px;height:15px;color:var(--ink2)}
+  #micBtn svg{width:38px;height:38px;color:var(--spark1)}
+  .sentbtn svg{width:14px;height:14px;vertical-align:-2px}
 </style>
 </head>
 <body>
@@ -1668,7 +1700,7 @@
     <div class="sheet">
       <div class="grab"></div>
       <div class="uHead">
-        <div class="uEmo">⚔️</div>
+        <div class="uEmo" data-yi="swords"></div>
         <div><div class="uName disp">Duel!</div><div class="uDesc" id="dlDesc"></div></div>
       </div>
       <p class="uLead" id="dlLead"></p>
@@ -2003,7 +2035,7 @@ const I18N_TR={
  "🎯 Your goal":"🎯 Hedefin","🔒 Your goal":"🔒 Hedefin","🔒 Locked":"🔒 Kilitli","No results":"Sonuç yok",
  "Everyday English":"Günlük İngilizce","Academic Core":"Akademik Çekirdek","Spark Mix":"Karışık",
  "IELTS & TOEFL":"IELTS & TOEFL","Weak Words":"Zayıf Kelimeler","Starred":"Favorilerim",
- "New badge!":"Yeni Rozet!","tap to continue":"dokun → devam","Duel!":"Düello!","Pack":"Paket",
+ "New badge!":"Yeni rozet","tap to continue":"dokun → devam","Duel!":"Düello!","Pack":"Paket",
  "Choose how to unlock this pack:":"Bu paketi açmak için birini seç:",
  "Watch an ad":"Reklam izle","Buy this pack":"Tek seferlik aç","Yol Pro":"Yol Pro",
  "Which is the meaning?":"Bu kelimenin anlamı hangisi?",
@@ -2462,7 +2494,7 @@ const MODES=[
 const YI={
   flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.6-8.3.5 1.7 1.4 2.8 2.6 3.4.3-2.8 1.6-5.2 3.6-6.9.1 3.6 3.2 5.9 3.2 9.9 0 4.4-2.6 8.1-6.5 8.1z"/><path d="M12 21c-1.6 0-2.8-1.1-2.8-2.8 0-1.9 1.6-2.7 2.2-4.2.9 1.1 3.4 2 3.4 4.4 0 1.5-1.2 2.6-2.8 2.6z"/></svg>',
   target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
-  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.4C4 4.1 5 3 6.3 3H11v17H6.3A2.3 2.3 0 0 1 4 17.7z"/><path d="M20 5.4C20 4.1 19 3 17.7 3H13v17h4.7a2.3 2.3 0 0 0 2.3-2.3z"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.2 5.1 7.6 4.5 4.5 5.6V18c3.1-1.1 5.7-.5 7.5 1 1.8-1.5 4.4-2.1 7.5-1V5.6C16.4 4.5 13.8 5.1 12 6.6z"/><path d="M12 6.6V19"/></svg>',
   medal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.4" r="5.2"/><path d="M9.3 13.9 8 21l4-2.2L16 21l-1.3-7.1"/><path d="M12 7.4l.8 1.6 1.8.2-1.3 1.2.4 1.8-1.7-1-1.7 1 .4-1.8-1.3-1.2 1.8-.2z"/></svg>',
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg>',
   map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
@@ -2487,6 +2519,9 @@ const YI={
   key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l8 8M16 16l2-2M18.5 18.5 20.5 16.5"/></svg>',
   heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-9.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 3.1C19.5 15.4 12 20 12 20z"/></svg>',
   ban:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>',
+  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4.2v14.4L8 15H4z"/><path d="M16.5 8.6a4.8 4.8 0 0 1 0 6.8M19.2 6a8.4 8.4 0 0 1 0 12"/></svg>',
+  swords:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5 21 10l-2.2 2.2-6.5-6.5z"/><path d="M12.3 9.7 3 19v2h2l9.3-9.3"/><path d="M9.5 3.5 3 10l2.2 2.2 6.5-6.5z"/><path d="M11.7 9.7 21 19v2h-2l-9.3-9.3"/></svg>',
   arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg>',
   plane:'<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 58 106 18 80 104 56 74Z" fill="#fffaf0"/><path d="M14 58 56 74 106 18"/><path d="M56 74 52 94"/><path d="M19 82c16 12 36 16 54 12" stroke="#c9482a" stroke-width="2" stroke-dasharray="2 5"/><circle cx="74" cy="94" r="2.8" fill="#c9482a" stroke="none"/></svg>'
 };
@@ -2513,7 +2548,7 @@ function renderPacks(){
   $("#packs").innerHTML=ents.map(([k,p],i)=>{
     const open=isUnlocked(k);
     const right = open
-      ? `<span class="badge">${k===gp?'🎯 Your goal':(p.free?'Free':'Unlocked')}</span>`
+      ? `<span class="badge">${k===gp?YI.target+' Your goal':(p.free?'Free':'Unlocked')}</span>`
       : `<span class="badge lockbadge">${YI.lock} ${k===gp?'Your goal':'Locked'}</span>`;
     const cnt = k==="course" ? ((p.units||[]).length+" "+(S.lang==="ar"?"وحدة":S.lang==="tr"?"ünite":"units")) : k==="weak" ? p.words.length+T(" weak words"," zayıf kelime"," كلمة ضعيفة") : p.words.length+T(" words"," kelime"," كلمة");
     return `<div class="pack ${k===pack?'sel':''} ${open?'':'locked'}" style="--i:${i}" onclick="pickPack('${k}')">
@@ -2613,7 +2648,7 @@ function refreshHome(){
   $("#goalNow").textContent=(S.dailyDate===today()?S.daily:0); $("#goalMax").textContent=goalMax();
   // v7: hedef çipi
   const gc=$("#goalChip"), gm=GOALS[S.goal];
-  if(gc){ if(gm){ gc.style.display=""; let chip=T(gm.chip,gm.chipTr,gm.chipAr); if(S.course!=="en"&&gm.pack==="course"){ const cc={es:{tr:"günlük İspanyolca",ar:"الإسبانية اليومية",en:"everyday Spanish"},de:{tr:"günlük Almanca",ar:"الألمانية اليومية",en:"everyday German"}}[S.course]; if(cc) chip=cc[S.lang]||cc.en; } gc.innerHTML="🎯 <b>"+chip+"</b>"; } else gc.style.display="none"; }
+  if(gc){ if(gm){ gc.style.display=""; let chip=T(gm.chip,gm.chipTr,gm.chipAr); if(S.course!=="en"&&gm.pack==="course"){ const cc={es:{tr:"günlük İspanyolca",ar:"الإسبانية اليومية",en:"everyday Spanish"},de:{tr:"günlük Almanca",ar:"الألمانية اليومية",en:"everyday German"}}[S.course]; if(cc) chip=cc[S.lang]||cc.en; } gc.innerHTML=YI.target+" <b>"+chip+"</b>"; } else gc.style.display="none"; }
   renderModes(); renderPacks(); renderDaily(); renderExamCard(); renderStoriesCard(); renderQuestsCard(); renderMistakesCard();
 }
 /* v7: mini deneme kartı — modlardan AYRI giriş, seçili paketten 20 soruluk karışık sınav */
@@ -2677,7 +2712,7 @@ function renderMistakes(){
   const items=Object.entries(S.mistakes||{}).sort((a,b)=>b[1].ts-a[1].ts);
   const btn=$("#mistakesBtn");
   if(btn){ btn.textContent=T("Practice","Çalış","تدرّب")+(items.length?" ("+Math.min(12,items.length)+")":""); btn.style.display=items.length?"":"none"; }
-  if(!items.length){ el.innerHTML=`<p class="faint" style="text-align:center;padding:24px 0">${T("No mistakes yet. Keep going!","Henüz hata yok. Devam!","لا أخطاء بعد. واصل!")}</p>`; return; }
+  if(!items.length){ el.innerHTML=`<div class="emptyState"><span class="es">${YI.target}</span><b>${T("No mistakes yet","Henüz hata yok","لا أخطاء بعد")}</b><p>${T("Wrong answers gather here so you can practice them again.","Yanlış yaptığın kelimeler burada birikir; tek turla tekrar edersin.","تتجمع الإجابات الخاطئة هنا لتراجعها مرة أخرى.")}</p></div>`; return; }
   el.innerHTML=items.map(([k,m])=>{
     const main=m.type==="w"?m.w:(m.en||m.s);
     const sub=m.type==="w"?(m.m||m.s||""):(m.nat||"");
@@ -2727,14 +2762,15 @@ function renderQuestsCard(){
   el.innerHTML=`<span class="emo">${YIC.target}</span><span class="t"><b>${T("Daily quests","Günlük görevler","مهام يومية")}</b><div class="d">${done}/${qlist.length} · ${claimable?T("Claim your XP","XP'ni al","استلم نقاطك"):T("Keep going","Devam et","واصل")}</div></span><span class="badge">${claimable?T("Claim","Al","استلم"):T("Open","Aç","افتح")}</span>`;
 }
 function openQuests(){ renderQuests(); go("quests"); }
+const QUEST_IC={lessons:"pen",stories:"book",speak:"mic",xp:"bolt"};
 function renderQuests(){
   const title=$("#questsTitle"); if(title) title.textContent=T("Daily quests","Günlük görevler","مهام يومية");
   const el=$("#questsList"); if(!el) return;
   const qs=questToday();
-  el.innerHTML=activeQuests().map(q=>{
+  el.innerHTML=`<p class="qHint">${T("A fresh set every day. Finish one and claim the XP.","Her gün yenilenir. Bitir, XP'ni al.","مجموعة جديدة كل يوم. أكمل واستلم النقاط.")}</p>`+activeQuests().map(q=>{
     const p=Math.min(q.goal,questProg(q)), pct=Math.round(p/q.goal*100), done=questProg(q)>=q.goal, claimed=!!qs.claimed[q.id];
     const label=S.lang==="ar"?q.ar:S.lang==="tr"?q.tr:q.en;
-    return `<div class="questCard ${done?'done':''}"><span class="qIcon">${q.icon}</span>
+    return `<div class="questCard ${done?'done':''}"><span class="qIcon">${YI[QUEST_IC[q.id]]||q.icon}</span>
       <span class="qBody"><b>${esc(label)}</b><span class="qBar"><i style="width:${pct}%"></i></span><span class="qMeta">${p}/${q.goal} · +${q.xp} XP</span></span>
       ${done&&!claimed?`<button class="qClaim" onclick="questClaim('${q.id}')">${T("Claim","Al","استلم")}</button>`:claimed?`<span class="qDone">✓</span>`:""}
     </div>`;
@@ -2819,7 +2855,7 @@ function renderStory(){
   body.innerHTML=(s.lines||[]).map((l,i)=>`<div class="stLine ${storyShowTrans?'showNat':''}">
     <span class="stWho">${esc(l.who||"N")}</span>
     <span class="stBody"><span class="stEn" dir="auto">${esc(l.en)}</span><span class="stNat" dir="auto">${esc(natOf(l))}</span></span>
-    <button class="stPlay" onclick="storyPlayLine(${i})" aria-label="Listen">🔊</button>
+    <button class="stPlay" onclick="storyPlayLine(${i})" aria-label="Listen">${YI.spk}</button>
   </div>`).join("");
   const cta=$("#storyCta");
   cta.innerHTML=`<button class="btn ghost" style="margin-bottom:8px" onclick="toggleStoryTrans()">${storyShowTrans?T("Hide translation","Çeviriyi gizle","إخفاء الترجمة"):T("Show translation","Çeviriyi göster","إظهار الترجمة")}</button>
@@ -2932,7 +2968,7 @@ function startRun(o){
            : seeded ? shuffle(pool).slice(0,rN) : weightedPick(pool,rN);
   answer=[]; recogIdx=0; recogScore=0; recogRows=[]; recallLocked=false; recogLock=false;
   combo=0; bestCombo=0; comboXP=0; updCombo();
-  $("#fMode").textContent=MODE_LABEL[rMode];
+  $("#fMode").textContent=modeNice(rMode);
   $("#fHint").innerHTML=modeHint(rMode);
   go("flash");
   const stage=$("#stage"); stage.innerHTML=""; $("#fCount").textContent=""; $("#fBar").style.width="0%";
@@ -3335,6 +3371,8 @@ const MODE_TITLE={order:"RECALL THE ORDER", recog:"WAS IT THERE?", mean:"PICK TH
 const MODE_TITLE_TR={order:"SIRALI HATIRLAMA", recog:"TANIDIN MI?", mean:"ANLAMI SEÇ", write:"YAZ BAKALIM", time:"ZAMANA KARŞI", exam:"MİNİ DENEME"};
 const MODE_TITLE_AR={order:"تذكّر الترتيب", recog:"هل كان موجودًا؟", mean:"اختر المعنى", write:"اكتبها", time:"اسبق الوقت", exam:"اختبار تجريبي", lesson:"درس"};
 function modeTitle(m){ return (S.lang==="ar" && MODE_TITLE_AR[m]) || (S.lang==="tr" && MODE_TITLE_TR[m]) || MODE_TITLE[m]; }
+const MODE_NICE={order:["Recall the order","Sırayı hatırla","تذكّر الترتيب"],recog:["Was it there?","Tanıdın mı?","هل كان موجودًا؟"],mean:["Pick the meaning","Anlamı seç","اختر المعنى"],write:["Type it out","Yaz bakalım","اكتبها"],time:["Beat the clock","Zamana karşı","اسبق الوقت"],exam:["Mock test","Mini deneme","اختبار تجريبي"],lesson:["Lesson","Ders","درس"]};
+function modeNice(m){ const a=MODE_NICE[m]; return a?T(a[0],a[1],a[2]):modeTitle(m); }
 function finish(g){
   const pct=Math.round(g.ok/g.total*100);
   // XP + kombo bonusu + streak + günlük
@@ -3361,7 +3399,7 @@ function finish(g){
   const newBadges=checkBadges({runs:S.runs, pct, bestCombo, streak:effStreak(), wordsSeen:S.wordsSeen, duel:!!runDuel, dailyRuns:S.dailyRuns, hour:new Date().getHours(), weakPct:(rPack==="weak"?pct:0), timeOk:(rMode==="time"?g.ok:0), examRuns:S.examRuns, examPct:(g.exam?pct:0)});
 
   const cls=pct>=80?"good":pct>=50?"mid":"low";
-  $("#scMode").textContent=(runDaily?T("DAILY · ","GÜNLÜK · ","يومي · "):"")+modeTitle(rMode);
+  $("#scMode").textContent=(runDaily?T("Daily · ","Günlük · ","يومي · "):"")+modeNice(rMode);
   $("#scPct").className="pct "+cls; countUp($("#scPct"),pct);
   $("#scSub").textContent=g.ok+" / "+g.total+(S.lang==="ar"?" صحيح · ":S.lang==="tr"?" doğru · ":" correct · ")+PACKS[rPack].name;
 
@@ -3371,16 +3409,17 @@ function finish(g){
   if(runDuel){
     const opp=runDuel.score, win=pct>opp, tie=pct===opp;
     dc.style.display="block";
-    dc.innerHTML=`⚔️ ${T("You","Sen","أنت")} <span class="${win?'win':(tie?'':'lose')}">%${pct}${win?' 🏆':''}</span> — ${T("Opponent","Rakip","الخصم")}${runDuel.name?' '+esc(runDuel.name):''} %${opp}${(!win&&!tie)?' 🏆':''}${tie?(T(" · Draw!"," · Berabere!"," · تعادل!")):''}`;
+    dc.innerHTML=`<b>${T("You","Sen","أنت")}</b> <span class="${win?'win':(tie?'':'lose')}">%${pct}</span> <span class="vs">·</span> <b>${T("Opponent","Rakip","الخصم")}${runDuel.name?' '+esc(runDuel.name):''}</b> <span class="${(!win&&!tie)?'win':''}">%${opp}</span>${tie?` <span class="vs">${T("Draw","Berabere","تعادل")}</span>`:""}`;
     $("#duelBtn").textContent=T("Rematch","Rövanş","مباراة إعادة");
   } else { dc.style.display="none"; dc.innerHTML=""; $("#duelBtn").textContent=T("Duel","Düello","مبارزة"); }
+  const badgeChips=newBadges.slice(0,2).map(b=>`<span class="chip">${YI.medal} <span class="hl" dir="auto">${bName(b)}</span></span>`).join("")+(newBadges.length>2?`<span class="chip">+${newBadges.length-2}</span>`:"");
   $("#scChips").innerHTML=`
     ${rMode==="time"?`<span class="chip">${YI.clock} <span class="hl">${g.ok}</span> ${T("words","kelime","كلمة")}</span>`:""}
     <span class="chip">${S.lang==="ar"?"سلسلة":S.lang==="tr"?"Seri":"Streak"} <span class="hl">${effStreak()}</span></span>
-    <span class="chip">${S.lang==="ar"?"المستوى":S.lang==="tr"?"Sv":"Lv"} <span class="hl">${levelInfo().lvl}</span></span>
+    <span class="chip">${T("Level","Seviye","المستوى")} <span class="hl">${levelInfo().lvl}</span></span>
     ${bestCombo>=2?`<span class="chip"><span class="hl">${bestCombo}x</span> ${S.lang==="ar"?"كومبو":S.lang==="tr"?"Kombo":"Combo"}</span>`:""}
     <span class="chip">+<span class="hl">${gained}</span> XP</span>
-    ${newBadges.map(b=>`<span class="chip">${YI.medal} <span class="hl" dir="auto">${bName(b)}</span></span>`).join("")}`;
+    ${badgeChips}`;
   const xpMsg = pct>=80
     ? (S.lang==="ar" ? `أحسنت! +${gained} XP` : S.lang==="tr" ? `Harika! +${gained} XP` : `Nice! +${gained} XP`)
     : (S.lang==="ar" ? `+${gained} XP · 80%+ يحافظ على سلسلتك` : S.lang==="tr" ? `+${gained} XP · %80+ seriyi korur` : `+${gained} XP · 80%+ keeps your daily streak`);
@@ -3393,8 +3432,8 @@ function finish(g){
   // v38: sonuç kutuları (sayarak dolar) + kutlama
   const rt=$("#resTiles");
   if(rt){
-    const tl=[["bolt",gained,"XP",T("earned","kazanıldı","مكتسبة")],["target",pct,"%",T("accuracy","doğruluk","الدقة")],["flame",effStreak(),"",T("day streak","günlük seri","سلسلة")]];
-    rt.innerHTML=tl.map((x,i)=>`<div class="rtile" style="--d:${i*110}ms"><span class="rti">${YIC[x[0]]}</span><b><span class="rtn" data-to="${x[1]}">0</span>${x[2]?`<small>${x[2]}</small>`:""}</b><span class="rtl">${x[3]}</span></div>`).join("");
+    const tl=[[gained,"XP",T("earned","kazanıldı","مكتسبة")],[pct,"%",T("accuracy","doğruluk","الدقة")],[effStreak(),"",T("day streak","günlük seri","سلسلة")]];
+    rt.innerHTML=tl.map((x,i)=>`<div class="rtile" style="--d:${i*110}ms"><b><span class="rtn" data-to="${x[0]}">0</span>${x[1]?`<small>${x[1]}</small>`:""}</b><span class="rtl">${x[2]}</span></div>`).join("");
     rt.querySelectorAll(".rtn").forEach((el,i)=>{ const to=+el.dataset.to; if(RM||!to){ el.textContent=to; return; } const t0=performance.now()+i*110, D=700;
       const f=now=>{ const k=Math.min(1,Math.max(0,(now-t0)/D)); el.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
   }
@@ -3402,7 +3441,7 @@ function finish(g){
   // v7: Deneme Karnesi — soru tipi bazlı kırılım (rows[].qt üzerinden)
   const eb=$("#examBreak");
   if(g.exam){
-    const NM={mean:"🧠 "+T("Meaning","Anlam","المعنى"), recog:"🔍 "+T("Recognition","Tanıma","التعرّف"), write:"✍️ "+T("Typing","Yazma","الكتابة")};
+    const NM={mean:YI.bulb+" "+T("Meaning","Anlam","المعنى"), recog:YI.eye+" "+T("Recognition","Tanıma","التعرّف"), write:YI.pen+" "+T("Typing","Yazma","الكتابة")};
     const agg={}; g.rows.forEach(r=>{ const a=agg[r.qt]||(agg[r.qt]={ok:0,t:0}); a.t++; if(r.c) a.ok++; });
     eb.style.display="";
     eb.innerHTML='<div class="k">'+T("Mock test report","Deneme Karnesi","نتيجة الاختبار التجريبي")+'</div>'+["mean","recog","write"].map(k=>{
@@ -3469,7 +3508,7 @@ async function duelShare(){
 }
 function openDuelIntro(){
   const d=duelPending; if(!d) return;
-  $("#dlDesc").textContent=PACKS[d.pack].name+" · "+modeTitle(d.mode)+" · "+d.n+T(" words"," kelime"," كلمة");
+  $("#dlDesc").textContent=PACKS[d.pack].name+" · "+modeNice(d.mode)+" · "+d.n+T(" words"," kelime"," كلمة");
   $("#dlLead").textContent=T(`Your challenger${d.name?" "+d.name:""} scored ${d.score}% — same deck, how do you do?`,`Rakibin${d.name?" "+d.name:""} %${d.score} yaptı. Aynı deste, sen kaç yaparsın?`,`حصل خصمك${d.name?" "+d.name:""} على ${d.score}%. نفس الكلمات، كم ستحقق أنت؟`);
   $("#duelIntro").classList.add("on"); buzz([8,30,8]);
 }
@@ -4519,15 +4558,15 @@ function renderLesEx(){
   } else if(ex.t==="dialogue"){
     const d=ex.o.dialogue||{}, lines=d.lines||[];
     body.innerHTML=`<div class="lq">${T("Dialogue","Diyalog","حوار")}</div>
-      <div class="ldlg">${lines.map((l,i)=>`<div class="ldline ${l.who==='B'?'b':''}"><button class="ldplay" onclick="lesSpeakLine(${i})" aria-label="Listen">🔊</button><div><b>${esc(l.en)}</b><span dir="auto">${esc(natOf(l))}</span></div></div>`).join("")}</div>`;
+      <div class="ldlg">${lines.map((l,i)=>`<div class="ldline ${l.who==='B'?'b':''}"><button class="ldplay" onclick="lesSpeakLine(${i})" aria-label="Listen">${YI.spk}</button><div><b>${esc(l.en)}</b><span dir="auto">${esc(natOf(l))}</span></div></div>`).join("")}</div>`;
     LES.answered=true; btn.textContent=T("Continue","Devam","متابعة"); btn.disabled=false; lesHearts();
   } else if(ex.t==="speak"){
     body.innerHTML=`<div class="lq">${esc(sayPrompt())}</div>
       <div class="lspeakSent"><b dir="auto">${esc(ex.o.en)}</b><span dir="auto">${esc(ex.o.nat)}</span></div>
-      <div class="lspeaker"><button id="micBtn" onclick="speakStart()" aria-label="Speak">🎤</button>
+      <div class="lspeaker"><button id="micBtn" onclick="speakStart()" aria-label="Speak">${YI.mic}</button>
         <div class="faint" style="font-size:12px">${T("Tap the mic and say the sentence","Mikrofona bas ve cümleyi söyle","اضغط على الميكروفون وقل الجملة")}</div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-          <button class="sentbtn" onclick="speakListen()">🔊 ${T("Listen","Dinle","استمع")}</button>
+          <button class="sentbtn" onclick="speakListen()">${YI.spk} ${T("Listen","Dinle","استمع")}</button>
           <button class="sentbtn" id="recBtn" onclick="speakRecord()">🎙️ ${T("Record & listen","Kaydet & dinle","سجّل واستمع")}</button>
         </div>
         <button class="sentbtn" id="speakSkipBtn" onclick="speakSkip()">${T("Can't speak now","Şimdi konuşamıyorum","لا أستطيع التحدث الآن")}</button>
