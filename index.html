@@ -1977,6 +1977,8 @@ try{
   if(_dc && COURSE_PACKS[_dc] && (COURSE_OFFER[_dn]||[]).includes(_dc)){
     S.native=_dn; S.lang=_dn; S.course=_dc; S.goal="daily"; S.seenOnb=true;
     LS.set("native",_dn); LS.set("lang",_dn); LS.set("langUser",_dn); LS.set("course",_dc); LS.set("seenOnb",true);
+    // davet uygulandı: parametreleri adresten sil → kullanıcı sonradan kursu serbestçe değiştirebilsin
+    try{ _q.delete("c"); _q.delete("n"); const _qs=_q.toString(); history.replaceState(null,"",location.pathname+(_qs?"?"+_qs:"")+location.hash); }catch(e){}
   }
 }catch(e){}
 if(!S.native) S.native=S.lang;
