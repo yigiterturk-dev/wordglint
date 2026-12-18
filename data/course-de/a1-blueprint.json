@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "title": "Greetings & introductions",
+  "grammar": "personal pronouns + present tense of sein (ich bin, du bist, er/sie ist)",
+  "theme": "greetings",
+  "can": "greet someone, say your name and ask theirs",
+  "grammar_tr": "Kişi zamirleri ve sein fiili (ich bin, du bist, er/sie ist)"
+ },
+ {
+  "n": 2,
+  "title": "Countries & nationalities",
+  "grammar": "yes/no questions with sein; W-questions with woher, wo and wie",
+  "theme": "countries",
+  "can": "ask and answer where someone comes from",
+  "grammar_tr": "sein ile evet/hayır soruları; woher, wo ve wie soruları"
+ },
+ {
+  "n": 3,
+  "title": "Family & people",
+  "grammar": "possessive articles mein/meine, dein/deine; present tense of haben",
+  "theme": "family",
+  "can": "talk about your family and say what you have",
+  "grammar_tr": "İyelik artikelleri mein/meine, dein/deine; haben fiili"
+ },
+ {
+  "n": 4,
+  "title": "Things & articles",
+  "grammar": "definite articles der/die/das and indefinite ein/eine; noun gender",
+  "theme": "objects",
+  "can": "name everyday objects and use the right article",
+  "grammar_tr": "Belirli artikeller der/die/das, belirsiz ein/eine; isim cinsiyeti"
+ },
+ {
+  "n": 5,
+  "title": "Numbers & age",
+  "grammar": "numbers 0–100; wie alt bist du? and years with sein",
+  "theme": "numbers",
+  "can": "count, give your age and ask about someone's age",
+  "grammar_tr": "0–100 arası sayılar; wie alt bist du? ve yaş sorma"
+ },
+ {
+  "n": 6,
+  "title": "Food & drink",
+  "grammar": "accusative after haben and möchten (einen/eine/ein); negation with kein",
+  "theme": "food",
+  "can": "order food and say what you like or don't have",
+  "grammar_tr": "haben ve möchten sonrası akkusativ (einen/eine/ein); kein ile olumsuzluk"
+ },
+ {
+  "n": 7,
+  "title": "Daily routine & time",
+  "grammar": "present tense of regular verbs; separable verbs aufstehen, einkaufen, anfangen",
+  "theme": "routine",
+  "can": "describe your day and tell the time",
+  "grammar_tr": "Düzenli fiillerin şimdiki zamanı; ayrılabilen fiiller (aufstehen, einkaufen, anfangen)"
+ },
+ {
+  "n": 8,
+  "title": "City & directions",
+  "grammar": "imperative with Sie; prepositions mit, zu, in + dative",
+  "theme": "city",
+  "can": "ask for directions and understand a simple route",
+  "grammar_tr": "Sie ile emir kipi; mit, zu ve in + dativ"
+ },
+ {
+  "n": 9,
+  "title": "Shopping & prices",
+  "grammar": "modal verbs möchten and können + accusative; prices with euro",
+  "theme": "shopping",
+  "can": "buy something, ask the price and pay",
+  "grammar_tr": "möchten ve können + akkusativ; euro ile fiyat sorma"
+ },
+ {
+  "n": 10,
+  "title": "Weather & seasons",
+  "grammar": "es ist / es gibt; predicative adjectives and simple weather sentences",
+  "theme": "weather",
+  "can": "talk about the weather and the seasons",
+  "grammar_tr": "es ist / es gibt; sıfatlar ve basit hava cümleleri"
+ },
+ {
+  "n": 11,
+  "title": "Hobbies & free time",
+  "grammar": "verb in second position; gern, spielen and machen; yes/no questions",
+  "theme": "hobbies",
+  "can": "say what you like doing and ask other people",
+  "grammar_tr": "Fiil ikinci konumda; gern, spielen ve machen; evet/hayır soruları"
+ },
+ {
+  "n": 12,
+  "title": "Plans & near future",
+  "grammar": "möchten and werden + infinitive; time expressions heute, morgen, am Wochenende",
+  "theme": "plans",
+  "can": "talk about plans and make a simple appointment",
+  "grammar_tr": "möchten ve werden + mastar; heute, morgen, am Wochenende"
+ }
+]

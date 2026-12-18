@@ -1,0 +1,1994 @@
+[
+ {
+  "n": 1,
+  "level": "A1",
+  "title_en": "Greetings & Introductions",
+  "title_tr": "Selamlaşma ve Tanışma",
+  "can_en": "I can greet someone, say my name and ask for theirs.",
+  "can_tr": "Birisini selamlayabilir, adımı söyleyebilir ve onunkini sorabilirim.",
+  "note_en": "The verb 'sein' means 'to be'. With 'ich' we say 'ich bin', with 'du' we say 'du bist', and with 'er/sie' we say 'ist'. We also use 'heißen' to say a name: 'Ich heiße Anna.'",
+  "note_tr": "'Sein' fiili 'olmak' demektir. 'Ich' ile 'ich bin', 'du' ile 'du bist', 'er/sie' ile 'ist' kullanırız. Ad söylemek için 'heißen' fiilini de kullanırız: 'Ich heiße Anna.'",
+  "examples": [
+   {
+    "en": "Ich bin Leyla.",
+    "tr": "Ben Leyla'yım.",
+    "mt": "I am Leyla."
+   },
+   {
+    "en": "Du bist mein Gast.",
+    "tr": "Sen benim misafirimsin.",
+    "mt": "You are my guest."
+   },
+   {
+    "en": "Er ist neu hier.",
+    "tr": "O burada yeni.",
+    "mt": "He is new here."
+   },
+   {
+    "en": "Sie ist sehr nett.",
+    "tr": "O çok nazik.",
+    "mt": "She is very nice."
+   },
+   {
+    "en": "Ich heiße Ali.",
+    "tr": "Benim adım Ali.",
+    "mt": "My name is Ali."
+   },
+   {
+    "en": "Wir sind Studenten.",
+    "tr": "Biz öğrenciyiz.",
+    "mt": "We are students."
+   }
+  ],
+  "dialogue": {
+   "title_en": "Nice to meet you!",
+   "title_tr": "Tanıştığımıza memnun oldum!",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Hi, ich bin Emir. Und du?",
+     "tr": "Merhaba, ben Emir. Ya sen?",
+     "mt": "Hi, I am Emir. And you?"
+    },
+    {
+     "who": "B",
+     "en": "Hallo Emir! Ich bin Sofia.",
+     "tr": "Merhaba Emir! Ben Sofia.",
+     "mt": "Hello Emir! I am Sofia."
+    },
+    {
+     "who": "A",
+     "en": "Woher kommst du, Sofia?",
+     "tr": "Nerelisin Sofia?",
+     "mt": "Where are you from, Sofia?"
+    },
+    {
+     "who": "B",
+     "en": "Ich komme aus Berlin. Ich bin Deutsche.",
+     "tr": "Berlin'den geliyorum. Ben Almanım.",
+     "mt": "I come from Berlin. I am German."
+    },
+    {
+     "who": "A",
+     "en": "Gut! Wir sind jetzt Nachbarn.",
+     "tr": "Güzel! Şimdi komşuyuz.",
+     "mt": "Good! We are neighbors now."
+    },
+    {
+     "who": "B",
+     "en": "Sehr schön. Freut mich, Emir!",
+     "tr": "Çok güzel. Memnun oldum, Emir!",
+     "mt": "Very nice. Nice to meet you, Emir!"
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "grüßen",
+    "tr": "selamlamak",
+    "d": "to greet",
+    "s": "Ich grüße meine Nachbarin.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "heißen",
+    "tr": "adı ... olmak",
+    "d": "to be called",
+    "s": "Ich heiße Ayşe.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "wie",
+    "tr": "nasıl",
+    "d": "how",
+    "s": "Wie heißt du?",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "gut",
+    "tr": "iyi",
+    "d": "good",
+    "s": "Mir geht es gut.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "und",
+    "tr": "ve",
+    "d": "and",
+    "s": "Ich bin Tom und du bist Anna.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "freut mich",
+    "tr": "memnun oldum",
+    "d": "nice to meet you",
+    "s": "Freut mich, sehr nett!",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "willkommen",
+    "tr": "hoş geldin",
+    "d": "welcome",
+    "s": "Willkommen in Berlin!",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Gast",
+    "tr": "misafir",
+    "d": "guest",
+    "s": "Der Gast ist sehr nett.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Kollegin",
+    "tr": "iş arkadaşı (kadın)",
+    "d": "colleague (female)",
+    "s": "Sie ist meine neue Kollegin.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Nachbar",
+    "tr": "komşu",
+    "d": "neighbor",
+    "s": "Der Nachbar heißt Herr Klein.",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "level": "A1",
+  "title_en": "Countries & Nationalities",
+  "title_tr": "Ülkeler ve Milliyetler",
+  "can_en": "I can ask and answer where someone comes from.",
+  "can_tr": "Birinin nereden geldiğini sorabilir ve cevaplayabilirim.",
+  "note_en": "For yes/no questions, put 'sein' first: 'Bist du aus Italien?' For W-questions, put the W-word first: 'Woher kommst du?' 'Wie' asks for details, 'wo' asks for a place.",
+  "note_tr": "Evet/hayır sorularında 'sein' en başa gelir: 'Bist du aus Italien?' Soru kelimeleriyle başlarken önce W-kelimesi gelir: 'Woher kommst du?' 'Wie' ayrıntıyı, 'wo' yeri sorar.",
+  "examples": [
+   {
+    "en": "Bist du aus Frankreich?",
+    "tr": "Fransız mısın? (Fransa'dan mısın?)",
+    "mt": "Are you from France?"
+   },
+   {
+    "en": "Woher kommst du?",
+    "tr": "Nerelisin?",
+    "mt": "Where do you come from?"
+   },
+   {
+    "en": "Ich komme aus Spanien.",
+    "tr": "Ben İspanya'dan geliyorum.",
+    "mt": "I come from Spain."
+   },
+   {
+    "en": "Wo bist du jetzt?",
+    "tr": "Şimdi neredesin?",
+    "mt": "Where are you now?"
+   },
+   {
+    "en": "Wie ist deine Hauptstadt?",
+    "tr": "Başkentin nasıl?",
+    "mt": "How is your capital city?"
+   },
+   {
+    "en": "Ist sie in Italien?",
+    "tr": "İtalya'da mı?",
+    "mt": "Is it in Italy?"
+   }
+  ],
+  "dialogue": {
+   "title_en": "Where are you from?",
+   "title_tr": "Nerelisin?",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Hi Anna! Wie geht es dir?",
+     "tr": "Merhaba Anna! Nasılsın?",
+     "mt": "Hi Anna! How are you?"
+    },
+    {
+     "who": "B",
+     "en": "Danke, gut! Und wo bist du jetzt?",
+     "tr": "Teşekkürler, iyiyim! Peki şimdi neredesin?",
+     "mt": "Thanks, good! And where are you now?"
+    },
+    {
+     "who": "A",
+     "en": "Ich bin in Spanien. Bist du auch hier?",
+     "tr": "Ben İspanya'dayım. Sen de burada mısın?",
+     "mt": "I am in Spain. Are you here too?"
+    },
+    {
+     "who": "B",
+     "en": "Nein, ich bin in Frankreich. Woher kommst du?",
+     "tr": "Hayır, ben Fransa'dayım. Sen nerelisin?",
+     "mt": "No, I am in France. Where do you come from?"
+    },
+    {
+     "who": "A",
+     "en": "Ich komme aus Italien, aus Rom.",
+     "tr": "Ben İtalya'dan geliyorum, Roma'dan.",
+     "mt": "I come from Italy, from Rome."
+    },
+    {
+     "who": "B",
+     "en": "Wie ist Rom? Ist es schön?",
+     "tr": "Roma nasıl? Güzel mi?",
+     "mt": "How is Rome? Is it nice?"
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "die Nationalität",
+    "tr": "milliyet",
+    "d": "nationality",
+    "s": "Meine Nationalität ist italienisch.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "Frankreich",
+    "tr": "Fransa",
+    "d": "France",
+    "s": "Paris ist in Frankreich.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "Italien",
+    "tr": "İtalya",
+    "d": "Italy",
+    "s": "Rom liegt in Italien.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "Spanien",
+    "tr": "İspanya",
+    "d": "Spain",
+    "s": "Madrid ist in Spanien.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "Japan",
+    "tr": "Japonya",
+    "d": "Japan",
+    "s": "Tokio ist in Japan.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Europäerin",
+    "tr": "Avrupalı (kadın)",
+    "d": "European woman",
+    "s": "Maria ist Europäerin.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Hauptstadt",
+    "tr": "başkent",
+    "d": "capital city",
+    "s": "Ankara ist die Hauptstadt.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Flagge",
+    "tr": "bayrak",
+    "d": "flag",
+    "s": "Die Flagge ist rot und weiß.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Heimat",
+    "tr": "memleket",
+    "d": "home country",
+    "s": "Paris ist meine Heimat.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Tourist",
+    "tr": "turist",
+    "d": "tourist",
+    "s": "Der Tourist fotografiert die Kirche.",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "level": "A1",
+  "title_en": "Family & People",
+  "title_tr": "Aile ve İnsanlar",
+  "can_en": "I can talk about my family and say what I have.",
+  "can_tr": "Ailemden bahsedebilir ve sahip olduklarımı söyleyebilirim.",
+  "note_en": "Possessive articles show who owns something: mein (my), dein (your). Use 'mein' for der/das words and 'meine' for die words. 'Haben' means 'to have': ich habe, du hast, er/sie hat.",
+  "note_tr": "İyelik artikelleri sahipliği gösterir: mein (benim), dein (senin). der/das kelimelerle 'mein', die kelimelerle 'meine' kullanılır. 'Haben' 'sahip olmak' demektir: ich habe, du hast, er/sie hat.",
+  "examples": [
+   {
+    "en": "Das ist mein Opa.",
+    "tr": "Bu benim dedem.",
+    "mt": "This is my grandpa."
+   },
+   {
+    "en": "Meine Oma ist sehr nett.",
+    "tr": "Benimbabannem çok kibar.",
+    "mt": "My grandma is very nice."
+   },
+   {
+    "en": "Ich habe eine große Familie.",
+    "tr": "Büyük bir ailem var.",
+    "mt": "I have a big family."
+   },
+   {
+    "en": "Hast du einen Onkel?",
+    "tr": "Senden bir amcan var mı?",
+    "mt": "Do you have an uncle?"
+   },
+   {
+    "en": "Mein Mann heißt Ali.",
+    "tr": "Kocamın adı Ali.",
+    "mt": "My husband's name is Ali."
+   },
+   {
+    "en": "Wir haben ein Kind.",
+    "tr": "Bir çocuğumuz var.",
+    "mt": "We have a child."
+   }
+  ],
+  "dialogue": {
+   "title_en": "In the café",
+   "title_tr": "Kafede",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Lena, hast du Geschwister?",
+     "tr": "Lena, kardeşlerin var mı?",
+     "mt": "Lena, do you have siblings?"
+    },
+    {
+     "who": "B",
+     "en": "Ja, ich habe eine Schwester und einen Bruder.",
+     "tr": "Evet, bir kız kardeşim ve bir erkek kardeşim var.",
+     "mt": "Yes, I have a sister and a brother."
+    },
+    {
+     "who": "A",
+     "en": "Wie alt ist deine Schwester?",
+     "tr": "Kız kardeşin kaç yaşında?",
+     "mt": "How old is your sister?"
+    },
+    {
+     "who": "B",
+     "en": "Sie ist zehn. Und deine Familie?",
+     "tr": "O on yaşında. Senin ailene gelince?",
+     "mt": "She is ten. And your family?"
+    },
+    {
+     "who": "A",
+     "en": "Meine Eltern wohnen in Berlin. Mein Onkel auch.",
+     "tr": "Ailem Berlin'de yaşıyor. Amcam da orada.",
+     "mt": "My parents live in Berlin. My uncle too."
+    },
+    {
+     "who": "B",
+     "en": "Das ist schön. Meine Oma wohnt hier.",
+     "tr": "Güzel. Benimbabannem burada yaşıyor.",
+     "mt": "That's nice. My grandma lives here."
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "der Opa",
+    "tr": "dede",
+    "d": "grandpa",
+    "s": "Mein Opa ist 80 Jahre alt.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Oma",
+    "tr": "babaanne",
+    "d": "grandma",
+    "s": "Meine Oma kocht gern Suppe.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Onkel",
+    "tr": "amca",
+    "d": "uncle",
+    "s": "Mein Onkel wohnt in Izmir.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Tante",
+    "tr": "teyze",
+    "d": "aunt",
+    "s": "Meine Tante hat ein Auto.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Eltern",
+    "tr": "anne-baba",
+    "d": "parents",
+    "s": "Meine Eltern sind sehr nett.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Sohn",
+    "tr": "oğul",
+    "d": "son",
+    "s": "Mein Sohn ist fünf Jahre alt.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Tochter",
+    "tr": "kız evlat",
+    "d": "daughter",
+    "s": "Meine Tochter heißt Aylin.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "das Kind",
+    "tr": "çocuk",
+    "d": "child",
+    "s": "Das Kind spielt im Garten.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Mann",
+    "tr": "adam; koca",
+    "d": "man; husband",
+    "s": "Mein Mann arbeitet in Berlin.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Frau",
+    "tr": "kadın; karı",
+    "d": "woman; wife",
+    "s": "Meine Frau ist Lehrerin.",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "level": "A1",
+  "title_en": "Things & Articles",
+  "title_tr": "Eşyalar ve Artikeller",
+  "can_en": "I can name everyday objects and use the right article.",
+  "can_tr": "Günlük eşyaları söyleyebilir ve doğru artikelı kullanabilirim.",
+  "note_en": "Every German noun has a gender: der (masculine), die (feminine), das (neuter). For one unknown object we use ein, for feminine nouns eine. Learn each noun together with its article.",
+  "note_tr": "Her Almanca ismin bir cinsi vardır: der (eril), die (dişil), das (nötr). Bilinmeyen tek bir nesne için ein, dişil isimler için eine kullanılır. Her ismi artikeliyle birlikte öğrenin.",
+  "examples": [
+   {
+    "en": "Das ist ein Buch.",
+    "tr": "Bu bir kitaptır.",
+    "mt": "This is a book."
+   },
+   {
+    "en": "Das ist eine Lampe.",
+    "tr": "Bu bir lambadır.",
+    "mt": "This is a lamp."
+   },
+   {
+    "en": "Der Tisch ist neu.",
+    "tr": "Masa yeni.",
+    "mt": "The table is new."
+   },
+   {
+    "en": "Die Uhr ist hier.",
+    "tr": "Saat burada.",
+    "mt": "The clock is here."
+   },
+   {
+    "en": "Ist das ein Stuhl?",
+    "tr": "Bu bir sandalye mi?",
+    "mt": "Is this a chair?"
+   },
+   {
+    "en": "Mein Handy ist klein.",
+    "tr": "Telefonum küçük.",
+    "mt": "My phone is small."
+   }
+  ],
+  "dialogue": {
+   "title_en": "What is this?",
+   "title_tr": "Bu nedir?",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Was ist das?",
+     "tr": "Bu nedir?",
+     "mt": "What is this?"
+    },
+    {
+     "who": "B",
+     "en": "Das ist ein Buch.",
+     "tr": "Bu bir kitap.",
+     "mt": "This is a book."
+    },
+    {
+     "who": "A",
+     "en": "Und das?",
+     "tr": "Ya bu?",
+     "mt": "And this?"
+    },
+    {
+     "who": "B",
+     "en": "Das ist eine Lampe.",
+     "tr": "Bu bir lamba.",
+     "mt": "This is a lamp."
+    },
+    {
+     "who": "A",
+     "en": "Ist der Tisch neu?",
+     "tr": "Masa yeni mi?",
+     "mt": "Is the table new?"
+    },
+    {
+     "who": "B",
+     "en": "Ja, der Tisch ist neu.",
+     "tr": "Evet, masa yeni.",
+     "mt": "Yes, the table is new."
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "das Buch",
+    "tr": "kitap",
+    "d": "book",
+    "s": "Das Buch ist gut.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Tisch",
+    "tr": "masa",
+    "d": "table",
+    "s": "Der Tisch ist groß.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Stuhl",
+    "tr": "sandalye",
+    "d": "chair",
+    "s": "Das ist ein Stuhl.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Lampe",
+    "tr": "lamba",
+    "d": "lamp",
+    "s": "Die Lampe ist gelb.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "das Handy",
+    "tr": "cep telefonu",
+    "d": "mobile phone",
+    "s": "Mein Handy ist neu.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Uhr",
+    "tr": "saat",
+    "d": "clock, watch",
+    "s": "Die Uhr ist alt.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Schlüssel",
+    "tr": "anahtar",
+    "d": "key",
+    "s": "Der Schlüssel ist hier.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "das Fenster",
+    "tr": "pencere",
+    "d": "window",
+    "s": "Das Fenster ist offen.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Tür",
+    "tr": "kapı",
+    "d": "door",
+    "s": "Die Tür ist geschlossen.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Rucksack",
+    "tr": "sırt çantası",
+    "d": "backpack",
+    "s": "Der Rucksack ist groß.",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "level": "A1",
+  "title_en": "Numbers & Age",
+  "title_tr": "Sayılar ve Yaş",
+  "can_en": "I can count from 0 to 100 and talk about my age.",
+  "can_tr": "0'dan 100'e kadar sayabilir ve yaşım hakkında konuşabilirim.",
+  "note_en": "German numbers from 1 to 12 have special names. From 13 to 99 you say the small number first, then 'und': dreiundzwanzig (23). To ask about age, say: 'Wie alt bist du?' The answer uses 'sein': 'Ich bin 25 Jahre alt.'",
+  "note_tr": "Almanca 1'den 12'ye kadar sayıların özel adları var. 13'ten 99'a kadar önce küçük sayı, sonra 'und' gelir: dreiundzwanzig (23). Yaş sormak için 'Wie alt bist du?' denir. Cevap 'sein' fiiliyle olur: 'Ich bin 25 Jahre alt.'",
+  "examples": [
+   {
+    "en": "Eins, zwei, drei – ich zähle.",
+    "tr": "Bir, iki, üç – sayıyorum.",
+    "mt": "One, two, three – I'm counting."
+   },
+   {
+    "en": "Wie alt bist du?",
+    "tr": "Kaç yaşındasın?",
+    "mt": "How old are you?"
+   },
+   {
+    "en": "Ich bin zwanzig Jahre alt.",
+    "tr": "Ben yirmi yaşındayım.",
+    "mt": "I am twenty years old."
+   },
+   {
+    "en": "Meine Schwester ist dreizehn.",
+    "tr": "Kardeşim on üç yaşında.",
+    "mt": "My sister is thirteen."
+   },
+   {
+    "en": "Wir sind zusammen zweiundsiebzig.",
+    "tr": "Birlikte yetmiş iki yaşındayız.",
+    "mt": "Together we are seventy-two."
+   },
+   {
+    "en": "Das Alter ist nur eine Zahl.",
+    "tr": "Yaş sadece bir sayıdır.",
+    "mt": "Age is only a number."
+   }
+  ],
+  "dialogue": {
+   "title_en": "How old are you?",
+   "title_tr": "Kaç yaşındasın?",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Hallo! Wie alt bist du?",
+     "tr": "Merhaba! Kaç yaşındasın?",
+     "mt": "Hello! How old are you?"
+    },
+    {
+     "who": "B",
+     "en": "Ich bin neunzehn Jahre alt. Und du?",
+     "tr": "Ben on dokuz yaşındayım. Sen?",
+     "mt": "I am nineteen years old. And you?"
+    },
+    {
+     "who": "A",
+     "en": "Ich bin zweiundzwanzig.",
+     "tr": "Ben yirmi iki yaşındayım.",
+     "mt": "I am twenty-two."
+    },
+    {
+     "who": "B",
+     "en": "Wie alt ist deine Familie?",
+     "tr": "Ailen kaç yaşında?",
+     "mt": "How old is your family?"
+    },
+    {
+     "who": "A",
+     "en": "Mein Bruder ist vierzig. Meine Mutter ist sechzig.",
+     "tr": "Erkek kardeşim kırk. Annemaltmış.",
+     "mt": "My brother is forty. My mother is sixty."
+    },
+    {
+     "who": "B",
+     "en": "Wow, eine große Zahl!",
+     "tr": "Vay, büyük bir sayı!",
+     "mt": "Wow, a big number!"
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "die Zahl",
+    "tr": "sayı",
+    "d": "number",
+    "s": "Zwölf ist meine Zahl.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Eins",
+    "tr": "bir (sayı adı)",
+    "d": "the number one",
+    "s": "Die Eins ist klein.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "das Alter",
+    "tr": "yaş",
+    "d": "age",
+    "s": "Mein Alter ist dreißig.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "zahlen",
+    "tr": "saymak",
+    "d": "to count",
+    "s": "Wir zahlen bis hundert.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Schwester",
+    "tr": "kız kardeş",
+    "d": "sister",
+    "s": "Meine Schwester ist acht.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Bruder",
+    "tr": "erkek kardeş",
+    "d": "brother",
+    "s": "Mein Bruder ist sechzehn.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Mutter",
+    "tr": "anne",
+    "d": "mother",
+    "s": "Meine Mutter ist fünfzig.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Vater",
+    "tr": "baba",
+    "d": "father",
+    "s": "Mein Vater ist sechzig.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "das Jahr",
+    "tr": "yıl",
+    "d": "year",
+    "s": "Ein Jahr hat zwölf Monate.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "groß",
+    "tr": "büyük",
+    "d": "big",
+    "s": "Hundert ist eine große Zahl.",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "level": "A1",
+  "title_en": "Food & Drink",
+  "title_tr": "Yiyecek ve İçecek",
+  "can_en": "I can order food and say what I like or don't have.",
+  "can_tr": "Yemek sipariş edebilir, ne sevdiğimi ve ne olmadığını söyleyebilirim.",
+  "note_en": "After 'haben' and 'möchten' we use the accusative. For masculine nouns: einen, for feminine: eine, for neuter: ein. We say 'kein' for 'not a' or 'no'.",
+  "note_tr": "'Haben' ve 'möchten' fiillerinden sonra akkusatif kullanılır. Eril isimlerde 'einen', dişil isimlerde 'eine', nötr isimlerde 'ein' olur. 'Kein' kelimesi 'yok' veya 'bir ... değil' anlamına gelir.",
+  "examples": [
+   {
+    "en": "Ich möchte einen Kaffee.",
+    "tr": "Bir kahve istiyorum.",
+    "mt": "I would like a coffee."
+   },
+   {
+    "en": "Er hat einen Apfel.",
+    "tr": "Onun bir elması var.",
+    "mt": "He has an apple."
+   },
+   {
+    "en": "Ich möchte eine Suppe.",
+    "tr": "Bir çorba istiyorum.",
+    "mt": "I would like a soup."
+   },
+   {
+    "en": "Sie hat eine Banane.",
+    "tr": "Onun bir muzi var.",
+    "mt": "She has a banana."
+   },
+   {
+    "en": "Wir möchten ein Brot.",
+    "tr": "Bir ekmek istiyoruz.",
+    "mt": "We would like a bread."
+   },
+   {
+    "en": "Ich habe keinen Käse.",
+    "tr": "Peynirim yok.",
+    "mt": "I have no cheese."
+   }
+  ],
+  "dialogue": {
+   "title_en": "At the Café",
+   "title_tr": "Kafede",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Guten Tag! Was möchten Sie?",
+     "tr": "Günaydın/İyi günler! Ne istersiniz?",
+     "mt": "Hello! What would you like?"
+    },
+    {
+     "who": "B",
+     "en": "Ich möchte einen Kaffee, bitte.",
+     "tr": "Bir kahve istiyorum, lütfen.",
+     "mt": "I would like a coffee, please."
+    },
+    {
+     "who": "A",
+     "en": "Möchten Sie auch ein Brot?",
+     "tr": "Bir ekmek de ister misiniz?",
+     "mt": "Would you also like a bread?"
+    },
+    {
+     "who": "B",
+     "en": "Ja, gerne. Haben Sie Käse?",
+     "tr": "Evet, memnuniyetle. Peyniriniz var mı?",
+     "mt": "Yes, gladly. Do you have cheese?"
+    },
+    {
+     "who": "A",
+     "en": "Nein, wir haben keinen Käse.",
+     "tr": "Hayır, peynirimiz yok.",
+     "mt": "No, we have no cheese."
+    },
+    {
+     "who": "B",
+     "en": "Okay, dann nur einen Kaffee und ein Brot.",
+     "tr": "Tamam, o zaman sadece bir kahve ve bir ekmek.",
+     "mt": "Okay, then just a coffee and a bread."
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "der Kaffee",
+    "tr": "kahve",
+    "d": "coffee",
+    "s": "Ich trinke einen Kaffee.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "das Brot",
+    "tr": "ekmek",
+    "d": "bread",
+    "s": "Ich möchte ein Brot.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Apfel",
+    "tr": "elma",
+    "d": "apple",
+    "s": "Der Apfel ist groß.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Banane",
+    "tr": "muz",
+    "d": "banana",
+    "s": "Ich mag eine Banane.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Käse",
+    "tr": "peynir",
+    "d": "cheese",
+    "s": "Ich habe keinen Käse.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Suppe",
+    "tr": "çorba",
+    "d": "soup",
+    "s": "Die Suppe ist warm.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "das Wasser",
+    "tr": "su",
+    "d": "water",
+    "s": "Ich möchte ein Wasser.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Tee",
+    "tr": "çay",
+    "d": "tea",
+    "s": "Möchtest du einen Tee?",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "das Fleisch",
+    "tr": "et",
+    "d": "meat",
+    "s": "Ich esse kein Fleisch.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "essen",
+    "tr": "yemek (yemek yemek)",
+    "d": "to eat",
+    "s": "Wir essen eine Suppe.",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "level": "A1",
+  "title_en": "Daily routine & time",
+  "title_tr": "Günlük rutin ve saat",
+  "can_en": "I can describe my day and tell the time.",
+  "can_tr": "Günümü anlatabilir ve saati söyleyebilirim.",
+  "note_en": "Regular verbs in the present tense: ich lerne, du lernst, er lernt. Separable verbs split: Ich stehe um 7 Uhr auf. The prefix goes to the end of the sentence.",
+  "note_tr": "Düzenli fiiller çekimlenir: ich lerne, du lernst, er lernt. Ayrılabilir fiiller bölünür: Ich stehe um 7 Uhr auf. Ek cümlenin sonuna gider.",
+  "examples": [
+   {
+    "en": "Ich stehe um 7 Uhr auf.",
+    "tr": "Saat 7'de kalkarım.",
+    "mt": "I get up at 7 o'clock."
+   },
+   {
+    "en": "Ich frühstücke um halb acht.",
+    "tr": "Yedibuçukta kahvaltı yaparım.",
+    "mt": "I have breakfast at half past seven."
+   },
+   {
+    "en": "Der Unterricht fängt um 9 Uhr an.",
+    "tr": "Ders saat 9'da başlar.",
+    "mt": "The class starts at 9 o'clock."
+   },
+   {
+    "en": "Ich lerne am Nachmittag Deutsch.",
+    "tr": "Öğleden sonra Almanca öğrenirim.",
+    "mt": "I learn German in the afternoon."
+   },
+   {
+    "en": "Abends sehe ich oft fern.",
+    "tr": "Akşamları sık sık televizyon izlerim.",
+    "mt": "In the evening I often watch TV."
+   },
+   {
+    "en": "Am Samstag gehe ich einkaufen.",
+    "tr": "Cumartesi günü alışverişe giderim.",
+    "mt": "On Saturday I go shopping."
+   }
+  ],
+  "dialogue": {
+   "title_en": "Your day",
+   "title_tr": "Senin günün",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Wann stehst du auf?",
+     "tr": "Ne zaman kalkarsın?",
+     "mt": "When do you get up?"
+    },
+    {
+     "who": "B",
+     "en": "Ich stehe um 7 Uhr auf. Und du?",
+     "tr": "Saat 7'de kalkarım. Ya sen?",
+     "mt": "I get up at 7 o'clock. And you?"
+    },
+    {
+     "who": "A",
+     "en": "Um halb sieben. Du bist früh dran!",
+     "tr": "Yedibuçukta. Sen erken kalkıyorsun!",
+     "mt": "At half past six. You're up early!"
+    },
+    {
+     "who": "B",
+     "en": "Ja, der Unterricht fängt um 8 Uhr an.",
+     "tr": "Evet, ders saat 8'de başlar.",
+     "mt": "Yes, the class starts at 8 o'clock."
+    },
+    {
+     "who": "A",
+     "en": "Wann lernst du dann?",
+     "tr": "O zaman ne zaman ders çalışıyorsun?",
+     "mt": "When do you study then?"
+    },
+    {
+     "who": "B",
+     "en": "Abends. Danach sehe ich fern.",
+     "tr": "Akşamları. Sonra televizyon izlerim.",
+     "mt": "In the evening. After that I watch TV."
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "aufstehen",
+    "tr": "kalkmak",
+    "d": "to get up",
+    "s": "Ich stehe jeden Morgen um 7 Uhr auf.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "einkaufen",
+    "tr": "alışveriş yapmak",
+    "d": "to shop",
+    "s": "Wir kaufen am Samstag ein.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "anfangen",
+    "tr": "başlamak",
+    "d": "to start",
+    "s": "Die Arbeit fängt um 8 Uhr an.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "frühstücken",
+    "tr": "kahvaltı yapmak",
+    "d": "to have breakfast",
+    "s": "Ich frühstücke um halb acht.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "früh",
+    "tr": "erken",
+    "d": "early",
+    "s": "Ich bin morgens immer früh wach.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "spät",
+    "tr": "geç",
+    "d": "late",
+    "s": "Er kommt heute spät nach Hause.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Morgen",
+    "tr": "sabah",
+    "d": "morning",
+    "s": "Am Morgen trinke ich Tee.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Arbeit",
+    "tr": "iş",
+    "d": "work",
+    "s": "Meine Arbeit beginnt um neun.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "immer",
+    "tr": "her zaman",
+    "d": "always",
+    "s": "Sie steht immer um 6 Uhr auf.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "dann",
+    "tr": "sonra, o zaman",
+    "d": "then",
+    "s": "Ich frühstücke, dann gehe ich zur Arbeit.",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "level": "A1",
+  "title_en": "City & Directions",
+  "title_tr": "Şehir ve Yol Tarifi",
+  "can_en": "I can ask for directions and understand a simple route.",
+  "can_tr": "Yol tarifi sorabilir ve basit bir rotayı anlayabilirim.",
+  "note_en": "Use 'Sie' + verb at the end for a polite imperative: 'Gehen Sie geradeaus.' With 'zu' + dative, the article often changes: 'zu der Bahnhof' becomes 'zum Bahnhof', 'zu der Schule' becomes 'zur Schule'. Use 'in' + dative for being inside a place: 'in der Stadt'.",
+  "note_tr": "Kibar emir için 'Sie' kullanın ve fiili cümlenin sonuna koyun: 'Gehen Sie geradeaus.' 'zu' edatı dativ ile 'zum' (der/das için) veya 'zur' (die için) olur. İçinde olmak için 'in' + dativ kullanılır: 'in der Stadt'.",
+  "examples": [
+   {
+    "en": "Gehen Sie geradeaus!",
+    "tr": "Düz yürüyün!",
+    "mt": "Go straight ahead!"
+   },
+   {
+    "en": "Fahren Sie mit dem Bus!",
+    "tr": "Otobüsle gidin!",
+    "mt": "Go by bus!"
+   },
+   {
+    "en": "Gehen Sie zum Bahnhof!",
+    "tr": "Gar'a gidin!",
+    "mt": "Go to the train station!"
+   },
+   {
+    "en": "Gehen Sie zur Post!",
+    "tr": "Postaneye gidin!",
+    "mt": "Go to the post office!"
+   },
+   {
+    "en": "Biegen Sie links ab!",
+    "tr": "Sola dönün!",
+    "mt": "Turn left!"
+   },
+   {
+    "en": "Der Park ist in der Stadt.",
+    "tr": "Park şehrin içindedir.",
+    "mt": "The park is in the city."
+   }
+  ],
+  "dialogue": {
+   "title_en": "Where is the train station?",
+   "title_tr": "Gar nerede?",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Entschuldigung, wo ist der Bahnhof?",
+     "tr": "Affedersiniz, gar nerede?",
+     "mt": "Excuse me, where is the train station?"
+    },
+    {
+     "who": "B",
+     "en": "Gehen Sie geradeaus.",
+     "tr": "Düz yürüyün.",
+     "mt": "Go straight ahead."
+    },
+    {
+     "who": "A",
+     "en": "Mit dem Auto oder zu Fuß?",
+     "tr": "Arabayla mı yoksa yürüyerek mi?",
+     "mt": "By car or on foot?"
+    },
+    {
+     "who": "B",
+     "en": "Zu Fuß, bitte. Fahren Sie nicht mit dem Bus!",
+     "tr": "Yürüyerek, lütfen. Otobüsle gitmeyin!",
+     "mt": "On foot, please. Don't go by bus!"
+    },
+    {
+     "who": "A",
+     "en": "Danke schön. Ist es weit?",
+     "tr": "Çok teşekkürler. Uzak mı?",
+     "mt": "Thank you very much. Is it far?"
+    },
+    {
+     "who": "B",
+     "en": "Nein, fünf Minuten. Gehen Sie dann rechts!",
+     "tr": "Hayır, beş dakika. Sonra sağa dönün!",
+     "mt": "No, five minutes. Then turn right!"
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "der Bahnhof",
+    "tr": "gar",
+    "d": "train station",
+    "s": "Der Bahnhof ist groß.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Straße",
+    "tr": "sokak",
+    "d": "street",
+    "s": "Die Straße ist lang.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "rechts",
+    "tr": "sağda",
+    "d": "right",
+    "s": "Die Bank ist rechts.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "links",
+    "tr": "solda",
+    "d": "left",
+    "s": "Die Schule ist links.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "geradeaus",
+    "tr": "düz ileri",
+    "d": "straight ahead",
+    "s": "Gehen Sie geradeaus zur Ampel.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "fahren",
+    "tr": "sürmek, gitmek",
+    "d": "to drive, to go",
+    "s": "Fahren Sie mit dem Bus!",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "zu Fuß",
+    "tr": "yürüyerek",
+    "d": "on foot",
+    "s": "Ich gehe zu Fuß zur Arbeit.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Park",
+    "tr": "park",
+    "d": "park",
+    "s": "Der Park ist groß.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Ampel",
+    "tr": "trafik ışığı",
+    "d": "traffic light",
+    "s": "An der Ampel gehen Sie rechts.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "weit",
+    "tr": "uzak",
+    "d": "far",
+    "s": "Ist der Bahnhof weit?",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "level": "A1",
+  "title_en": "Shopping & Prices",
+  "title_tr": "Alışveriş ve Fiyatlar",
+  "can_en": "I can buy something, ask the price and pay.",
+  "can_tr": "Bir şey satın alabilir, fiyatını sorabilir ve ödeyebilirim.",
+  "note_en": "\"möchten\" means \"would like\". It works like a modal verb: ich möchte, du möchtest, er/sie möchte. \"können\" means \"can\": ich kann, du kannst. The thing you buy is in the accusative: \"Ich möchte den Apfel.\"",
+  "note_tr": "\"möchten\" \"istemek\" anlamındadır: ich möchte, du möchtest. \"können\" \"-ebilmek\" demektir: ich kann, du kannst. Satın alınan şey akuzatif olur: \"Ich möchte den Apfel.\"",
+  "examples": [
+   {
+    "en": "Ich möchte einen Apfel.",
+    "tr": "Bir elma istiyorum.",
+    "mt": "I would like an apple."
+   },
+   {
+    "en": "Was kostet das?",
+    "tr": "Bu ne kadar?",
+    "mt": "How much is that?"
+   },
+   {
+    "en": "Das kostet drei Euro.",
+    "tr": "Bu üç euro.",
+    "mt": "That costs three euros."
+   },
+   {
+    "en": "Kannst du zahlen?",
+    "tr": "Ödeyebilir misin?",
+    "mt": "Can you pay?"
+   },
+   {
+    "en": "Ich kann nur zehn Euro geben.",
+    "tr": "Sadece on euro verebilirim.",
+    "mt": "I can only give ten euros."
+   },
+   {
+    "en": "Möchtest du auch Wasser?",
+    "tr": "Sen de su ister misin?",
+    "mt": "Would you also like water?"
+   }
+  ],
+  "dialogue": {
+   "title_en": "At the market",
+   "title_tr": "Pazarda",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Guten Tag! Was möchten Sie?",
+     "tr": "Günaydın! Ne istersiniz?",
+     "mt": "Hello! What would you like?"
+    },
+    {
+     "who": "B",
+     "en": "Ich möchte zwei Äpfel.",
+     "tr": "İki elma istiyorum.",
+     "mt": "I would like two apples."
+    },
+    {
+     "who": "A",
+     "en": "Hier, bitte. Sonst etwas?",
+     "tr": "Buyurun. Başka bir şey?",
+     "mt": "Here you go. Anything else?"
+    },
+    {
+     "who": "B",
+     "en": "Ja, auch das Brot, bitte.",
+     "tr": "Evet, bir de ekmek lütfen.",
+     "mt": "Yes, also the bread, please."
+    },
+    {
+     "who": "B",
+     "en": "Was kostet das zusammen?",
+     "tr": "Toplam ne kadar?",
+     "mt": "How much is that together?"
+    },
+    {
+     "who": "A",
+     "en": "Fünf Euro, bitte.",
+     "tr": "Beş euro, lütfen.",
+     "mt": "Five euros, please."
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "kaufen",
+    "tr": "satın almak",
+    "d": "to buy",
+    "s": "Ich kaufe einen Apfel.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "kosten",
+    "tr": "fiyatı olmak",
+    "d": "to cost",
+    "s": "Was kostet der Käse?",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Euro",
+    "tr": "euro",
+    "d": "euro",
+    "s": "Das kostet zwei Euro.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Preis",
+    "tr": "fiyat",
+    "d": "price",
+    "s": "Der Preis ist gut.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Laden",
+    "tr": "dükkân",
+    "d": "shop",
+    "s": "Der Laden ist klein.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Markt",
+    "tr": "pazar",
+    "d": "market",
+    "s": "Der Markt ist heute offen.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Milch",
+    "tr": "süt",
+    "d": "milk",
+    "s": "Ich möchte die Milch.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "das Geld",
+    "tr": "para",
+    "d": "money",
+    "s": "Ich habe kein Geld.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "billig",
+    "tr": "ucuz",
+    "d": "cheap",
+    "s": "Die Banane ist billig.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "teuer",
+    "tr": "pahalı",
+    "d": "expensive",
+    "s": "Der Käse ist teuer.",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "level": "A1",
+  "title_en": "Weather & Seasons",
+  "title_tr": "Hava ve Mevsimler",
+  "can_en": "I can talk about the weather and the seasons.",
+  "can_tr": "Hava durumu ve mevsimler hakkında konuşabilirim.",
+  "note_en": "Weather sentences start with \"es\": Es ist kalt. Es regnet. Use \"es gibt\" to say something exists: Es gibt viel Schnee im Winter. Adjectives come after \"ist\": warm, kalt, schön.",
+  "note_tr": "Hava cümleleri \"es\" ile başlar: Es ist kalt. Es regnet. Bir şeyin var olduğunu söylemek için \"es gibt\" kullanılır: Es gibt viel Schnee im Winter. Sıfatlar \"ist\"den sonra gelir: warm, kalt, schön.",
+  "examples": [
+   {
+    "en": "Es ist kalt.",
+    "tr": "Hava soğuk.",
+    "mt": "It is cold."
+   },
+   {
+    "en": "Es ist warm im Sommer.",
+    "tr": "Yazın hava sıcaktır.",
+    "mt": "It is warm in the summer."
+   },
+   {
+    "en": "Es regnet heute.",
+    "tr": "Bugün yağmur yağıyor.",
+    "mt": "It is raining today."
+   },
+   {
+    "en": "Es schneit im Winter.",
+    "tr": "Kışın kar yağar.",
+    "mt": "It snows in the winter."
+   },
+   {
+    "en": "Es gibt viel Sonne im Sommer.",
+    "tr": "Yazın çok güneş vardır.",
+    "mt": "There is a lot of sun in the summer."
+   },
+   {
+    "en": "Der Winter ist kalt und der Sommer ist schön.",
+    "tr": "Kış soğuktur ve yaz güzeldir.",
+    "mt": "The winter is cold and the summer is nice."
+   }
+  ],
+  "dialogue": {
+   "title_en": "How is the weather?",
+   "title_tr": "Hava nasıl?",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Wie ist das Wetter heute?",
+     "tr": "Bugün hava nasıl?",
+     "mt": "How is the weather today?"
+    },
+    {
+     "who": "B",
+     "en": "Es ist sonnig und warm.",
+     "tr": "Hava güneşli ve sıcak.",
+     "mt": "It is sunny and warm."
+    },
+    {
+     "who": "A",
+     "en": "Schön! Gehen wir in den Park?",
+     "tr": "Güzel! Pargiye gidelim mi?",
+     "mt": "Nice! Shall we go to the park?"
+    },
+    {
+     "who": "B",
+     "en": "Ja, gern. Es regnet nicht.",
+     "tr": "Evet, memnuniyetle. Yağmur yağmıyor.",
+     "mt": "Yes, gladly. It is not raining."
+    },
+    {
+     "who": "A",
+     "en": "Welche Jahreszeit magst du?",
+     "tr": "Hangi mevsimi seversin?",
+     "mt": "Which season do you like?"
+    },
+    {
+     "who": "B",
+     "en": "Den Sommer. Es ist dann nicht kalt.",
+     "tr": "Yazı. O zaman hava soğuk değil.",
+     "mt": "The summer. It is not cold then."
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "das Wetter",
+    "tr": "hava durumu",
+    "d": "weather",
+    "s": "Das Wetter ist schön heute.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Sommer",
+    "tr": "yaz",
+    "d": "summer",
+    "s": "Im Sommer ist es warm.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Winter",
+    "tr": "kış",
+    "d": "winter",
+    "s": "Im Winter ist es kalt.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Frühling",
+    "tr": "ilkbahar",
+    "d": "spring",
+    "s": "Der Frühling ist beautiful.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Herbst",
+    "tr": "sonbahar",
+    "d": "autumn",
+    "s": "Im Herbst regnet es oft.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Jahreszeit",
+    "tr": "mevsim",
+    "d": "season",
+    "s": "Welche Jahreszeit magst du?",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Sonne",
+    "tr": "güneş",
+    "d": "sun",
+    "s": "Die Sonne ist stark heute.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Regen",
+    "tr": "yağmur",
+    "d": "rain",
+    "s": "Der Regen ist kalt.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Schnee",
+    "tr": "kar",
+    "d": "snow",
+    "s": "Es gibt viel Schnee im Winter.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Wind",
+    "tr": "rüzgâr",
+    "d": "wind",
+    "s": "Der Wind ist stark.",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "level": "A1",
+  "title_en": "Hobbies & Free Time",
+  "title_tr": "Hobiler ve Boş Zaman",
+  "can_en": "I can say what I like doing and ask other people about their hobbies.",
+  "can_tr": "Ne yapmaktan hoşlandığımı söyleyebilir ve başkalarına sorabilirim.",
+  "note_en": "In German sentences, the verb is always in second position. In yes/no questions, the verb comes first. Use 'gern' after a verb to say you like doing something: 'Ich spiele gern.'",
+  "note_tr": "Almanca cümlelerde fiil her zaman ikinci sıradadır. Evet/hayır sorularında fiil başa gelir. Bir şeyi sevdiğinizi söylemek için fiilden sonra 'gern' kullanılır: 'Ich spiele gern.'",
+  "examples": [
+   {
+    "en": "Ich spiele gern Fußball.",
+    "tr": "Ben futbol oynamayı severim.",
+    "mt": "I like playing football."
+   },
+   {
+    "en": "Ich schwimme gern im Sommer.",
+    "tr": "Yazın yüzmeyi severim.",
+    "mt": "I like swimming in summer."
+   },
+   {
+    "en": "Er liest gern Bücher.",
+    "tr": "O kitap okumayı sever.",
+    "mt": "He likes reading books."
+   },
+   {
+    "en": "Was machst du am Samstag?",
+    "tr": "Cumartesi günü ne yapıyorsun?",
+    "mt": "What do you do on Saturday?"
+   },
+   {
+    "en": "Spielst du gern Karten?",
+    "tr": "İskambil oynamayı sever misin?",
+    "mt": "Do you like playing cards?"
+   },
+   {
+    "en": "Wir machen Musik am Abend.",
+    "tr": "Akşam müzik yapıyoruz.",
+    "mt": "We make music in the evening."
+   }
+  ],
+  "dialogue": {
+   "title_en": "What do you do in your free time?",
+   "title_tr": "Boş zamanında ne yapıyorsun?",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Was machst du gern in deiner Freizeit?",
+     "tr": "Boş zamanında ne yapmayı seversin?",
+     "mt": "What do you like doing in your free time?"
+    },
+    {
+     "who": "B",
+     "en": "Ich spiele gern Fußball. Und du?",
+     "tr": "Ben futbol oynamayı severim. Sen?",
+     "mt": "I like playing football. And you?"
+    },
+    {
+     "who": "A",
+     "en": "Ich singe gern. Singst du auch?",
+     "tr": "Ben şarkı söylemeyi severim. Sen de söyler misin?",
+     "mt": "I like singing. Do you sing too?"
+    },
+    {
+     "who": "B",
+     "en": "Nein, aber ich tanze sehr gern.",
+     "tr": "Hayır, ama ben çok dans etmeyi severim.",
+     "mt": "No, but I like dancing a lot."
+    },
+    {
+     "who": "A",
+     "en": "Tanzst du am Sonntag? Wir tanzen im Park.",
+     "tr": "Pazar günü dans eder misin? Biz parkta dans ediyoruz.",
+     "mt": "Do you dance on Sunday? We dance in the park."
+    },
+    {
+     "who": "B",
+     "en": "Ja, super! Ich komme am Sonntag.",
+     "tr": "Evet, harika! Pazar günü gelirim.",
+     "mt": "Yes, great! I'll come on Sunday."
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "das Hobby",
+    "tr": "hobi",
+    "d": "hobby",
+    "s": "Mein Hobby ist Fußball.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "spielen",
+    "tr": "oynamak",
+    "d": "to play",
+    "s": "Ich spiele gern Tennis.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "machen",
+    "tr": "yapmak",
+    "d": "to do, to make",
+    "s": "Was machst du heute?",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "gern",
+    "tr": "severek, hoşlanarak",
+    "d": "gladly, with pleasure",
+    "s": "Sie kocht gern.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "schwimmen",
+    "tr": "yüzmek",
+    "d": "to swim",
+    "s": "Wir schwimmen im See.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "tanzen",
+    "tr": "dans etmek",
+    "d": "to dance",
+    "s": "Er tanzt sehr gut.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "singen",
+    "tr": "şarkı söylemek",
+    "d": "to sing",
+    "s": "Sie singt gern.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "lesen",
+    "tr": "okumak",
+    "d": "to read",
+    "s": "Ich lese ein Buch am Abend.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "kochen",
+    "tr": "pişirmek",
+    "d": "to cook",
+    "s": "Meine Mutter kocht Suppe.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "die Freizeit",
+    "tr": "boş zaman",
+    "d": "free time",
+    "s": "In meiner Freizeit spiele ich Karten.",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "level": "A1",
+  "title_en": "Plans & Near Future",
+  "title_tr": "Planlar ve Yakın Gelecek",
+  "can_en": "I can talk about my plans and make a simple appointment.",
+  "can_tr": "Planlarım hakkında konuşabilir ve basit bir randevu yapabilirim.",
+  "note_en": "Use 'möchten' to say what you want to do: 'Ich möchte Filme sehen.' Use 'werden' + infinitive for the future: 'Morgen werde ich arbeiten.' Time words go first: 'Heute', 'Morgen', 'Am Wochenende'.",
+  "note_tr": "'möchten' ile ne yapmak istediğinizi söylersiniz: 'Ich möchte Filme sehen.' Gelecek için 'werden' + mastar kullanılır: 'Morgen werde ich arbeiten.' Zaman kelimeleri cümlenin başına gelir: 'Heute', 'Morgen', 'Am Wochenende'.",
+  "examples": [
+   {
+    "en": "Ich möchte heute kochen.",
+    "tr": "Bugün yemek yapmak istiyorum.",
+    "mt": "I want to cook today."
+   },
+   {
+    "en": "Morgen werde ich arbeiten.",
+    "tr": "Yarın çalışacağım.",
+    "mt": "Tomorrow I will work."
+   },
+   {
+    "en": "Am Wochenende besuche ich die Familie.",
+    "tr": "Hafta sonu ailemi ziyaret ediyorum.",
+    "mt": "At the weekend I visit the family."
+   },
+   {
+    "en": "Wir möchten am Abend fernsehen.",
+    "tr": "Akşam televizyon izlemek istiyoruz.",
+    "mt": "We want to watch TV in the evening."
+   },
+   {
+    "en": "Ich werde morgen ins Kino gehen.",
+    "tr": "Yarın sinemaya gideceğim.",
+    "mt": "Tomorrow I will go to the cinema."
+   },
+   {
+    "en": "Was machst du am Wochenende?",
+    "tr": "Hafta sonu ne yapıyorsun?",
+    "mt": "What are you doing at the weekend?"
+   }
+  ],
+  "dialogue": {
+   "title_en": "Making an appointment",
+   "title_tr": "Randevu yapma",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Hallo Anna! Was machst du am Wochenende?",
+     "tr": "Merhaba Anna! Hafta sonu ne yapıyorsun?",
+     "mt": "Hello Anna! What are you doing at the weekend?"
+    },
+    {
+     "who": "B",
+     "en": "Am Samstag werde ich Besorgungen machen.",
+     "tr": "Cumartesi günü alışveriş yapacağım.",
+     "mt": "On Saturday I will do errands."
+    },
+    {
+     "who": "A",
+     "en": "Möchtest du am Sonntag ins Kino gehen?",
+     "tr": "Pazar günü sinemaya gitmek ister misin?",
+     "mt": "Do you want to go to the cinema on Sunday?"
+    },
+    {
+     "who": "B",
+     "en": "Ja, gerne! Wann treffen wir uns?",
+     "tr": "Evet, memnuniyetle! Ne zaman buluşuyoruz?",
+     "mt": "Yes, gladly! When do we meet?"
+    },
+    {
+     "who": "A",
+     "en": "Am Sonntag um vier Uhr, am Kino.",
+     "tr": "Pazar günü saat dörtte, sinemanın önünde.",
+     "mt": "On Sunday at four o'clock, at the cinema."
+    },
+    {
+     "who": "B",
+     "en": "Super, bis Sonntag!",
+     "tr": "Harika, pazar günü görüşürüz!",
+     "mt": "Great, see you Sunday!"
+    }
+   ]
+  },
+  "words": [
+   {
+    "w": "möchten",
+    "tr": "istemek",
+    "d": "to want (polite)",
+    "s": "Ich möchte einen Kaffee trinken.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "werden",
+    "tr": "olmak / -ecek",
+    "d": "will (future)",
+    "s": "Morgen werde ich Besorgungen machen.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "heute",
+    "tr": "bugün",
+    "d": "today",
+    "s": "Heute bleibe ich zu Hause.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "morgen",
+    "tr": "yarın",
+    "d": "tomorrow",
+    "s": "Morgen gehe ich zum Arzt.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "am Wochenende",
+    "tr": "hafta sonu",
+    "d": "at the weekend",
+    "s": "Am Wochenende besuche ich meine Familie.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "der Termin",
+    "tr": "randevu",
+    "d": "appointment",
+    "s": "Ich habe morgen einen Termin.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "das Wochenende",
+    "tr": "hafta sonu",
+    "d": "weekend",
+    "s": "Das Wochenende ist schön.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "treffen",
+    "tr": "buluşmak",
+    "d": "to meet",
+    "s": "Wir treffen uns am Kino.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "fernsehen",
+    "tr": "televizyon izlemek",
+    "d": "to watch TV",
+    "s": "Am Abend möchte ich fernsehen.",
+    "z": 1,
+    "lvl": "A1"
+   },
+   {
+    "w": "das Kino",
+    "tr": "sinema",
+    "d": "cinema",
+    "s": "Wir gehen ins Kino.",
+    "z": 1,
+    "lvl": "A1"
+   }
+  ]
+ }
+]

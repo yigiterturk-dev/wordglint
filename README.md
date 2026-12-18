@@ -7,8 +7,11 @@ NGSL, AWL and NAWL word lists; every unit has four stops — word intro,
 listen & build, mixed review, and a unit test — using six exercise types:
 meaning, typing, listening, gap fill, sentence building and dictation.
 
-- **Bilingual.** Interface and word meanings switch between English and Turkish
+- **Bilingual.** Interface switches between English, Turkish and Arabic
   (Settings → Language). Defaults to English; Turkish is opt-in.
+- **Courses.** English (CEFR A1–C1 + NGSL/AWL/NAWL packs), Spanish A1 and
+  German A1. The German course carries both Turkish and English meanings, so
+  the same 12 units serve `tr → de` and `en → de` learners.
 - **Offline.** Service worker precaches the app, fonts and word packs.
 - **No account.** Duels, the daily deck and all progress are local + seeded RNG; progress can be saved to and restored from a file.
 - **Small backend.** A cookieless event counter (GoatCounter) and an opt-in daily web-push reminder (`server/push/`). `sh scripts/olcum.sh` prints the funnel.
@@ -71,6 +74,20 @@ Hand-written batches live in `data/hand/` and are merged into the pack by
 generator. Entries rejected by the gate are parked in `data/hand-rejects.json`
 until they are rewritten (the file is empty when every reject has been resolved).
 
+## German A1 course
+
+`data/course-de/` holds the 12-unit A1 blueprint and generated content; the app
+loads `packs/course-de.json`.
+
+```bash
+node scripts/course-de-gen.mjs                 # Ollama ile eksik üniteleri üret
+node scripts/course-de-pack.mjs                # pakete dönüştür
+```
+
+Each unit has a grammar stop (Turkish + English notes), six example sentences,
+a six-line dialogue and 10 words. Every word carries `tr` (Turkish meaning) and
+`d` (English meaning); example and dialogue translations live in `tr` and `mt`.
+
 ## Layout
 
 ```
@@ -79,6 +96,9 @@ sw.js                       offline cache
 manifest.webmanifest        PWA manifest
 data/{awl,ngsl,nawl}.json   raw scraped source lists (headwords + word forms)
 data/*.seed.json            pack seeds: {w, z}
+data/course-de/             German A1 blueprint + units (checkpointed JSON)
+scripts/course-de-gen.mjs   German unit generator (Ollama)
+scripts/course-de-pack.mjs  data/course-de → packs/course-de.json
 packs/*.json                generated packs: {w, tr, d, s, z}   ← app loads these
 scripts/generate.mjs        content generator
 store/                      Play Store listing, privacy policy, data safety
@@ -96,6 +116,8 @@ Source language is **English**. Turkish is a lookup layer, in three parts:
    language's meaning, so the 30+ call sites that read `.m` never had to change.
 2. Objects with fixed labels (packs, badges, modes, onboarding, goals) carry
    `*Tr` fields resolved at render.
+   Course sentences also carry `mt` (English translation) so `en → de` shows
+   English, while `tr → de` shows Turkish; `natOf()` picks the right layer.
 3. Everything else — static markup and dynamically injected HTML — goes through a
    text-node walker plus a `MutationObserver` keyed on `I18N_TR`. Subtrees marked
    `data-noloc` (words, meanings, example sentences, answer options) are skipped

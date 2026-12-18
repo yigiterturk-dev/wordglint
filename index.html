@@ -1762,7 +1762,7 @@ function emo(o){
    SW'siz uç durumlar için anlık fallback olarak kalır. */
 const PACK_URLS={course:"packs/course.json", cefr:"packs/cefr.json", core:"packs/core.json", academic:"packs/academic.json", exam:"packs/exam.json"};
 /* Aktif kursun içerik paketi: İngilizce (varsayılan) → course.json, İspanyolca → course-es.json */
-const COURSE_PACKS={en:"packs/course.json", es:"packs/course-es.json"};
+const COURSE_PACKS={en:"packs/course.json", es:"packs/course-es.json", de:"packs/course-de.json"};
 async function loadPacks(){
   const urls=Object.assign({},PACK_URLS,{course:COURSE_PACKS[S.course]||PACK_URLS.course});
   const keys=Object.keys(urls);
@@ -1831,11 +1831,17 @@ const GOALS={
 const COURSE_LANGS={
   en:{name:"English",flag:"🇬🇧",native:"English",ar:"الإنجليزية",tr:"İngilizce"},
   es:{name:"Spanish",flag:"🇪🇸",native:"Español",ar:"الإسبانية",tr:"İspanyolca"},
+  de:{name:"German", flag:"🇩🇪",native:"Deutsch",ar:"الألمانية", tr:"Almanca"},
   ar:{name:"Arabic", flag:"🇸🇦",native:"العربية",ar:"العربية",  tr:"Arapça"},
   tr:{name:"Turkish",flag:"🇹🇷",native:"Türkçe", ar:"التركية", tr:"Türkçe"},
 };
-const COURSE_OFFER={ ar:["en"], tr:["en","es"], en:[] };          // şu an içeriği hazır kurslar
+const COURSE_OFFER={ ar:["en"], tr:["en","es","de"], en:["de"] };    // şu an içeriği hazır kurslar
 const COURSE_SOON ={ ar:["tr","es"], tr:["ar"], en:["ar","tr","es"] }; // vitrinde "yakında" görünenler
+const COURSE_PROMPTS={
+  en:{trDat:"İngilizceye",trType:"İngilizce yaz…",trSay:"İngilizce söyle",arTrans:"ترجم إلى الإنجليزية",arType:"اكتب بالإنجليزية",arSay:"قلها بالإنجليزية"},
+  es:{trDat:"İspanyolcaya",trType:"İspanyolca yaz…",trSay:"İspanyolca söyle",arTrans:"ترجم إلى الإسبانية",arType:"اكتب بالإسبانية",arSay:"قلها بالإسبانية"},
+  de:{trDat:"Almancaya",trType:"Almanca yaz…",trSay:"Almanca söyle",arTrans:"ترجم إلى الألمانية",arType:"اكتب بالألمانية",arSay:"قلها بالألمانية"},
+};
 function courseName(k){ const c=COURSE_LANGS[k]||{}; return S.lang==="ar"?(c.ar||c.name):S.lang==="tr"?(c.tr||c.name):(c.name||k); }
 function goalMax(){ return (GOALS[S.goal]||{}).goal||3; }
 function setGoal(g,onb){
@@ -1923,7 +1929,7 @@ const PRO_HASHES=["6ec4454de26bf31c0b11b8f1f2207f98ef20f62a72588b93fb27678b1e097
 if(!S.native) S.native=S.lang;
 if(!S.course) S.course=(COURSE_OFFER[S.native]||[])[0]||null;
 if(S.course && !COURSE_PACKS[S.course]) S.course="en"; // eski/bilinmeyen kurs değeri → İngilizce
-if(S.course==="es") S.goal="daily"; // İspanyolca kursta hedef: günlük akış
+if(S.course && S.course!=="en") S.goal="daily"; // İngilizce dışı kurslarda hedef: günlük akış
 if(!S.bestStreak) S.bestStreak=S.streak||0;
 if(!S.hist||typeof S.hist!=="object") S.hist={};
 document.documentElement.dir="ltr";
@@ -1998,10 +2004,8 @@ function applyPackLabels(){
   // "course" kartı aktif kursa göre adlanır (İngilizce / İspanyolca)
   const c=PACKS.course;
   if(c){
-    const es=S.course==="es";
-    c.name = S.lang==="ar" ? (es?"دورة الإسبانية":"دورة الإنجليزية")
-           : S.lang==="tr" ? (es?"İspanyolca Kursu":"İngilizce Kursu")
-           : (es?"Spanish Course":"English Course");
+    const nm=courseName(S.course||"en");
+    c.name = S.lang==="ar" ? ("دورة "+nm) : S.lang==="tr" ? (nm+" Kursu") : (nm+" Course");
     c.desc = S.lang==="tr" ? "Gramer, cümle ve diyalog"
            : S.lang==="ar" ? "قواعد وجمل وحوار"
            : "Grammar, sentences and dialogues";
@@ -2462,7 +2466,7 @@ function refreshHome(){
   $("#goalNow").textContent=(S.dailyDate===today()?S.daily:0); $("#goalMax").textContent=goalMax();
   // v7: hedef çipi
   const gc=$("#goalChip"), gm=GOALS[S.goal];
-  if(gc){ if(gm){ gc.style.display=""; let chip=T(gm.chip,gm.chipTr,gm.chipAr); if(S.course==="es"&&gm.pack==="course") chip=S.lang==="tr"?"günlük İspanyolca":S.lang==="ar"?"الإسبانية اليومية":"everyday Spanish"; gc.innerHTML="🎯 <b>"+chip+"</b>"; } else gc.style.display="none"; }
+  if(gc){ if(gm){ gc.style.display=""; let chip=T(gm.chip,gm.chipTr,gm.chipAr); if(S.course!=="en"&&gm.pack==="course"){ const cc={es:{tr:"günlük İspanyolca",ar:"الإسبانية اليومية",en:"everyday Spanish"},de:{tr:"günlük Almanca",ar:"الألمانية اليومية",en:"everyday German"}}[S.course]; if(cc) chip=cc[S.lang]||cc.en; } gc.innerHTML="🎯 <b>"+chip+"</b>"; } else gc.style.display="none"; }
   renderModes(); renderPacks(); renderDaily(); renderExamCard(); renderStoriesCard(); renderQuestsCard(); renderMistakesCard();
 }
 /* v7: mini deneme kartı — modlardan AYRI giriş, seçili paketten 20 soruluk karışık sınav */
@@ -2606,12 +2610,12 @@ function renderGrammar(){
   let html="", last="";
   units.forEach(u=>{
     if(u.level!==last){ last=u.level; html+=`<div class="pchapter"><span><b>${u.level}</b></span></div>`; }
-    const note=(u.grammar&&u.grammar.note&&(u.grammar.note[S.lang]||u.grammar.note.ar))||"";
+    const note=(u.grammar&&u.grammar.note&&(u.grammar.note[S.lang]||u.grammar.note.en||u.grammar.note.tr||u.grammar.note.ar))||"";
     const exs=((u.grammar&&u.grammar.examples)||[]).slice(0,2);
     html+=`<div class="gcard">
-      <div class="gname">${esc(u.grammar.name)}</div>
+      <div class="gname">${esc(grammarName(u))}</div>
       <div class="gnote" dir="auto">${esc(note)}</div>
-      <div class="gex">${exs.map(e=>`<div><b dir="auto">${esc(e.en)}</b><span dir="auto">${esc(S.lang==="tr"?e.tr:e.ar)}</span></div>`).join("")}</div>
+      <div class="gex">${exs.map(e=>`<div><b dir="auto">${esc(e.en)}</b><span dir="auto">${esc(natOf(e))}</span></div>`).join("")}</div>
     </div>`;
   });
   el.innerHTML=html;
@@ -2664,7 +2668,7 @@ function renderStory(){
   const body=$("#storyBody");
   body.innerHTML=(s.lines||[]).map((l,i)=>`<div class="stLine ${storyShowTrans?'showNat':''}">
     <span class="stWho">${esc(l.who||"N")}</span>
-    <span class="stBody"><span class="stEn" dir="auto">${esc(l.en)}</span><span class="stNat" dir="auto">${esc(S.lang==="tr"?l.tr:l.ar)}</span></span>
+    <span class="stBody"><span class="stEn" dir="auto">${esc(l.en)}</span><span class="stNat" dir="auto">${esc(natOf(l))}</span></span>
     <button class="stPlay" onclick="storyPlayLine(${i})" aria-label="Listen">🔊</button>
   </div>`).join("");
   const cta=$("#storyCta");
@@ -3580,7 +3584,7 @@ function fillStats(){
   $("#swMean").classList.toggle("on",effShowMean());
   const bn=$("#setBadgeN"); if(bn) bn.textContent=Object.keys(badges).filter(id=>BADGES.some(b=>b.id===id)).length+"/"+BADGES.length;
   // v7: toplam ilerleme satırı ("2.211 kelimeden 312'si çalışıldı" karşılığı) + hedef sınav
-  const pc=packProgress("cefr"), tot=pc.total, stu=pc.studied;
+  const pc=packProgress(S.course==="en"?"cefr":"course"), tot=pc.total, stu=pc.studied;
   const sd=$("#stDict");
   const dw=S.lang==="ar"?"كلمة مدروسة":S.lang==="tr"?"kelime çalışıldı":"words studied";
   const dsl=S.lang==="ar"?"القاموس":S.lang==="tr"?"Sözlük":"Dictionary";
@@ -3712,7 +3716,7 @@ async function backupLoad(inp){
   applyMeaningLang();
   refreshHome();
   applyLang();
-  if(S.course==="es") document.title=S.lang==="tr"?"Yol — İspanyolca, adım adım":S.lang==="ar"?"Yol — الإسبانية خطوة بخطوة":"Yol — Spanish, step by step";
+  if(S.course && S.course!=="en"){ const nm=courseName(S.course); document.title=S.lang==="tr"?"Yol — "+nm+", adım adım":S.lang==="ar"?"Yol — "+nm+" خطوة بخطوة":"Yol — "+nm+", step by step"; }
   // XP/seviye görsel geri bildirimi: ana ekrana dönüşte artış varsa parla
   let uiXp=S.xp, uiLvl=levelInfo().lvl, stagT=null;
   function homeFx(){
@@ -3773,12 +3777,15 @@ if(!PACKS[pthPack]) pthPack="course";
 let LES=null, __lastLesson=null;
 
 function T(en,tr,ar){ return S.lang==="ar"?(ar||en):S.lang==="tr"?tr:en; }
+/* Çeviri katmanı: en → mt, tr → tr, ar → ar; mt yoksa eski davranış korunur */
+function natOf(o){ if(!o) return ""; return S.lang==="en"?(o.mt!==undefined?o.mt:(o.ar||o.tr||"")):S.lang==="tr"?(o.tr||o.mt||o.ar||""):(o.ar||o.mt||o.tr||""); }
+function grammarName(u){ const g=(u&&u.grammar)||{}; return S.lang==="tr"?(g.nameTr||g.name):(g.name||""); }
 /* Hedef dil (öğrenilen kurs) yardımcıları — ders metinleri ve ses İngilizce/İspanyolca olsun */
-function courseLangCode(){ return S.course==="es"?"es-ES":"en-US"; }
-function L2name(){ const es=S.course==="es"; return S.lang==="tr"?(es?"İspanyolca":"İngilizce"):S.lang==="ar"?(es?"الإسبانية":"الإنجليزية"):(es?"Spanish":"English"); }
-function translatePrompt(){ const es=S.course==="es"; return S.lang==="tr"?(es?"İspanyolcaya çevir":"İngilizceye çevir"):S.lang==="ar"?(es?"ترجم إلى الإسبانية":"ترجم إلى الإنجليزية"):(es?"Translate into Spanish":"Translate into English"); }
-function typePrompt(){ const es=S.course==="es"; return S.lang==="tr"?(es?"İspanyolca yaz…":"İngilizce yaz…"):S.lang==="ar"?(es?"اكتب بالإسبانية…":"اكتب بالإنجليزية…"):(es?"type in Spanish…":"type in English…"); }
-function sayPrompt(){ const es=S.course==="es"; return S.lang==="tr"?(es?"İspanyolca söyle":"İngilizce söyle"):S.lang==="ar"?(es?"قلها بالإسبانية":"قلها بالإنجليزية"):(es?"Say it in Spanish":"Say it in English"); }
+function courseLangCode(){ return ({en:"en-US",es:"es-ES",de:"de-DE"})[S.course]||"en-US"; }
+function L2name(){ return courseName(S.course||"en"); }
+function translatePrompt(){ const p=COURSE_PROMPTS[S.course]||COURSE_PROMPTS.en; return S.lang==="tr"?p.trDat+" çevir":S.lang==="ar"?p.arTrans:"Translate into "+L2name(); }
+function typePrompt(){ const p=COURSE_PROMPTS[S.course]||COURSE_PROMPTS.en; return S.lang==="tr"?p.trType:S.lang==="ar"?p.arType:(S.course==="en"?"type in English…":"type in "+L2name()+"…"); }
+function sayPrompt(){ const p=COURSE_PROMPTS[S.course]||COURSE_PROMPTS.en; return S.lang==="tr"?p.trSay:S.lang==="ar"?p.arSay:(S.course==="en"?"Say it in English":"Say it in "+L2name()); }
 Array.from(document.querySelectorAll("[data-yi]")).forEach(el=>{ el.innerHTML=YI[el.dataset.yi]||""; });
 { const fm=document.getElementById("lFailMasc"); if(fm) fm.innerHTML=mascot("sad"); }
 Array.from(document.querySelectorAll("[data-yic]")).forEach(el=>{ el.innerHTML=YIC[el.dataset.yic]||""; });
@@ -4135,14 +4142,14 @@ function sentOk(o){ const t=lesTok(o); return t.length>=4 && t.length<=10; }
 /* ---------- kurs (A1 müfredatı) ders akışı ---------- */
 function courseExampleObj(unit, ex, idx){
   const w=(unit.words&&unit.words[idx%unit.words.length])||{};
-  return { w:w.w, m:w.m, s:ex.en, en:ex.en, ar:ex.ar, tr:ex.tr, nat:(S.lang==="tr"?ex.tr:ex.ar), z:w.z, lvl:w.lvl };
+  return { w:w.w, m:w.m, s:ex.en, en:ex.en, ar:ex.ar, tr:ex.tr, mt:ex.mt, nat:natOf(ex), z:w.z, lvl:w.lvl };
 }
 function courseBuild(unit, step){
   const words=unit.words||[], exs=(unit.grammar&&unit.grammar.examples)||[];
   if(!words.length||!exs.length) return [];
   const out=[];
   const pushTr=(i)=>out.push({t:"tr", o:courseExampleObj(unit, exs[i%exs.length], i)});
-  const pushSpeak=(i)=>{ const e=exs[i%exs.length]; out.push({t:"speak", o:{ en:e.en, ar:e.ar, tr:e.tr, nat:(S.lang==="tr"?e.tr:e.ar) }}); };
+  const pushSpeak=(i)=>{ const e=exs[i%exs.length]; out.push({t:"speak", o:{ en:e.en, ar:e.ar, tr:e.tr, mt:e.mt, nat:natOf(e) }}); };
   const pushOrder=(i)=>out.push({t:"order", o:{ w:words[i%words.length].w, m:words[i%words.length].m, s:exs[i%exs.length].en }});
   const pushGap=(i)=>{
     const sen=exs[i%exs.length];
@@ -4271,11 +4278,11 @@ function renderLesEx(){
     body.innerHTML=`<div class="lq">${T("Fill in the blank","Boşluğu doldur","أكمل الفراغ")}</div>
       <div class="lsent">${esc(ex.sen.a)}<span class="blank" id="lBlank">____</span>${esc(ex.sen.b)}</div>${lesOptsHTML()}`;
   } else if(ex.t==="note"){
-    const u=ex.o, note=(u.grammar.note[S.lang]||u.grammar.note.ar);
+    const u=ex.o, note=(u.grammar.note[S.lang]||u.grammar.note.en||u.grammar.note.tr||u.grammar.note.ar||"");
     const exs=(u.grammar.examples||[]).slice(0,3);
-    body.innerHTML=`<div class="lq">${T("Grammar","Gramer","القواعد")} · ${esc(u.grammar.name)}</div>
+    body.innerHTML=`<div class="lq">${T("Grammar","Gramer","القواعد")} · ${esc(grammarName(u))}</div>
       <div class="lnote" dir="auto">${esc(note)}</div>
-      <div class="lexs">${exs.map(e=>`<div class="lex"><b>${esc(e.en)}</b><span dir="auto">${esc(S.lang==="tr"?e.tr:e.ar)}</span></div>`).join("")}</div>`;
+      <div class="lexs">${exs.map(e=>`<div class="lex"><b>${esc(e.en)}</b><span dir="auto">${esc(natOf(e))}</span></div>`).join("")}</div>`;
     LES.answered=true; btn.textContent=T("Continue","Devam","متابعة"); btn.disabled=false; lesHearts();
   } else if(ex.t==="tr"){
     body.innerHTML=`<div class="lq">${esc(translatePrompt())}</div>
@@ -4285,7 +4292,7 @@ function renderLesEx(){
   } else if(ex.t==="dialogue"){
     const d=ex.o.dialogue||{}, lines=d.lines||[];
     body.innerHTML=`<div class="lq">${T("Dialogue","Diyalog","حوار")}</div>
-      <div class="ldlg">${lines.map((l,i)=>`<div class="ldline ${l.who==='B'?'b':''}"><button class="ldplay" onclick="lesSpeakLine(${i})" aria-label="Listen">🔊</button><div><b>${esc(l.en)}</b><span dir="auto">${esc(S.lang==="tr"?l.tr:l.ar)}</span></div></div>`).join("")}</div>`;
+      <div class="ldlg">${lines.map((l,i)=>`<div class="ldline ${l.who==='B'?'b':''}"><button class="ldplay" onclick="lesSpeakLine(${i})" aria-label="Listen">🔊</button><div><b>${esc(l.en)}</b><span dir="auto">${esc(natOf(l))}</span></div></div>`).join("")}</div>`;
     LES.answered=true; btn.textContent=T("Continue","Devam","متابعة"); btn.disabled=false; lesHearts();
   } else if(ex.t==="speak"){
     body.innerHTML=`<div class="lq">${esc(sayPrompt())}</div>

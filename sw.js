@@ -1,11 +1,12 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v45"; // v45: Arapça eksikleri, gün yerel saate göre
+const CACHE = "yol-v46"; // v46: Almanca A1 kursu
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./packs/course.json",
   "./packs/course-es.json",
+  "./packs/course-de.json",
   "./packs/stories.json",
   "./packs/cefr.json",
   "./packs/core.json",
