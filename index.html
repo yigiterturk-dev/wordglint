@@ -1326,6 +1326,11 @@
   .ldline .ldplay svg{width:15px;height:15px;color:var(--ink2)}
   #micBtn svg{width:38px;height:38px;color:var(--spark1)}
   .sentbtn svg{width:14px;height:14px;vertical-align:-2px}
+  /* sözlük paket şeridi tek satır kayar — dört uzun etiket iki satıra kırılmaz */
+  #dictSeg{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:8px -20px 0;padding:0 20px 4px;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  #dictSeg::-webkit-scrollbar{display:none}
+  #dictSeg button{flex:0 0 auto;white-space:nowrap;padding:0 14px;height:40px;font-size:13px}
 </style>
 </head>
 <body>

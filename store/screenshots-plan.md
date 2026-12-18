@@ -1,35 +1,31 @@
-# Wordglint — Play Store görsel planı
+# Yol — mağaza görselleri
 
-Ortak şablon: uygulamanın kendi koyu mor arka planı (`#150826` → `#1e0f34` gradyan)
-üzerine hafif eğik (~3°) uygulama ekranı, üstte büyük overlay başlık
-(Space Grotesk Bold, beyaz `#f7f2ff`, vurgu kelimesi turuncu→pembe gradyan
-`#ffb23e → #ff5470` — uygulamadaki `spark-text` ile aynı).
+Yön: kâğıt + mürekkep + pas. Fraunces başlık, Schibsted Grotesk gövde.
+Zemin `#f3ecdf`, mürekkep `#28241e`, pas `#a9432b`. Her karede tek başlık;
+gerçek uygulama ekranı 372px kart içinde durur ve alttan taşar.
 
-Boyut: 1080×1920 (portre). 8 kare. Her karede en fazla 1 emoji, tek vurgu kelimesi.
+Boyut: **1320 × 2868** (iPhone 6.9"). Kaynak ekranlar gerçek uygulamadan alınır.
 
-| # | Ekran | Başlık (EN) | Alt satır | Not |
-|---|-------|-------------|-----------|-----|
-| 1 | Oyun ekranı, kart sağa kayarken, kombo sayacı görünür | **4,245 words. 60-second rounds.** | Academic + everyday English | Kartta güçlü bir kelime olsun (ör. "coherent") |
-| 2 | Paket seçim ekranı, 3 kart görünür | **Built on published word lists** | NGSL · AWL · NAWL | Sayılar görünsün: 2.712 / 570 / 963 — sayı = güven |
-| 3 | Sözlük kartı açık: kelime + tanım + örnek cümle | **Every word has a real sentence** | You will recognise it in a paragraph | Akademik bir kelime seç ("threshold") |
-| 4 | Zayıf kelimeler destesi | **Your mistakes come back 🔁** | Spaced repetition until it sticks | SRS en güçlü kalıcılık vaadi |
-| 5 | Anlamı Seç modu, 4 şık | **Five ways to practise** | Order · recognise · choose · type · race | Mod kartları şeridi de girebilir |
-| 6 | Mini deneme karne ekranı | **A 20-question mock, any pack** | Scored by question type | IELTS/TOEFL kitlesi için ana kanca |
-| 7 | Dil ayarı açık (English ⇄ Türkçe) | **English definitions or Turkish** | Switch any time | TR pazarı için ayrı bir satış argümanı |
-| 8 | Skor kartı + düello ekranı | **Same deck. Beat your friend.** | Daily Spark, every day | Viral döngü karesi |
+## Üretilen set — Türkçe
 
-## Feature graphic (1024×500)
+`store/ios/screenshots-6.9/tr/`
 
-- Sol %55: "**Wordglint**" (Space Grotesk Bold, beyaz); "o" harfinin içi ya da
-  "k" bitişi stilize kıvılcım olabilir. Altında slogan:
-  "**Vocabulary at spark speed.**" (`#b7abda`), altında küçük rozet satırı:
-  `NGSL · AWL · NAWL` (turuncu `#ffb23e`).
-- Sağ %45: 3 kelime kartı yelpaze gibi döndürülmüş (−8°, 0°, +8°); öndeki kartta
-  "coherent → clear and logically connected", kartların arasından geçen büyük
-  şimşek (`#ffb23e → #ff5470` gradyan dolgu, hafif dış parlama).
+| # | Ekran | Başlık | Alt satır |
+|---|-------|--------|-----------|
+| 01 | Yol ekranı (6 ünite bitmiş, 7. ünite açık) | 150 ünitede İngilizce | A1'den C1'e 150 ünite: kelime, dinleme, cümle. |
+| 02 | Kelime pratiği (anlamı seç) | Kelimeyi gör, anlamı seç | Dört şık, tek doğru — anında geri bildirim. |
+| 03 | Sözlük, açık kelime kartı | Her kelimenin gerçek cümlesi | Anlam, örnek cümle ve telaffuz; hepsi çevrimdışı. |
+| 04 | Hikâyeler listesi | Hikâyelerle okuma | A1'den başlayan kısa hikâyeler, sorularıyla. |
+| 05 | İstatistik (12 gün seri, 7 günlük grafik) | Seri yap, seviye atla | Her gün on dakika: seri, seviye ve XP. |
+| 06 | Sonuç kartı + rozetler | Skorunu paylaş, arkadaşını geç | Aynı deste, düello linki — arkadaşını geç. |
 
-## Uygulama ikonu
+Örnek ilerleme tohumlandı: 12 gün seri, 6 ünite bitmiş, 612 kelime çalışılmış.
+Gerçek içerik; uydurma sayı yok.
 
-Mevcut Kelimşek şimşek ikonu tema olarak uyuyor ama **marka ayrımı için yeniden
-çizilmeli** — aynı ikonla iki uygulama yayınlamak Play'de karışıklık yaratır.
-Öneri: aynı turuncu→pembe gradyan, şimşek yerine kıvılcım/parıltı formu.
+## Sıradaki
+
+- **EN seti** — İngilizce arayüzde uygulama yalnız Almanca kursu açıyor
+  (`COURSE_OFFER.en = ["de"]`). EN mağaza için ya "Yol: German A1–B1" seti
+  üretilecek ya da İngilizce kursu İngilizce arayüzle açan bir akış gerekecek.
+- **AR seti** — Arapça arayüz + Arapça başlıklar.
+- **6.5" (1242 × 2688)** — gerekirse aynı şablonla üretilir.

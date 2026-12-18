@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v53"; // v53: sonuç, görev, gramer, hikâye ve diyalog ekranları sadeleşti
+const CACHE = "yol-v54"; // v54: sözlük paket şeridi tek satırda kayar
 const ASSETS = [
   "./",
   "./index.html",
