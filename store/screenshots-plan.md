@@ -24,7 +24,7 @@ Gerçek içerik; uydurma sayı yok.
 
 ## Üretilen set — Arapça
 
-`store/ios/screenshots-6.9/ar/` (aynı altı ekran, RTL başlıklar)
+`store/ios/screenshots-6.9/ar/` (aynı altı ekran, RTL başlıklar + RTL uygulama — uygulama Arapça seçilince `dir=rtl` ile aynalanır)
 
 | # | Başlık | Alt satır |
 |---|--------|-----------|

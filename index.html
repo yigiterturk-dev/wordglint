@@ -1346,6 +1346,49 @@
     -webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
   #dictSeg::-webkit-scrollbar{display:none}
   #dictSeg button{flex:0 0 auto;white-space:nowrap;padding:0 14px;height:40px;font-size:13px}
+
+  /* ===== v60: Arapça RTL — ayna yerleşim ===== */
+  html[dir="rtl"] .opt,html[dir="rtl"] .lopt,html[dir="rtl"] .mopt,
+  html[dir="rtl"] .langrow,html[dir="rtl"] .usrow,html[dir="rtl"] .stopt,
+  html[dir="rtl"] .setrow,html[dir="rtl"] .lfb .fbm{text-align:right}
+  html[dir="rtl"] .plabel{text-align:right}
+  html[dir="rtl"] .plabel.labR{left:auto;right:calc(50% + 44px);text-align:right}
+  html[dir="rtl"] .plabel.labL{right:auto;left:calc(50% + 44px);text-align:left}
+  html[dir="rtl"] .pnode.side1{transform:translateX(56px);--node-shift:56px}
+  html[dir="rtl"] .pnode.side2{transform:translateX(-56px);--node-shift:-56px}
+  html[dir="rtl"] .pnode .pbest{right:auto;left:-6px}
+  html[dir="rtl"] .statHero .flameBig{right:auto;left:16px}
+  html[dir="rtl"] .streakBest{text-align:left}
+  html[dir="rtl"] .statHero .streakBest{text-align:right}
+  html[dir="rtl"] .heroGoal b,html[dir="rtl"] .langrow .lchev,
+  html[dir="rtl"] .uAccordion summary small,html[dir="rtl"] .pathmeta .pm-go{
+    margin-left:0;margin-right:auto}
+  html[dir="rtl"] .brow b{text-align:left}
+  html[dir="rtl"] .rrow .ok,html[dir="rtl"] .rrow .no{text-align:left}
+  html[dir="rtl"] .lopt.ok::after,html[dir="rtl"] .lopt.no::after{margin-left:0;margin-right:auto}
+  html[dir="rtl"] .rtile b small{margin-left:0;margin-right:2px}
+  html[dir="rtl"] .resMasc .bubble::before{left:auto;right:-7px;border-left:0;border-right:1px solid var(--line)}
+  html[dir="rtl"] .hero::after{right:auto;left:-34px}
+  html[dir="rtl"] .card-share .halo{right:auto;left:-40px}
+  html[dir="rtl"] .quit{right:auto;left:14px}
+  html[dir="rtl"] #flash .ftop{padding-right:0;padding-left:44px}
+  html[dir="rtl"] .sw i{left:auto;right:2px}
+  html[dir="rtl"] .sw.on i{left:auto;right:22px}
+  html[dir="rtl"] .modes,html[dir="rtl"] #dictSeg,html[dir="rtl"] .pathchips{
+    -webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 26px),transparent);
+    mask-image:linear-gradient(270deg,#000 calc(100% - 26px),transparent)}
+  html[dir="rtl"] .lword,html[dir="rtl"] .word,html[dir="rtl"] .wletters,
+  html[dir="rtl"] .recogword,html[dir="rtl"] .meanword .w{direction:ltr}
+  html[dir="rtl"] .rsent,html[dir="rtl"] .msent,html[dir="rtl"] .lsent{direction:ltr;text-align:right;unicode-bidi:isolate}
+  html[dir="rtl"] #writeInp,html[dir="rtl"] #examInp{direction:ltr;text-align:left}
+  html[dir="rtl"] .dsearch,html[dir="rtl"] #dictSearch,html[dir="rtl"] .dsearch input{unicode-bidi:plaintext}
+  html[dir="rtl"] #lCount{direction:ltr;unicode-bidi:isolate}
+  html[dir="rtl"] .lbar{margin-right:0;margin-left:52px}
+  html[dir="rtl"] .ds{direction:ltr;text-align:right;unicode-bidi:isolate}
+  html[dir="rtl"] .row>span:last-child,html[dir="rtl"] .chHead b{direction:ltr;unicode-bidi:isolate}
+  html[dir="rtl"] .rtile b[dir="ltr"]{direction:ltr}
+  html[dir="rtl"] .lslots,html[dir="rtl"] .ltokens,html[dir="rtl"] .slots{direction:ltr}
+  html[dir="rtl"] .ltype button svg{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -2105,7 +2148,8 @@ if(!S.goal) S.goal="daily";
 if(S.course && S.course!=="en") S.goal="daily"; // İngilizce dışı kurslarda hedef: günlük akış
 if(!S.bestStreak) S.bestStreak=S.streak||0;
 if(!S.hist||typeof S.hist!=="object") S.hist={};
-document.documentElement.dir="ltr";
+document.documentElement.dir = S.lang==="ar" ? "rtl" : "ltr";
+document.documentElement.lang = S.lang;
 function tx(t){ const dict=S.lang==="ar"?I18N_AR:S.lang==="tr"?I18N_TR:null; if(!dict) return t; const k=t.trim(); if(!k) return t; const v=dict[k]; return v?t.replace(k,v):t; }
 function locNode(root){
   if(S.lang==="en") return;
@@ -2863,7 +2907,7 @@ function renderStories(){
   levels.forEach(lv=>{
     const list=mine.filter(s=>s.level===lv);
     if(!list.length) return;
-    html+=`<div class="pchapter" style="margin-top:10px"><span><b>${lv}</b> · ${list.length} ${T("stories","hikâye","قصة")}</span></div>`;
+    html+=`<div class="pchapter" style="margin-top:10px"><span><b>${lv}</b> · ${list.length} ${T("stories","hikâye","قصص")}</span></div>`;
     html+=list.map(s=>{
       const done=S.stories&&S.stories[s.id];
       return `<div class="storyCard" onclick="openStory('${s.id}')">
@@ -3430,7 +3474,7 @@ function finish(g){
   const cls=pct>=80?"good":pct>=50?"mid":"low";
   $("#scMode").textContent=(runDaily?T("Daily · ","Günlük · ","يومي · "):"")+modeNice(rMode);
   $("#scPct").className="pct "+cls; countUp($("#scPct"),pct);
-  $("#scSub").textContent=g.ok+" / "+g.total+(S.lang==="ar"?" صحيح · ":S.lang==="tr"?" doğru · ":" correct · ")+PACKS[rPack].name;
+  $("#scSub").textContent="\u2066"+g.ok+" / "+g.total+"\u2069"+(S.lang==="ar"?" صحيح · ":S.lang==="tr"?" doğru · ":" correct · ")+PACKS[rPack].name;
 
   // Düello karşılaştırması (varsa) — zayıf/favori desteler kişiye özel olduğundan düelloya kapalı
   $("#duelBtn").style.display=((rPack==="weak"||rPack==="fav")?"none":"");
@@ -3447,7 +3491,7 @@ function finish(g){
     <span class="chip">${S.lang==="ar"?"سلسلة":S.lang==="tr"?"Seri":"Streak"} <span class="hl">${effStreak()}</span></span>
     <span class="chip">${T("Level","Seviye","المستوى")} <span class="hl">${levelInfo().lvl}</span></span>
     ${bestCombo>=2?`<span class="chip"><span class="hl">${bestCombo}x</span> ${S.lang==="ar"?"كومبو":S.lang==="tr"?"Kombo":"Combo"}</span>`:""}
-    <span class="chip">+<span class="hl">${gained}</span> XP</span>
+    <span class="chip" dir="ltr">+<span class="hl">${gained}</span> XP</span>
     ${badgeChips}`;
   const xpMsg = pct>=80
     ? (S.lang==="ar" ? `أحسنت! \u200e+${gained} XP` : S.lang==="tr" ? `Harika! +${gained} XP` : `Nice! +${gained} XP`)
@@ -3462,7 +3506,7 @@ function finish(g){
   const rt=$("#resTiles");
   if(rt){
     const tl=[[gained,"XP",T("earned","kazanıldı","مكتسبة")],[pct,"%",T("accuracy","doğruluk","الدقة")],[effStreak(),"",T("day streak","günlük seri","سلسلة")]];
-    rt.innerHTML=tl.map((x,i)=>`<div class="rtile" style="--d:${i*110}ms"><b>${x[1]==="%"&&S.lang==="tr"?"<small>%</small>":""}<span class="rtn" data-to="${x[0]}">0</span>${x[1]&&!(x[1]==="%"&&S.lang==="tr")?`<small>${x[1]}</small>`:""}</b><span class="rtl">${x[2]}</span></div>`).join("");
+    rt.innerHTML=tl.map((x,i)=>`<div class="rtile" style="--d:${i*110}ms"><b ${x[1]==="XP"?"dir=\"ltr\"":""}>${x[1]==="%"&&S.lang==="tr"?"<small>%</small>":""}<span class="rtn" data-to="${x[0]}">0</span>${x[1]&&!(x[1]==="%"&&S.lang==="tr")?`<small>${x[1]}</small>`:""}</b><span class="rtl">${x[2]}</span></div>`).join("");
     rt.querySelectorAll(".rtn").forEach((el,i)=>{ const to=+el.dataset.to; if(RM||!to){ el.textContent=to; return; } const t0=performance.now()+i*110, D=700;
       const f=now=>{ const k=Math.min(1,Math.max(0,(now-t0)/D)); el.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
   }
@@ -3743,6 +3787,7 @@ function obNext(){ if(OB[obI]&&(OB[obI].native||OB[obI].course)) return; if(obI<
 function obNative(l){
   S.native=l; S.lang=l;
   LS.set("native",l); LS.set("langUser",l); LS.set("lang",l);
+  document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
   document.documentElement.lang=l;
   save(); applyMeaningLang();
   obI=OB.findIndex(o=>o.course);

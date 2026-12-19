@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v59"; // v59: Arapça yol alt satırında yüzde işareti
+const CACHE = "yol-v60"; // v60: Arapça arayüz tam RTL
 const ASSETS = [
   "./",
   "./index.html",
