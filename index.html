@@ -1380,15 +1380,20 @@
   html[dir="rtl"] .lword,html[dir="rtl"] .word,html[dir="rtl"] .wletters,
   html[dir="rtl"] .recogword,html[dir="rtl"] .meanword .w{direction:ltr}
   html[dir="rtl"] .rsent,html[dir="rtl"] .msent,html[dir="rtl"] .lsent{direction:ltr;text-align:right;unicode-bidi:isolate}
-  html[dir="rtl"] #writeInp,html[dir="rtl"] #examInp{direction:ltr;text-align:left}
+  html[dir="rtl"] #time .ftop{padding-right:0;padding-left:44px;direction:ltr}
+  html[dir="rtl"] #writeInp,html[dir="rtl"] #examInp{direction:rtl;text-align:right}
   html[dir="rtl"] .dsearch,html[dir="rtl"] #dictSearch,html[dir="rtl"] .dsearch input{unicode-bidi:plaintext}
   html[dir="rtl"] #lCount{direction:ltr;unicode-bidi:isolate}
   html[dir="rtl"] .lbar{margin-right:0;margin-left:52px}
   html[dir="rtl"] .ds{direction:ltr;text-align:right;unicode-bidi:isolate}
   html[dir="rtl"] .row>span:last-child,html[dir="rtl"] .chHead b{direction:ltr;unicode-bidi:isolate}
   html[dir="rtl"] .rtile b[dir="ltr"]{direction:ltr}
-  html[dir="rtl"] .lslots,html[dir="rtl"] .ltokens,html[dir="rtl"] .slots{direction:ltr}
+  html[dir="rtl"] .lslots,html[dir="rtl"] .ltokens{direction:ltr}
+  html[dir="rtl"] .recogprog,html[dir="rtl"] #fCount{direction:ltr;unicode-bidi:isolate}
+  html[dir="rtl"] .recogrow{direction:ltr}
   html[dir="rtl"] .ltype button svg{transform:scaleX(-1)}
+  html[dir="rtl"] .gname{direction:ltr;unicode-bidi:isolate}
+  html[dir="rtl"] .btile .q{right:auto;left:10px}
 </style>
 </head>
 <body>
@@ -3387,22 +3392,22 @@ function nextExam(){
   if(exIdx>=sequence.length){ finish(gradeExam()); return; }
   exLock=false;
   const q=sequence[exIdx], qt=exTypes[exIdx];
-  $("#examProg").textContent="Soru "+(exIdx+1)+" / "+sequence.length;
+  $("#examProg").textContent=T("Question","Soru","سؤال")+" \u2066"+(exIdx+1)+" / "+sequence.length+"\u2069";
   $("#examReveal").innerHTML="";
   const opts=$("#examOpts"), wr=$("#examWriteRow"), inp=$("#examInp");
   if(qt==="mean"){
-    $("#examKind").textContent="🧠 Pick the meaning";
+    $("#examKind").textContent="🧠 "+T("Pick the meaning","Anlamı seç","اختر المعنى");
     const qe=emo(q);
     $("#examQ").innerHTML='<span class="disp" style="font-size:min(9vw,36px);font-weight:700">'+pivot(q.w)+(qe?'<span class="wemo">'+qe+'</span>':"")+'</span>';
     opts.innerHTML=shuffle(meanDistractors(q).concat([q.m])).map(m=>`<button class="mopt" dir="auto" onclick="examPick(this)">${m}</button>`).join("");
     wr.style.display="none";
   } else if(qt==="recog"){
-    $("#examKind").textContent="🔍 Name the word";
+    $("#examKind").textContent="🔍 "+T("Name the word","Kelimeyi adlandır","سمِّ الكلمة");
     $("#examQ").textContent=q.m;
     opts.innerHTML=shuffle(wordDistractors(q).concat([q.w])).map(w=>`<button class="mopt dispw" onclick="examPick(this)">${w}</button>`).join("");
     wr.style.display="none";
   } else { // write — tek deneme (sınav), ipuçsuz
-    $("#examKind").textContent="✍️ Kelimeyi yaz";
+    $("#examKind").textContent="✍️ "+T("Type the word","Kelimeyi yaz","اكتب الكلمة");
     $("#examQ").textContent=q.m;
     opts.innerHTML="";
     wr.style.display="";

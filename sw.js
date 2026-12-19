@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v60"; // v60: Arapça arayüz tam RTL
+const CACHE = "yol-v61"; // v61: RTL mod/sınav/tanıma ince ayarları
 const ASSETS = [
   "./",
   "./index.html",
