@@ -22,10 +22,23 @@ Boyut: **1320 × 2868** (iPhone 6.9"). Kaynak ekranlar gerçek uygulamadan alın
 Örnek ilerleme tohumlandı: 12 gün seri, 6 ünite bitmiş, 612 kelime çalışılmış.
 Gerçek içerik; uydurma sayı yok.
 
+## Üretilen set — Arapça
+
+`store/ios/screenshots-6.9/ar/` (aynı altı ekran, RTL başlıklar)
+
+| # | Başlık | Alt satır |
+|---|--------|-----------|
+| 01 | الإنجليزية في 150 وحدة | من A1 إلى C1: كلمات، استماع، جُمل. |
+| 02 | الكلمة أمامك، اختر المعنى | أربعة خيارات، إجابة واحدة — تصحيح فوري. |
+| 03 | لكل كلمة جملة حقيقية | المعنى والجملة والنطق — دون اتصال. |
+| 04 | اقرأ بالقصص | قصص قصيرة تبدأ من A1، مع أسئلة. |
+| 05 | حافظ على السلسلة، وارتقِ | عشر دقائق كل يوم: سلسلة، مستوى، نقاط. |
+| 06 | شارك نتيجتك، وتفوّق على صديق | نفس الكلمات، رابط مبارزة — تفوّق على صديقك. |
+
 ## Sıradaki
 
 - **EN seti** — İngilizce arayüzde uygulama yalnız Almanca kursu açıyor
-  (`COURSE_OFFER.en = ["de"]`). EN mağaza için ya "Yol: German A1–B1" seti
-  üretilecek ya da İngilizce kursu İngilizce arayüzle açan bir akış gerekecek.
-- **AR seti** — Arapça arayüz + Arapça başlıklar.
+  (`COURSE_OFFER.en = ["de"]`). EN mağaza için iki yol var: (a) "Yol: German
+  A1–B1" seti, (b) İngilizce kursu İngilizce arayüzle açan akış (en→en veya
+  ayrı arayüz dili). Karar bekliyor.
 - **6.5" (1242 × 2688)** — gerekirse aynı şablonla üretilir.
