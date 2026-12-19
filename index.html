@@ -1393,6 +1393,7 @@
   html[dir="rtl"] .recogrow{direction:ltr}
   html[dir="rtl"] .ltype button svg{transform:scaleX(-1)}
   html[dir="rtl"] .gname{direction:ltr;unicode-bidi:isolate}
+  html[dir="rtl"] .qMeta{direction:ltr;unicode-bidi:isolate;text-align:right}
   html[dir="rtl"] .btile .q{right:auto;left:10px}
 </style>
 </head>
@@ -2976,7 +2977,7 @@ function storyFinish(){
   const body=$("#storyBody");
   body.innerHTML=`<div class="stq" style="text-align:center"><div class="big" style="font-size:40px">📖</div>
     <div class="disp" style="font-size:22px;font-weight:700;margin-top:6px">${T("Story complete","Hikâye tamamlandı","اكتملت القصة")}</div>
-    <div class="faint" style="margin-top:6px">${storyQOk} / ${total} · +${gained} XP</div></div>`;
+    <div class="faint" style="margin-top:6px"><span dir="ltr">${storyQOk} / ${total}</span> · <span dir="ltr">+${gained} XP</span></div></div>`;
   const cta=$("#storyCta");
   cta.innerHTML=`<button class="btn ghost" style="margin-bottom:8px" onclick="openStory('${s.id}')">${T("Read again","Tekrar oku","اقرأ مرة أخرى")}</button><button class="btn primary" onclick="openStories()">${T("Back to stories","Hikâyelere dön","العودة إلى القصص")}</button>`;
   renderStoriesCard();
@@ -3487,7 +3488,7 @@ function finish(g){
   if(runDuel){
     const opp=runDuel.score, win=pct>opp, tie=pct===opp;
     dc.style.display="block";
-    dc.innerHTML=`<b>${T("You","Sen","أنت")}</b> <span class="${win?'win':(tie?'':'lose')}">${pctTxt(pct)}</span> <span class="vs">·</span> <b>${T("Opponent","Rakip","الخصم")}${runDuel.name?' '+esc(runDuel.name):''}</b> <span class="${(!win&&!tie)?'win':''}">${pctTxt(opp)}</span>${tie?` <span class="vs">${T("Draw","Berabere","تعادل")}</span>`:""}`;
+    dc.innerHTML=`<b>${T("You","Sen","أنت")}</b> <span class="${win?'win':(tie?'':'lose')}" dir="ltr">${pctTxt(pct)}</span> <span class="vs">·</span> <b>${T("Opponent","Rakip","الخصم")}${runDuel.name?' '+esc(runDuel.name):''}</b> <span class="${(!win&&!tie)?'win':''}" dir="ltr">${pctTxt(opp)}</span>${tie?` <span class="vs">${T("Draw","Berabere","تعادل")}</span>`:""}`;
     $("#duelBtn").textContent=T("Rematch","Rövanş","مباراة إعادة");
   } else { dc.style.display="none"; dc.innerHTML=""; $("#duelBtn").textContent=T("Duel","Düello","مبارزة"); }
   const badgeChips=newBadges.slice(0,2).map(b=>`<span class="chip">${YI.medal} <span class="hl" dir="auto">${bName(b)}</span></span>`).join("")+(newBadges.length>2?`<span class="chip">+${newBadges.length-2}</span>`:"");
