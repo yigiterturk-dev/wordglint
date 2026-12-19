@@ -34,7 +34,7 @@ appstoreconnect.apple.com → Apps → **+** → New App
 | Support URL | https://yol.nocturndev.com/ |
 | Marketing URL | https://yol.nocturndev.com/ |
 | Description / keywords | `listing-ios-en.md`, `listing-ios-ar.md`, `listing-ios-tr.md` |
-| Screenshots 6.9" | `screenshots-6.9/` (1320×2868) |
+| Screenshots 6.9" | `screenshots-6.9/<dil>/` — `tr/`, `ar/`, `en/` (1320×2868) |
 | App icon | `app-icon-1024.png` (projede de güncel) |
 | Export compliance | Info.plist'te şifreleme yok |
 
