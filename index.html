@@ -1263,6 +1263,21 @@
   .chart.empty{height:auto;display:block;margin-top:8px}
   .chartEmpty{font-size:13px;line-height:1.5;color:var(--ink3);padding:14px 0 12px}
 
+  /* v49: haftalık XP grafiği — değerler, tarihler ve bugünün vurgusu */
+  .chart:not(.empty){position:relative;isolation:isolate;align-items:stretch;height:136px;gap:6px;padding-top:4px}
+  .chart:not(.empty)::before{content:"";position:absolute;z-index:-1;inset:4px 0 27px;border-bottom:1px solid var(--line);background:linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:100% 33.333%;opacity:.72;pointer-events:none}
+  .chart .bar{position:relative;min-width:0;justify-content:flex-end;gap:4px;border-radius:7px;outline:none}
+  .chart .bar:focus-visible{outline:2px solid var(--spark1);outline-offset:2px}
+  .chart .bar b{min-height:12px;font-size:10px;line-height:12px;color:var(--ink2)}
+  .chart .bar i{width:100%;max-width:20px;height:var(--bar-height);min-height:0;border-radius:3px 3px 1px 1px;background:var(--ink3);opacity:.7;transition:height .45s ease,background-color .18s ease,opacity .18s ease}
+  .chart .bar.zero i{height:6px;min-height:6px;background:var(--track);opacity:1}
+  .chart .bar.today i{background:var(--spark1);opacity:1}
+  .chart .bar span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;line-height:1.1;color:var(--ink3)}
+  .chart .bar span em{font-style:normal}
+  .chart .bar span small{font-size:9px;color:var(--ink3);opacity:.85}
+  .chart .bar.today span,.chart .bar.today span small{color:var(--spark2);font-weight:600;opacity:1}
+  @media(prefers-reduced-motion:reduce){.chart .bar i{transition:none}}
+
   /* sözlük */
   .fstar{padding:0;color:var(--ink3)}
   .fstar svg{width:19px;height:19px}
@@ -1565,7 +1580,7 @@
     </div>
     <div class="chartCard">
       <div class="chHead"><span id="stChartLbl">Last 7 days</span><b id="stChartTotal">0 XP</b></div>
-      <div class="chart" id="stChart"></div>
+      <div class="chart" id="stChart" role="group" aria-labelledby="stChartLbl"></div>
     </div>
     <div class="grid2" style="margin-top:11px">
       <div class="mcard"><div class="k">Best</div><div class="v" id="stBest">0</div></div>
@@ -2644,7 +2659,15 @@ function renderChart(el){
   const sum=vals.reduce((a,b)=>a+b,0);
   el.classList.toggle("empty",sum===0);
   if(sum===0){ el.innerHTML=`<div class="chartEmpty">${T("No XP this week yet — one round starts it.","Bu hafta henüz XP yok — bir tur başlatır.","لا نقاط هذا الأسبوع بعد — جولة واحدة تبدأ.")}</div>`; return; }
-  el.innerHTML=cells.map((c,i)=>{const v=vals[i], h=Math.max(8,Math.round(v/max*88)); return `<div class="bar ${v?'':'zero'}"><b>${v||''}</b><i style="height:${h}px"></i><span>${c.lbl}</span></div>`;}).join("");
+  const locale={en:"en-US",tr:"tr-TR",ar:"ar"}[S.lang]||"en-US";
+  const shortDay=new Intl.DateTimeFormat(locale,{weekday:"narrow"}), fullDay=new Intl.DateTimeFormat(locale,{weekday:"long"});
+  const dayDate=new Intl.DateTimeFormat(locale,{day:"numeric"}), fullDate=new Intl.DateTimeFormat(locale,{day:"numeric",month:"long"});
+  el.innerHTML=cells.map((c,i)=>{
+    const v=vals[i], h=v?Math.max(8,Math.round(v/max*78)):6, dt=new Date(c.d+"T00:00:00Z");
+    const day=shortDay.format(dt), date=dayDate.format(dt), dayName=fullDay.format(dt), dateName=fullDate.format(dt);
+    const label=S.lang==="tr"?`${dateName} ${dayName}: ${v} XP${c.today?", bugün":""}`:S.lang==="ar"?`${dayName}، ${dateName}: ${v} XP${c.today?"، اليوم":""}`:`${dayName}, ${dateName}: ${v} XP${c.today?", today":""}`;
+    return `<div class="bar ${v?"":"zero"} ${c.today?"today":""}" role="img" tabindex="0" aria-label="${label}" title="${label}"><b>${v||""}</b><i aria-hidden="true" style="--bar-height:${h}px"></i><span aria-hidden="true"><em>${day}</em><small>${date}</small></span></div>`;
+  }).join("");
 }
 function refreshHome(){
   renderHomeHero();
@@ -3427,8 +3450,8 @@ function finish(g){
     <span class="chip">+<span class="hl">${gained}</span> XP</span>
     ${badgeChips}`;
   const xpMsg = pct>=80
-    ? (S.lang==="ar" ? `أحسنت! +${gained} XP` : S.lang==="tr" ? `Harika! +${gained} XP` : `Nice! +${gained} XP`)
-    : (S.lang==="ar" ? `+${gained} XP · 80%+ يحافظ على سلسلتك` : S.lang==="tr" ? `+${gained} XP · %80+ seriyi korur` : `+${gained} XP · 80%+ keeps your daily streak`);
+    ? (S.lang==="ar" ? `أحسنت! \u200e+${gained} XP` : S.lang==="tr" ? `Harika! +${gained} XP` : `Nice! +${gained} XP`)
+    : (S.lang==="ar" ? `\u200e+${gained} XP · 80%+ يحافظ على سلسلتك` : S.lang==="tr" ? `+${gained} XP · %80+ seriyi korur` : `+${gained} XP · 80%+ keeps your daily streak`);
   $("#xpGain").textContent = xpMsg + (comboXP>0 ? ` (${comboXP} ${S.lang==="ar"?"مكافأة كومبو":S.lang==="tr"?"kombo bonusu":"combo bonus"})` : "");
   const rm=$("#resMasc");
   if(rm){ const md=pct>=80?"cheer":pct>=50?"happy":"sad";

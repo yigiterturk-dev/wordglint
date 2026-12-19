@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v56"; // v56: İngilizce konuşanlar için İngilizce tanım kursu (en→en)
+const CACHE = "yol-v58"; // v58: haftalık XP grafiği okunaklılık ve erişilebilirlik
 const ASSETS = [
   "./",
   "./index.html",
