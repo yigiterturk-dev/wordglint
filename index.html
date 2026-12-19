@@ -3610,8 +3610,10 @@ async function scoreCardBlob(){
   x.fillStyle="rgba(33,29,22,.05)";
   for(let yy=40; yy<1350; yy+=40) for(let xx=40; xx<1080; xx+=40){ x.beginPath(); x.arc(xx,yy,1.5,0,Math.PI*2); x.fill(); }
   x.strokeStyle="#dccdad"; x.lineWidth=3; roundRect(x,54,54,972,1242,42); x.stroke();
+  const RTL = S.lang==="ar", W=1080, X = v => RTL ? W-v : v;
   // uçak maskot
-  x.save(); x.translate(102,98); x.scale(1.95,1.95);
+  x.save();
+  if(RTL){ x.translate(W-102,98); x.scale(-1.95,1.95); } else { x.translate(102,98); x.scale(1.95,1.95); }
   const p=new Path2D();
   p.moveTo(14,58); p.lineTo(106,18); p.lineTo(80,104); p.lineTo(56,74); p.closePath();
   x.fillStyle="#fffaf0"; x.strokeStyle="#211d16"; x.lineWidth=3; x.lineJoin="round";
@@ -3621,33 +3623,34 @@ async function scoreCardBlob(){
   x.strokeStyle="#c9482a"; x.lineWidth=2.4; x.lineCap="round"; x.setLineDash([3,8]);
   x.beginPath(); x.moveTo(20,84); x.bezierCurveTo(40,104,68,110,96,104); x.stroke(); x.setLineDash([]);
   x.restore();
-  x.textAlign="left"; x.textBaseline="alphabetic";
+  x.textAlign=RTL?"right":"left"; x.textBaseline="alphabetic";
   // etiket
   x.fillStyle="#756a57"; x.font="600 38px "+UI;
   const lbl=(r.daily?T("DAILY · ","GÜNLÜK · ","يومي · "):"")+modeTitle(r.mode);
-  x.fillText(lbl,96,540);
+  x.fillText(lbl,X(96),540);
   // yüzde
   x.fillStyle = r.pct>=80 ? "#2f6b45" : r.pct>=50 ? "#a5651b" : "#b3392c";
   x.font="700 300px "+SER;
-  x.fillText(pctTxt(r.pct),88,846);
+  x.fillText(pctTxt(r.pct),X(88),846);
   // alt bilgi
   x.fillStyle="#211d16"; x.font="600 46px "+UI;
-  x.fillText(r.ok+" / "+r.total+T(" correct · "," doğru · "," صحيح · ")+PACKS[r.pack].name,96,946);
+  x.fillText(r.ok+" / "+r.total+T(" correct · "," doğru · "," صحيح · ")+PACKS[r.pack].name,X(96),946);
   // çipler
   const chips=[T("STREAK ","SERİ ","سلسلة ")+r.streak,T("LV ","SV ","المستوى ")+r.lvl].concat(r.bestCombo>=2?[(r.bestCombo+"x "+T("Combo","Kombo","كومبو"))]:[]);
-  let cx=96; const cy=1012;
+  let cx=RTL?W-96:96; const cy=1012;
   x.font="600 36px "+UI;
   chips.forEach(t=>{
     const w=x.measureText(t).width+56;
-    x.fillStyle="#fffaf0"; roundRect(x,cx,cy,w,84,42); x.fill();
-    x.strokeStyle="#dccdad"; x.lineWidth=2; roundRect(x,cx,cy,w,84,42); x.stroke();
-    x.fillStyle="#514839"; x.fillText(t,cx+28,cy+54);
-    cx+=w+20;
+    const bx=RTL?cx-w:cx;
+    x.fillStyle="#fffaf0"; roundRect(x,bx,cy,w,84,42); x.fill();
+    x.strokeStyle="#dccdad"; x.lineWidth=2; roundRect(x,bx,cy,w,84,42); x.stroke();
+    x.fillStyle="#514839"; x.fillText(t,RTL?cx-28:cx+28,cy+54);
+    cx+=RTL?-(w+20):(w+20);
   });
   // kelime işareti
-  x.font="700 84px "+SER; x.fillStyle="#211d16"; x.fillText("YOL",96,1262);
-  x.textAlign="right"; x.fillStyle="#756a57"; x.font="600 34px "+UI;
-  x.fillText(T("language, step by step","dil, adım adım","اللغة خطوة بخطوة"),984,1252);
+  x.textAlign=RTL?"right":"left"; x.font="700 84px "+SER; x.fillStyle="#211d16"; x.fillText("YOL",X(96),1262);
+  x.textAlign=RTL?"left":"right"; x.fillStyle="#756a57"; x.font="600 34px "+UI;
+  x.fillText(T("language, step by step","dil, adım adım","اللغة خطوة بخطوة"),RTL?96:984,1252);
   x.textAlign="left";
   return new Promise(res=>c.toBlob(res,"image/png"));
 }
