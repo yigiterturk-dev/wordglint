@@ -4165,7 +4165,7 @@ function renderPath(){
   const subUnits = pk==="course"
     ? cLvlLabel+" · "+T("grammar, sentences, dialogues","gramer, cümle, diyalog","قواعد وجمل وحوار")
     : T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime",PTH_UNIT+" كلمات لكل وحدة");
-  $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite","وحدة")} · ${subUnits}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam","خطوة مكتملة")} · ${done}/${u.length} ${T("units done","ünite bitti","وحدة مكتملة")} · ${T("60%+ unlocks the next","%60+ açar","+60% يفتح التالي")}`;
+  $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite","وحدة")} · ${subUnits}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam","خطوة مكتملة")} · ${done}/${u.length} ${T("units done","ünite bitti","وحدة مكتملة")} · ${T("60%+ unlocks the next","%60+ açar","\u200e60%+ يفتح التالي")}`;
   renderPathChips();
   let html="";
   const weak=weakList();

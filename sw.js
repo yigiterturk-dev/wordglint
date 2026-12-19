@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v58"; // v58: haftalık XP grafiği okunaklılık ve erişilebilirlik
+const CACHE = "yol-v59"; // v59: Arapça yol alt satırında yüzde işareti
 const ASSETS = [
   "./",
   "./index.html",
