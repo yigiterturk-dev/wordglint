@@ -35,10 +35,24 @@ Gerçek içerik; uydurma sayı yok.
 | 05 | حافظ على السلسلة، وارتقِ | عشر دقائق كل يوم: سلسلة، مستوى، نقاط. |
 | 06 | شارك نتيجتك، وتفوّق على صديق | نفس الكلمات، رابط مبارزة — تفوّق على صديقك. |
 
+## Üretilen set — İngilizce
+
+`store/ios/screenshots-6.9/en/`
+
+İngilizce arayüz + İngilizce kursu (tanım odaklı) artık açık:
+`COURSE_OFFER.en = ["de","en"]`. İngilizce konuşan biri ya Almanca ya da
+İngilizce kelimelerin İngilizce tanımlarını çalışabilir.
+
+| # | Başlık | Alt satır |
+|---|--------|-----------|
+| 01 | English in 150 units | From A1 to C1: words, listening, sentences. |
+| 02 | See the word, pick the meaning | Four options, one right — instant feedback. |
+| 03 | Every word has a real sentence | Meaning, example and pronunciation — offline. |
+| 04 | Read with stories | Short stories from A1, with questions. |
+| 05 | Keep the streak, level up | Ten minutes a day: streak, level, XP. |
+| 06 | Share your score, beat a friend | Same deck, a duel link — beat your friend. |
+
 ## Sıradaki
 
-- **EN seti** — İngilizce arayüzde uygulama yalnız Almanca kursu açıyor
-  (`COURSE_OFFER.en = ["de"]`). EN mağaza için iki yol var: (a) "Yol: German
-  A1–B1" seti, (b) İngilizce kursu İngilizce arayüzle açan akış (en→en veya
-  ayrı arayüz dili). Karar bekliyor.
 - **6.5" (1242 × 2688)** — gerekirse aynı şablonla üretilir.
+- **Rusça / İspanyolca** — içerik hazır oldukça aynı şablon.

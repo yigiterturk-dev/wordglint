@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v55"; // v55: yeni Yol ikonu (koyu) ve açılış ekranı
+const CACHE = "yol-v56"; // v56: İngilizce konuşanlar için İngilizce tanım kursu (en→en)
 const ASSETS = [
   "./",
   "./index.html",
