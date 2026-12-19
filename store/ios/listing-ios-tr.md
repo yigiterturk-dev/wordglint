@@ -2,7 +2,7 @@
 
 **Uygulama adı:** Yol: İngilizce A1–C1
 **Alt başlık:** Gramer, konuşma, hikâyeler
-**Tanıtım metni:** Adım adım İngilizce — A1'den C1'e, çevrimdışı. Arapça ve Türkçe destekli.
+**Tanıtım metni:** Adım adım İngilizce — A1'den C1'e, çevrimdışı. Arapça ve Türkçe destekli; Arapça arayüz tamamen sağdan sola.
 
 **Açıklama:**
 Yol, Arapça ve Türkçe konuşanlar için A1'den C1'e tam bir İngilizce kursu.

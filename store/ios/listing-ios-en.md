@@ -2,7 +2,7 @@
 
 **App name:** Yol: English A1–C1
 **Subtitle:** Grammar, speaking, stories
-**Promotional text:** Learn English step by step — A1 to C1, offline. Interface in Arabic, Turkish or English.
+**Promotional text:** Learn English step by step — A1 to C1, offline. Interface in Arabic, Turkish or English — the Arabic interface is fully right-to-left.
 
 **Description:**
 Yol is a complete English course from A1 to C1, built for Arabic and Turkish speakers.
@@ -14,7 +14,8 @@ Yol is a complete English course from A1 to C1, built for Arabic and Turkish spe
 • Grammar reference with 150 patterns
 • Daily quests, streaks, XP and weekly progress
 • Works offline. No account, no ads, no tracking.
-• Interface in Arabic, Turkish or English; English definitions for English speakers
+• Interface in Arabic, Turkish or English; the Arabic interface is fully right-to-left
+• English definitions for English speakers
 
 Start with real beginner words, build sentences, then speak. Your progress stays on your device.
 
