@@ -10,6 +10,10 @@ npm run sync          # web dosyalarını native/www ve iOS public'e kopyalar
 open ios/App/App.xcodeproj
 ```
 
+> Komut satırından `xcodebuild` "requires Xcode" derse:
+> `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`
+> (veya Xcode → Settings → Locations → Command Line Tools → Xcode)
+
 ## 2. Xcode'da imzalama
 - Hedef **App** → **Signing & Capabilities**
 - **Team**: kendi Developer hesabın
@@ -39,6 +43,13 @@ appstoreconnect.apple.com → Apps → **+** → New App
 | Screenshots 6.7" | `screenshots-6.7/<dil>/` — `tr/`, `ar/`, `en/` (1290×2796; 6.9" setinin ölçekli kopyası) |
 | App icon | `app-icon-1024.png` (projede de güncel) |
 | Export compliance | Info.plist'te şifreleme yok |
+
+## 3.5 Doğrulama (bu repoda yapıldı)
+- Simülatör Debug build: **BUILD SUCCEEDED**
+- İmzasız Release archive: **ARCHIVE SUCCEEDED** (`generic/platform=iOS`)
+- `native/www` + `ios/App/App/public` en son web (RTL + PNG ikonlar) ile senkron.
+- 6.9" / 6.7" / 6.5" setleri `tr/ar/en` hazır; sürüm notları `release-notes.md`.
+- Gizlilik politikası 20 Aralık 2026 itibarıyla güncel (reklam yok).
 
 ## 4. Yükleme
 Xcode → cihaz **Any iOS Device (arm64)** → **Product → Archive** → Organizer
