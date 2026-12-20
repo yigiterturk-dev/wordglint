@@ -52,7 +52,14 @@ Gerçek içerik; uydurma sayı yok.
 | 05 | Keep the streak, level up | Ten minutes a day: streak, level, XP. |
 | 06 | Share your score, beat a friend | Same deck, a duel link — beat your friend. |
 
+## Üretilen set — 6.5" (1242 × 2688)
+
+`store/ios/screenshots-6.5/<dil>/` — 6.9" setinin aynı tasarımla ölçeklenmiş kopyası (`tr/`, `ar/`, `en/`).
+
+## Üretilen set — 6.7" (1290 × 2796)
+
+`store/ios/screenshots-6.7/<dil>/` — 6.9" setinin aynı tasarımla ölçeklenmiş kopyası (`tr/`, `ar/`, `en/`).
+
 ## Sıradaki
 
-- **6.5" (1242 × 2688)** — gerekirse aynı şablonla üretilir.
 - **Rusça / İspanyolca** — içerik hazır oldukça aynı şablon.
