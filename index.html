@@ -3939,9 +3939,16 @@ const VAPID="BHONSxha8RdQ9nuiDq8aR2jFzTgLpLbnRijTzdZDBXaTzRBa_yYANwY-AIFYwc7Wnyi
 const LN=NATIVE_FREE&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
 const REM_OK=NATIVE_FREE?!!LN:(LIVE&&"PushManager" in window&&"Notification" in window&&"serviceWorker" in navigator);
 const REM_IDS=[1,2,3,4,5,6,7].map(id=>({id}));
+function b64ToU8(s){
+  const pad="=".repeat((4-s.length%4)%4), b=(s+pad).replace(/-/g,"+").replace(/_/g,"/");
+  const raw=atob(b), out=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++) out[i]=raw.charCodeAt(i);
+  return out;
+}
 async function pushSub(){
   const pm=(await navigator.serviceWorker.ready).pushManager;
-  return (await pm.getSubscription())||pm.subscribe({userVisibleOnly:true,applicationServerKey:VAPID});
+  if(!pm) throw new Error("no push manager");
+  return (await pm.getSubscription())||pm.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(VAPID)});
 }
 function pushPost(path,body){ return fetch(YOL_API+"/push/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>{ if(!r.ok) throw new Error(r.status); }); }
 async function remPush(){

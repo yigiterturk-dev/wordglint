@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v68"; // v68: web push VAPID BufferSource (Safari uyumu)
+const CACHE = "yol-v69"; // v69: web push VAPID BufferSource
 const ASSETS = [
   "./",
   "./index.html",
