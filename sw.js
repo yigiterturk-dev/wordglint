@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v66"; // v66: kil ikonlar PNG (iOS WebP decode güvenliği)
+const CACHE = "yol-v67"; // v67: web/PWA cila (warm arka plan, zoom, canonical, h1)
 const ASSETS = [
   "./",
   "./index.html",
@@ -35,6 +35,10 @@ const ASSETS = [
   "./brand/ic/books.png",
   "./brand/ic/bolt.png",
   "./brand/ic/star.png",
+  "./fonts/fraunces-latin.woff2",
+  "./fonts/fraunces-latin-ext.woff2",
+  "./fonts/schibsted-latin.woff2",
+  "./fonts/schibsted-latin-ext.woff2",
 ];
 
 self.addEventListener("install", (e) => {

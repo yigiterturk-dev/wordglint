@@ -2,13 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f3ecdf" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Yol" />
 <link rel="manifest" href="manifest.webmanifest" />
+<link rel="canonical" href="https://yol.nocturndev.com/" />
+<meta name="color-scheme" content="light" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Yol","alternateName":"Yol — English A1–C1","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://yol.nocturndev.com/","description":"A1–C1 English path: words, listening, sentences and unit tests. Works offline. Arabic, Turkish and English interface.","inLanguage":["en","tr","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="icon" href="icons/icon-192.png" />
 <title>Yol — English, step by step</title>
@@ -36,14 +39,15 @@
     --track:#e7dcc8;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   html,body{margin:0;height:100%;width:100%;max-width:100%;overflow-x:hidden}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     color:var(--ink); overflow:hidden; user-select:none;
     display:flex; justify-content:center;
     background:
-      radial-gradient(900px 520px at 80% -10%, #3a1d5e 0%, transparent 55%),
-      radial-gradient(700px 500px at 0% 110%, #4a1442 0%, transparent 50%),
+      radial-gradient(900px 520px at 80% -10%, rgba(169,67,43,.10), transparent 55%),
+      radial-gradient(700px 500px at 0% 110%, rgba(56,100,94,.09), transparent 50%),
       var(--bg);
   }
   @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
@@ -1398,6 +1402,7 @@
 </style>
 </head>
 <body>
+<h1 class="sr-only">Yol — Learn English A1–C1, offline</h1>
 <div class="app">
 
   <div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
