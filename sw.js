@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v64"; // v64: native Pro ekranında fiyat yerine "yakında"
+const CACHE = "yol-v65"; // v65: bildirim izni yalnız kullanıcı isteyince
 const ASSETS = [
   "./",
   "./index.html",

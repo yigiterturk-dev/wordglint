@@ -3941,13 +3941,15 @@ async function pushSub(){
 function pushPost(path,body){ return fetch(YOL_API+"/push/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>{ if(!r.ok) throw new Error(r.status); }); }
 async function remPush(){
   const last=LS.get("lesDay",null)||today();
-  if(LN){ // uygulama açılmazsa 7 gün sonra kendiliğinden susar
+  if(LN){ // izin yoksa schedule() OS izin penceresini kendiliğinden açmasın; izin yalnız kullanıcı açınca istenir
+    const perm=await LN.checkPermissions().catch(()=>null);
+    if(!perm||(perm.display!=="granted"&&perm.display!=="provisional")) return;
     await LN.cancel({notifications:REM_IDS});
     const body=T("Your lesson for today is waiting. Keep your streak!","Bugünkü dersin seni bekliyor. Serini koru!","درس اليوم بانتظارك. حافظ على سلسلتك!"), list=[];
     REM_IDS.forEach(({id})=>{ const at=new Date(); /* eklenti yalnız Date kabul eder, ISO metin değil */ at.setDate(at.getDate()+id-1); at.setHours(19,0,0,0);
       if(at<=new Date()||(id===1&&last===today())) return;
       list.push({id,title:"Yol",body,schedule:{at}}); });
-    await LN.schedule({notifications:list});
+    if(list.length) await LN.schedule({notifications:list});
   } else await pushPost("sync",{sub:(await pushSub()).toJSON(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone,lang:S.lang,last});
 }
 function remSync(){ // izin geri alındıysa sessizce kapat; ağ hatasında bir sonraki açılış dener
