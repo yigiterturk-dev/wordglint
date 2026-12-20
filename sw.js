@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v63"; // v63: Arapça paylaşım kartı aynalı
+const CACHE = "yol-v64"; // v64: native Pro ekranında fiyat yerine "yakında"
 const ASSETS = [
   "./",
   "./index.html",

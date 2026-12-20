@@ -3843,8 +3843,8 @@ function renderPro(){
       <li><span class="pli">${YI.target}</span>${T("Support new stories and levels","Yeni hikâye ve seviyeleri destekle","ادعم القصص والمستويات الجديدة")}</li>
       <li><span class="pli">${YI.ban}</span>${T("No ads, ever","Reklamsız","بدون إعلانات")}</li>
     </ul>
-    <div class="proPrice">${st?proStatus():T("Lifetime · $9.99","Ömür boyu · $9.99","مدى الحياة · 9.99$")}</div>
-    ${st?`<div class="proActive">✓ ${proStatus()}</div>`:(NATIVE_FREE?`<div class="proActive">${T("Pro is coming soon","Pro yakında","Pro قريبًا")}</div>`:`<button class="btn primary" onclick="proContact()">${T("Contact to buy","Satın almak için yaz","تواصل للشراء")}</button>
+    <div class="proPrice">${st?proStatus():(NATIVE_FREE?T("Coming soon","Yakında","قريبًا"):T("Lifetime · $9.99","Ömür boyu · $9.99","مدى الحياة · 9.99$"))}</div>
+    ${st?`<div class="proActive">✓ ${proStatus()}</div>`:(NATIVE_FREE?``:`<button class="btn primary" onclick="proContact()">${T("Contact to buy","Satın almak için yaz","تواصل للشراء")}</button>
       <div class="proRedeem"><input id="proCode" placeholder="YOL-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn ghost" onclick="redeemPro()">${T("Activate","Etkinleştir","تفعيل")}</button></div>
       <div id="proMsg" class="faint" style="margin-top:8px;min-height:18px"></div>`)}`;
 }
