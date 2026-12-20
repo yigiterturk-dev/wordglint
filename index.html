@@ -2459,7 +2459,7 @@ function shake(scrId){
 }
 
 /* v39: maskot — 3D kâğıt uçak görselleri (Higgsfield), üç ruh hali (happy / cheer / sad) */
-function mascot(mood){ mood=mood||"happy"; return `<img class="masc m-${mood}" src="brand/masc-${mood}.webp" alt="" aria-hidden="true" decoding="async">`; }
+function mascot(mood){ mood=mood||"happy"; return `<img class="masc m-${mood}" src="brand/masc-${mood}.png" alt="" aria-hidden="true" decoding="async">`; }
 const CONF=["#c4532f","#f2b33d","#3d7a70","#5c9a5e","#e88b6f"];
 function rainBolts(){
   if(RM) return;
@@ -2596,8 +2596,8 @@ const YI={
   arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg>',
   plane:'<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 58 106 18 80 104 56 74Z" fill="#fffaf0"/><path d="M14 58 56 74 106 18"/><path d="M56 74 52 94"/><path d="M19 82c16 12 36 16 54 12" stroke="#c9482a" stroke-width="2" stroke-dasharray="2 5"/><circle cx="74" cy="94" r="2.8" fill="#c9482a" stroke="none"/></svg>'
 };
-/* v40: 3D kil ikonlar (Higgsfield Seedream, yeşil perde kesimi) — brand/ic/*.webp */
-const YIC=Object.fromEntries(["flame","map","cal","book","target","repeat","layers","eye","bulb","pen","clock","paper","speech","cap","books","bolt","star"].map(n=>[n,`<img class="yic" src="brand/ic/${n}.webp" alt="" aria-hidden="true" decoding="async">`]));
+/* v40: 3D kil ikonlar (Higgsfield Seedream, yeşil perde kesimi) — brand/ic/*.png */
+const YIC=Object.fromEntries(["flame","map","cal","book","target","repeat","layers","eye","bulb","pen","clock","paper","speech","cap","books","bolt","star"].map(n=>[n,`<img class="yic" src="brand/ic/${n}.png" alt="" aria-hidden="true" decoding="async">`]));
 const MODE_ICON={order:"layers",recog:"eye",mean:"bulb",write:"pen",time:"clock",exam:"paper"};
 function packIcon(k){ return ({course:YIC.book,cefr:YIC.map,core:YIC.speech,academic:YIC.cap,exam:YIC.books,mix:YIC.bolt,fav:YIC.star,weak:YIC.repeat})[k]||""; }
 
