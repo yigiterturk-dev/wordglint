@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v67"; // v67: web/PWA cila (warm arka plan, zoom, canonical, h1)
+const CACHE = "yol-v68"; // v68: web push VAPID BufferSource (Safari uyumu)
 const ASSETS = [
   "./",
   "./index.html",
