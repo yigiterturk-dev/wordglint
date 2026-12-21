@@ -2610,6 +2610,12 @@ function fcMetaTick(){ if(FCM.date!==today()){ FCM={date:today(),newCount:0}; LS
 function fcKey(pk,w,dir){ return pk+"|"+w+"|"+dir; }
 const CARD_DECKS=[
   {id:"course", pk:"course", label:"Course", labelTr:"Kurs", labelAr:"الدورة"},
+  {id:"work", pk:"course", units:["a1-11","a2-06","b1-26","b2-23","c1-20"], exclude:["hospital","doctor","nurse","lesson","study","help","school"], label:"Work", labelTr:"İş", labelAr:"العمل"},
+  {id:"travel", pk:"course", units:["a1-15","a2-10","a2-27","b1-25","b2-28"], label:"Travel", labelTr:"Seyahat", labelAr:"السفر"},
+  {id:"health", pk:"course", units:["a1-17","a2-05","a2-28","b1-27","b2-27"], label:"Health", labelTr:"Sağlık", labelAr:"الصحة"},
+  {id:"tech", pk:"course", units:["a2-25","b2-24","c1-21","c1-26"], label:"Technology", labelTr:"Teknoloji", labelAr:"التقنية"},
+  {id:"environment", pk:"course", units:["b1-28","b2-25","c1-25"], exclude:["property","analysis","least"], label:"Environment", labelTr:"Çevre", labelAr:"البيئة"},
+  {id:"culture", pk:"course", units:["b2-26","c1-24","c1-27"], exclude:["particular","lower"], label:"Culture", labelTr:"Kültür", labelAr:"الثقافة"},
   {id:"cefr", pk:"cefr", label:"A1–C1"},
   {id:"a1", pk:"cefr", lvl:"A1", label:"A1"},
   {id:"a2", pk:"cefr", lvl:"A2", label:"A2"},
@@ -2626,7 +2632,16 @@ function cardDeck(){
 }
 function deckLabel(d){ return S.lang==="ar"?(d.labelAr||d.label):S.lang==="tr"?(d.labelTr||d.label):d.label; }
 function deckName(d){ if(d.id==="course"&&PACKS.course) return PACKS.course.name; return deckLabel(d); }
-function deckWords(deck){ const p=PACKS[deck.pk]; return ((p&&p.words)||[]).filter(o=>!deck.lvl||o.lvl===deck.lvl); }
+function deckWords(deck){
+  const p=PACKS[deck.pk]; let words=((p&&p.words)||[]);
+  if(deck.units&&PACKS.course&&PACKS.course.units){
+    const want=new Set(); PACKS.course.units.filter(u=>deck.units.includes(u.id)).forEach(u=>(u.words||[]).forEach(o=>want.add(o.w)));
+    words=words.filter(o=>want.has(o.w));
+  }
+  if(deck.lvl) words=words.filter(o=>o.lvl===deck.lvl);
+  if(deck.exclude) words=words.filter(o=>!deck.exclude.includes(o.w));
+  return words;
+}
 function fcCounts(deck){
   fcMetaTick();
   const now=Date.now(), due=[], byWord=new Map();
