@@ -1351,6 +1351,28 @@
   #dictSeg::-webkit-scrollbar{display:none}
   #dictSeg button{flex:0 0 auto;white-space:nowrap;padding:0 14px;height:40px;font-size:13px}
 
+  /* ===== v70: Flashcards ===== */
+  .fcbar{height:6px;background:var(--track);border-radius:99px;overflow:hidden;margin:8px 0 14px;flex:0 0 auto}
+  .fcbar i{display:block;height:100%;width:0;background:var(--spark1);border-radius:99px;transition:width .2s}
+  .fcstage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:0;padding:4px 0 12px}
+  .fccard{width:100%;max-width:420px;min-height:300px;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;box-shadow:0 14px 30px -24px rgba(40,36,30,.55),0 2px 0 var(--edge);cursor:pointer}
+  .fccard.back{cursor:default}
+  .fckind{font-family:var(--disp);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink3)}
+  .fcword{font-family:var(--serif);font-size:min(14vw,58px);font-weight:700;line-height:1.05;color:var(--ink);direction:ltr;overflow-wrap:anywhere;max-width:100%}
+  .fcmean{font-size:22px;font-weight:600;line-height:1.4;color:var(--ink);max-width:100%}
+  .fcex{font-size:14px;font-style:italic;color:var(--ink2);line-height:1.5;direction:ltr;text-align:center;max-width:100%;overflow-wrap:anywhere}
+  .fchint{font-size:12px;color:var(--ink3);line-height:1.4;max-width:34ch}
+  .fcaudio{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--ink2);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+  .fcaudio svg{width:18px;height:18px}
+  .fcshow{width:100%;max-width:420px}
+  .fcratings{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;max-width:420px}
+  .fcratings button{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 4px;font-family:var(--disp);font-size:12px;font-weight:700;cursor:pointer;color:var(--ink);box-shadow:0 2px 0 var(--edge)}
+  .fcratings button small{display:block;margin-top:3px;font-family:var(--ui);font-size:9px;font-weight:500;color:var(--ink3)}
+  .fcratings .again{color:var(--miss)} .fcratings .hard{color:#a5651b} .fcratings .good{color:var(--cool)} .fcratings .easy{color:var(--mint)}
+  .fcempty{width:100%;max-width:420px;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+  .fcempty .fcemoji{font-size:38px;line-height:1}
+  .fcempty b{font-family:var(--serif);font-size:22px}
+  .fcempty .faint{font-size:13px;line-height:1.5}
   /* ===== v60: Arapça RTL — ayna yerleşim ===== */
   html[dir="rtl"] .opt,html[dir="rtl"] .lopt,html[dir="rtl"] .mopt,
   html[dir="rtl"] .langrow,html[dir="rtl"] .usrow,html[dir="rtl"] .stopt,
@@ -1396,6 +1418,8 @@
   html[dir="rtl"] .recogprog,html[dir="rtl"] #fCount{direction:ltr;unicode-bidi:isolate}
   html[dir="rtl"] .recogrow{direction:ltr}
   html[dir="rtl"] .ltype button svg{transform:scaleX(-1)}
+  html[dir="rtl"] #fcPack{margin-left:0;margin-right:auto}
+  html[dir="rtl"] .fcword,html[dir="rtl"] .fcex{direction:ltr}
   html[dir="rtl"] .gname{direction:ltr;unicode-bidi:isolate}
   html[dir="rtl"] .qMeta{direction:ltr;unicode-bidi:isolate;text-align:right}
   html[dir="rtl"] .btile .q{right:auto;left:10px}
@@ -1449,6 +1473,7 @@
     <div class="scroll">
       <div class="daily pathcard" id="pathCard" onclick="openPath()"></div>
       <div class="daily" id="dailyCard" onclick="startDaily()"></div>
+      <div class="daily" id="cardsCard" onclick="openCards()"></div>
       <div class="daily" id="storiesCard" onclick="openStories()"></div>
       <div class="daily" id="questsCard" onclick="openQuests()"></div>
       <div class="daily" id="mistakesCard" onclick="openMistakes()"></div>
@@ -1485,6 +1510,14 @@
       </div>
       <button class="btn primary" onclick="start()">Start</button>
     </div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="cards" class="screen">
+    <div class="backrow"><div class="bk" onclick="closeCards()">‹</div><h2 id="cardsTitle">Flashcards</h2><span class="faint" id="fcPack" style="margin-left:auto;font-size:12px"></span></div>
+    <div class="fcbar"><i id="fcBar"></i></div>
+    <div class="fcstage" id="fcStage"></div>
+    <div class="fcbottom" id="fcBottom"></div>
   </section>
 
   <!-- FLASH -->
@@ -1702,6 +1735,7 @@
     <div class="setlbl">Study</div>
     <div class="setgroup">
       <div class="setrow">Show meanings <div class="sw" id="swMean" onclick="toggleMean()"><i></i></div></div>
+      <div class="setrow" onclick="openCards()" style="cursor:pointer"><span id="setFcLbl">Flashcards</span> <span class="faint"><span id="setFcN">—</span> ›</span></div>
       <div class="setrow" onclick="cycleGoal()" style="cursor:pointer">Your goal <span class="faint"><span id="setGoal">—</span> ›</span></div>
       <div class="setrow" onclick="openCourseSetup()" style="cursor:pointer"><span id="setLangLabel">Language &amp; course</span> <span class="faint"><span id="setLang">English</span> · <span id="setCourse">—</span> ›</span></div>
       <div class="setrow" id="shareCourseRow" onclick="shareCourseLink()" style="cursor:pointer"><span id="shareCourseLbl">Share this course</span> <span class="faint">›</span></div>
@@ -2281,8 +2315,8 @@ let diff=0; // v5: zorluk filtresi — 0=hepsi, 1=temel, 2=orta, 3=ileri (yalnı
    Anahtar "paket:kelime" → {seen, wrong, last}. Her görünüm seen++, her yanlış wrong++.
    Kelime nesnesinde p varsa (mix / zayıf destesi) kaynak paketin anahtarı kullanılır. */
 let SRS=LS.get("srs",{}); if(typeof SRS!=="object"||!SRS) SRS={};
-function srsTouch(o,correct){
-  const k=(o.p||rPack)+":"+o.w;
+function srsTouch(o,correct,pk){
+  const k=(pk||o.p||rPack)+":"+o.w;
   const st=SRS[k]||(SRS[k]={seen:0,wrong:0,last:""});
   st.seen++; if(!correct){ st.wrong++; st.cs=0; } else { st.cs=(st.cs||0)+1; } st.last=today();
   // v7: cs = ardışık doğru sayısı (yanlışta sıfırlanır) — "öğrenildi" kuralının temeli
@@ -2559,6 +2593,209 @@ function fillBadges(){
   }).join("");
 }
 
+/* ============ FLASHCARDS (v70) ============
+   Aktif hatırlama + aralıklı tekrar. Kart yönü: rec (kelime→anlam), prod (anlam→kelime).
+   rec 2 başarılı tekrardan sonra prod'a geçer. Günde 10 yeni kart, oturumda en çok 30 kart. */
+let FC=LS.get("fc",{}); if(!FC||typeof FC!=="object") FC={};
+let FCM=LS.get("fcmeta",{}); if(!FCM||typeof FCM!=="object") FCM={date:today(),newCount:0};
+let fcQueue=[], fcPos=0, fcCur=null, fcRevealed=false, fcStats={done:0,again:0}, fcStreakDone=false;
+const FC_NEW=10, FC_MAX=30, FC_DUE=60;
+function fcMetaTick(){ if(FCM.date!==today()){ FCM={date:today(),newCount:0}; LS.set("fcmeta",FCM); } }
+function fcKey(pk,w,dir){ return pk+"|"+w+"|"+dir; }
+function cardsPack(){
+  for(const pk of [pthPack,pack,"course","cefr"]){ const p=PACKS[pk]; if(p&&p.words&&p.words.length) return pk; }
+  return null;
+}
+function fcWords(pk){ const p=PACKS[pk]; return (p&&p.words)||[]; }
+function fcCounts(pk){
+  if(!pk) return {due:0,new:0,newLeft:0};
+  fcMetaTick();
+  const now=Date.now(), due=[];
+  const byWord=new Map(); fcWords(pk).forEach(o=>byWord.set(o.w,o));
+  for(const st of Object.values(FC)){
+    if(!st||st.pk!==pk||!st.due||st.due>now) continue;
+    const o=byWord.get(st.w); if(!o) continue;
+    if(st.dir==="prod") due.push(st);
+    else if((st.ok||0)>=2 && !FC[fcKey(pk,st.w,"prod")]) due.push(st);
+    else if((st.ok||0)<2) due.push(st);
+  }
+  const newLeft=Math.max(0,FC_NEW-(FCM.date===today()?FCM.newCount||0:0));
+  const fresh=fcWords(pk).filter(o=>!FC[fcKey(pk,o.w,"rec")]).length;
+  return {due:due.length,new:fresh,newLeft};
+}
+function fcDueCards(pk){
+  const now=Date.now(), out=[], byWord=new Map();
+  fcWords(pk).forEach(o=>byWord.set(o.w,o));
+  for(const st of Object.values(FC)){
+    if(!st||st.pk!==pk||!st.due||st.due>now) continue;
+    const o=byWord.get(st.w); if(!o) continue;
+    if(st.dir==="prod"){ out.push({pk,w:st.w,dir:"prod",o,rec:st}); continue; }
+    if((st.ok||0)>=2 && !FC[fcKey(pk,st.w,"prod")]) out.push({pk,w:st.w,dir:"prod",o,rec:st,convert:true});
+    else if((st.ok||0)<2) out.push({pk,w:st.w,dir:"rec",o,rec:st});
+  }
+  return out.sort((a,b)=>((a.rec&&a.rec.due)||0)-((b.rec&&b.rec.due)||0));
+}
+function fcNewCards(pk){
+  const list=fcWords(pk).filter(o=>!FC[fcKey(pk,o.w,"rec")]);
+  list.sort((a,b)=>((SRS[pk+":"+b.w]&&SRS[pk+":"+b.w].wrong)||0)-((SRS[pk+":"+a.w]&&SRS[pk+":"+a.w].wrong)||0));
+  return list;
+}
+function fcBuild(pk){
+  fcMetaTick();
+  const due=fcDueCards(pk).slice(0,FC_DUE);
+  const fresh=fcNewCards(pk).slice(0,Math.max(0,FC_NEW-(FCM.date===today()?FCM.newCount||0:0)));
+  const q=[]; let i=0,j=0;
+  while((i<due.length||j<fresh.length)&&q.length<FC_MAX){
+    if(i<due.length) q.push(due[i++]);
+    if(j<fresh.length){ q.push({pk,w:fresh[j].w,dir:"rec",o:fresh[j],isNew:true}); j++; }
+  }
+  return q;
+}
+function renderCardsCard(){
+  const el=$("#cardsCard"), sn=$("#setFcN"), sl=$("#setFcLbl");
+  if(sl) sl.textContent=T("Flashcards","Kartlar","البطاقات");
+  if(!el) return;
+  const pk=cardsPack();
+  if(!pk){ el.style.display="none"; if(sn) sn.textContent="—"; return; }
+  el.style.display="";
+  const c=fcCounts(pk), fresh=Math.min(c.new,c.newLeft), left=c.due+fresh;
+  el.innerHTML=`<span class="emo">${YIC.book}</span>
+    <span class="t"><b>${T("Flashcards","Kartlar","البطاقات")}</b>
+    <div class="d">${c.due} ${T("due","tekrar","للمراجعة")} · ${fresh} ${T("new","yeni","جديد")} · ${esc(PACKS[pk].name)}</div></span>
+    <span class="badge ${left?'':'done'}">${left?T("Start","Başla","ابدأ"):T("Done ✓","Bitti ✓","تم ✓")}</span>`;
+  if(sn) sn.textContent=c.due?String(c.due):"—";
+}
+function openCards(){
+  const pk=cardsPack(); if(!pk) return;
+  fcMetaTick();
+  fcQueue=fcBuild(pk); fcPos=0; fcRevealed=false; fcCur=null; fcStats={done:0,again:0}; fcStreakDone=false;
+  const t=$("#cardsTitle"); if(t) t.textContent=T("Flashcards","Kartlar","البطاقات");
+  go("cards"); fcRender();
+}
+function closeCards(){ fcCur=null; go("home"); refreshHome(); }
+function fcSpeak(){
+  if(!fcCur) return;
+  try{ const u=new SpeechSynthesisUtterance(fcCur.o.w); u.lang="en-US"; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
+}
+function fcBlank(s,w){
+  if(!s||!w) return s||"";
+  const e=w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  return s.replace(new RegExp("\\b"+e+"\\b","i"),"____");
+}
+function fmtDays(d){
+  if(!d||d<1) return T("10 min","10 dk","10 د");
+  if(d<30) return Math.round(d)+" "+T("days","gün","يوم");
+  if(d<365) return Math.round(d/30)+" "+T("months","ay","شهر");
+  return (d/365).toFixed(1)+" "+T("years","yıl","سنة");
+}
+function fcNextLabel(s,r){
+  if(r===0) return T("10 min","10 dk","10 د");
+  const ease=(s&&s.ease)||2.5, ivl=(s&&s.ivl)||0;
+  if(r===1) return fmtDays(ivl?Math.max(1,ivl*1.2):1);
+  if(r===2) return fmtDays(ivl?Math.max(1,ivl*ease):1);
+  return fmtDays(ivl?Math.max(4,ivl*ease*1.3):4);
+}
+function fcRender(){
+  const stage=$("#fcStage"), bottom=$("#fcBottom"), bar=$("#fcBar"), pl=$("#fcPack");
+  if(!stage) return;
+  if(!fcQueue.length){
+    if(bar) bar.style.width="0%"; if(pl) pl.textContent="";
+    const pk=cardsPack(), c=pk?fcCounts(pk):{due:0,new:0,newLeft:0};
+    stage.innerHTML=`<div class="fcempty"><div class="fcemoji">🌙</div><b>${T("No cards for today","Bugünlük kart yok","لا بطاقات اليوم")}</b>
+      <div class="faint">${c.due} ${T("due","tekrar","للمراجعة")} · ${Math.min(c.new,c.newLeft)} ${T("new","yeni","جديد")}</div>
+      <div class="fchint">${T("Active recall + spaced repetition. 10 new cards a day.","Aktif hatırlama + aralıklı tekrar. Günde 10 yeni kart.","استدعاء نشط + تكرار متباعد. 10 بطاقات جديدة يوميًا.")}</div></div>`;
+    bottom.innerHTML=`<button class="btn primary" onclick="closeCards()">${T("Close","Kapat","إغلاق")}</button>`;
+    return;
+  }
+  if(fcPos>=fcQueue.length || fcStats.done>=FC_MAX){ fcDone(); return; }
+  fcCur=fcQueue[fcPos];
+  const pk=fcCur.pk, o=fcCur.o, isProd=fcCur.dir==="prod";
+  if(pl) pl.textContent=`${PACKS[pk]?PACKS[pk].name:""} · ${fcPos+1}/${fcQueue.length}`;
+  if(bar) bar.style.width=(fcPos/fcQueue.length*100)+"%";
+  const mean=o.m||o.d||o.ar||o.tr||"";
+  const ex=o.s||"";
+  const langLabel=isProd?(S.lang==="ar"?"العربية → الإنجليزية":S.lang==="tr"?"Türkçe → İngilizce":"Meaning → English"):(S.lang==="ar"?"الإنجليزية → العربية":S.lang==="tr"?"İngilizce → Türkçe":"English → meaning");
+  const kind=`<div class="fckind">${esc(langLabel)}${o.lvl?" · "+esc(o.lvl):""}${fcCur.isNew?" · "+T("new","yeni","جديد"):""}</div>`;
+  if(!fcRevealed){
+    stage.innerHTML=`<div class="fccard" onclick="fcReveal()">
+      ${kind}
+      ${isProd
+        ? `<div class="fcmean" dir="auto">${esc(mean)}</div>${ex?`<div class="fcex" dir="ltr">${esc(fcBlank(ex,o.w))}</div>`:""}`
+        : `<div class="fcword" dir="ltr">${esc(o.w)}</div><button class="fcaudio" onclick="event.stopPropagation();fcSpeak()" aria-label="Listen">${YI.spk}</button>`}
+      <div class="fchint">${isProd?T("Recall the word, then reveal","Kelimeyi hatırla, sonra aç","تذكّر الكلمة ثم اكشف"):T("Recall the meaning, then reveal","Anlamı hatırla, sonra aç","تذكّر المعنى ثم اكشف")}</div>
+    </div>`;
+    bottom.innerHTML=`<button class="btn primary fcshow" onclick="fcReveal()">${T("Show answer","Cevabı göster","أظهر الإجابة")}</button>`;
+    return;
+  }
+  stage.innerHTML=`<div class="fccard back">
+    ${kind}
+    <div class="fcword" dir="ltr">${esc(o.w)}</div>
+    <div class="fcmean" dir="auto">${esc(mean)}</div>
+    ${ex?`<div class="fcex" dir="ltr">${esc(ex)}</div>`:""}
+    <button class="fcaudio" onclick="fcSpeak()" aria-label="Listen">${YI.spk}</button>
+  </div>`;
+  const st=FC[fcKey(pk,o.w,fcCur.dir)]||null;
+  bottom.innerHTML=`<div class="fcratings">
+    <button class="again" onclick="fcRate(0)"><b>${T("Again","Tekrar","مجددًا")}</b><small>${fcNextLabel(st,0)}</small></button>
+    <button class="hard" onclick="fcRate(1)"><b>${T("Hard","Zor","صعب")}</b><small>${fcNextLabel(st,1)}</small></button>
+    <button class="good" onclick="fcRate(2)"><b>${T("Good","İyi","جيد")}</b><small>${fcNextLabel(st,2)}</small></button>
+    <button class="easy" onclick="fcRate(3)"><b>${T("Easy","Kolay","سهل")}</b><small>${fcNextLabel(st,3)}</small></button>
+  </div>`;
+}
+function fcReveal(){ if(!fcCur||fcRevealed) return; fcRevealed=true; fcRender(); }
+function fcRate(r){
+  if(!fcCur) return;
+  const card=fcCur, pk=card.pk, o=card.o, dir=card.dir, k=fcKey(pk,o.w,dir);
+  let st=FC[k];
+  if(!st) st={pk,w:o.w,dir,ease:2.5,ivl:0,reps:0,ok:0,lapses:0,state:"new",due:0};
+  if(dir==="rec"&&card.isNew&&!st.reps){
+    FCM.date=today(); FCM.newCount=(FCM.newCount||0)+1; LS.set("fcmeta",FCM); card.isNew=false;
+  }
+  st.last=Date.now();
+  if(r===0){
+    st.lapses=(st.lapses||0)+1; st.ease=Math.max(1.3,(st.ease||2.5)-0.2);
+    st.ivl=0; st.state="learning"; st.due=Date.now()+10*60e3;
+  } else {
+    if(r===1){ st.ease=Math.max(1.3,(st.ease||2.5)-0.15); st.ivl=st.ivl?Math.max(1,st.ivl*1.2):1; }
+    else if(r===2){ st.ivl=st.ivl?Math.max(1,st.ivl*(st.ease||2.5)):1; }
+    else { st.ease=Math.min(2.8,(st.ease||2.5)+0.15); st.ivl=st.ivl?Math.max(2,st.ivl*(st.ease||2.5)*1.3):4; }
+    st.state="review"; st.due=Date.now()+st.ivl*864e5; st.ok=(st.ok||0)+1;
+  }
+  st.reps=(st.reps||0)+1;
+  FC[k]=st; LS.set("fc",FC);
+  try{ srsTouch(o,r>=2,pk); LS.set("srs",SRS); }catch(e){}
+  addXP(r===0?1:2);
+  fcStats.done++; if(r===0) fcStats.again++;
+  if(r===0 && !card.relearn){ const copy=Object.assign({},card,{relearn:true}); fcQueue.splice(Math.min(fcPos+3,fcQueue.length),0,copy); }
+  buzz(r===0?10:6);
+  if(!fcStreakDone && fcStats.done>=5){
+    fcStreakDone=true;
+    const t=today();
+    if(S.lastDay!==t){ S.streak=(S.lastDay===yesterdayOf(t))?S.streak+1:1; S.lastDay=t; if(S.streak>(S.bestStreak||0)) S.bestStreak=S.streak; save(); }
+    refreshHome();
+  }
+  fcPos++; fcRevealed=false; fcRender();
+}
+function fcDone(){
+  const pk=cardsPack(), c=pk?fcCounts(pk):{due:0,new:0,newLeft:0};
+  const ret=fcStats.done?Math.round((fcStats.done-fcStats.again)/fcStats.done*100):0;
+  const bar=$("#fcBar"); if(bar) bar.style.width="100%";
+  const stage=$("#fcStage"), bottom=$("#fcBottom");
+  if(stage) stage.innerHTML=`<div class="fcempty"><div class="fcemoji">✦</div>
+    <b>${fcStats.done?T("Session complete","Tur tamamlandı","اكتملت الجلسة"):T("All done for today","Bugünlük bitti","انتهى كل شيء اليوم")}</b>
+    ${fcStats.done?`<div class="faint">${fcStats.done} ${T("cards reviewed","kart tekrarlandı","بطاقة تمت مراجعتها")} · ${ret}% ${T("recalled","hatırlandı","تم استدعاؤها")}</div>`:""}
+    <div class="faint">${T("Next due","Sıradaki tekrar","الاستحقاق التالي")}: ${c.due} · ${T("new left today","bugün kalan yeni","جديد متبقٍ اليوم")}: ${Math.min(c.new,c.newLeft)}</div>
+    <div class="fchint">${T("Active recall + spaced repetition. 10 new cards a day.","Aktif hatırlama + aralıklı tekrar. Günde 10 yeni kart.","استدعاء نشط + تكرار متباعد. 10 بطاقات جديدة يوميًا.")}</div></div>`;
+  if(bottom) bottom.innerHTML=`<button class="btn primary" onclick="closeCards()">${T("Close","Kapat","إغلاق")}</button>`;
+  refreshHome();
+}
+document.addEventListener("keydown",e=>{
+  const c=$("#cards"); if(!c||!c.classList.contains("on")) return;
+  if(e.key==="Escape"){ closeCards(); return; }
+  if(e.code==="Space"){ if(!fcRevealed){ e.preventDefault(); fcReveal(); } return; }
+  if(fcRevealed && /^[1-4]$/.test(e.key)){ e.preventDefault(); fcRate(+e.key-1); }
+});
+
 /* ============ MODLAR ============ */
 const MODES=[
   {id:"order", emo:"⚡", t:"Recall the Order", d:"Rebuild the sequence", tTr:"Sırayı Hatırla", dTr:"Gördüğün sırayla diz"},
@@ -2733,7 +2970,7 @@ function refreshHome(){
   // v7: hedef çipi
   const gc=$("#goalChip"), gm=GOALS[S.goal];
   if(gc){ if(gm){ gc.style.display=""; let chip=T(gm.chip,gm.chipTr,gm.chipAr); if(S.course!=="en"&&gm.pack==="course"){ const cc={es:{tr:"günlük İspanyolca",ar:"الإسبانية اليومية",en:"everyday Spanish"},de:{tr:"günlük Almanca",ar:"الألمانية اليومية",en:"everyday German"}}[S.course]; if(cc) chip=cc[S.lang]||cc.en; } gc.innerHTML=YI.target+" <b>"+chip+"</b>"; } else gc.style.display="none"; }
-  renderModes(); renderPacks(); renderDaily(); renderExamCard(); renderStoriesCard(); renderQuestsCard(); renderMistakesCard();
+  renderModes(); renderPacks(); renderDaily(); renderExamCard(); renderCardsCard(); renderStoriesCard(); renderQuestsCard(); renderMistakesCard();
 }
 /* v7: mini deneme kartı — modlardan AYRI giriş, seçili paketten 20 soruluk karışık sınav */
 function renderExamCard(){
