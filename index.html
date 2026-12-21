@@ -1896,6 +1896,7 @@ const W=s=>s.trim().split("\n").map(l=>{
 });
 const PACKS = {
   course: { emo:"📘", name:"English Course", desc:"Grammar, sentences and dialogues", nameTr:"İngilizce Kursu", descTr:"Gramer, cümle ve diyalog", nameAr:"دورة الإنجليزية", descAr:"قواعد وجمل وحوار", free:true, price:0, src:"CEFR-J", words:[], units:[] },
+  topics: { emo:"🧭", name:"Topics", desc:"Ten thematic lessons", nameTr:"Temalar", descTr:"On tematik ders", nameAr:"الموضوعات", descAr:"عشرة دروس موضوعية", free:true, price:0, src:"CEFR-J", words:[], units:[] },
   cefr: { emo:"🛤️", name:"English A1–C1", desc:"CEFR path · A1 to C1, step by step", nameTr:"İngilizce A1–C1", descTr:"CEFR yolu · A1'den C1'e adım adım", nameAr:"الإنجليزية A1–C1", descAr:"مسار CEFR · من A1 إلى C1", free:true, price:0, src:"CEFR-J", words:[] },
   core: { emo:"🗣", name:"Everyday English", desc:"The words you meet every day", nameTr:"Günlük İngilizce", descTr:"Her gün karşına çıkan kelimeler", nameAr:"الإنجليزية اليومية", descAr:"كلمات تلقاها كل يوم", free:true, price:29, src:"NGSL", words:W(`
 ability=yetenek, beceri|the power or skill to do something|She has a rare ability to calm a nervous crowd.|1
@@ -2014,7 +2015,7 @@ function emo(o){
    ~300KB JSON'u LS'e kopyalamak kotayı şişirir, SW zaten aynı garantiyi veriyor.
    Yukarıdaki inline listeler yalnızca fetch sonuçlanana kadarki ilk milisaniyeler ve
    SW'siz uç durumlar için anlık fallback olarak kalır. */
-const PACK_URLS={course:"packs/course.json", cefr:"packs/cefr.json", core:"packs/core.json", academic:"packs/academic.json", exam:"packs/exam.json"};
+const PACK_URLS={course:"packs/course.json", topics:"packs/topics.json", cefr:"packs/cefr.json", core:"packs/core.json", academic:"packs/academic.json", exam:"packs/exam.json"};
 /* Aktif kursun içerik paketi: İngilizce (varsayılan) → course.json, İspanyolca → course-es.json */
 const COURSE_PACKS={en:"packs/course.json", es:"packs/course-es.json", de:"packs/course-de.json"};
 async function loadPacks(){
@@ -2025,10 +2026,10 @@ async function loadPacks(){
   res.forEach((r,i)=>{
     if(r.status!=="fulfilled") return;
     const k=keys[i];
-    if(k==="course" && r.value && Array.isArray(r.value.units)){
-      PACKS.course.units=r.value.units;
-      PACKS.course.levels=r.value.levels||[];
-      PACKS.course.words=r.value.units.flatMap(u=>u.words||[]);
+    if((k==="course"||k==="topics") && r.value && Array.isArray(r.value.units)){
+      PACKS[k].units=r.value.units;
+      PACKS[k].levels=r.value.levels||[];
+      PACKS[k].words=r.value.units.flatMap(u=>u.words||[]);
       any=true; return;
     }
     if(Array.isArray(r.value) && r.value.length){ PACKS[k].words=r.value; any=true; }
@@ -4389,7 +4390,7 @@ async function backupLoad(inp){
    Aynı kelime paketlerinden ünite yolu üretir. Her ünite 8 kelime,
    8-10 karışık egzersiz: anlam → yazma → dinleme → cümle boşluğu.
    İlerleme wspk_path altında: {pack:{best:{unitIdx:pct}}}. */
-const PTH_PACKS=["course","cefr","core","academic","exam","mix"];
+const PTH_PACKS=["course","topics","cefr","core","academic","exam","mix"];
 const PTH_UNIT=8, PTH_PASS=60, CHK_PASS=70;
 let PTH=LS.get("path",{});
 if(!PTH || typeof PTH!=="object" || Array.isArray(PTH)) PTH={};
@@ -4426,7 +4427,7 @@ const COURSE_STEP_INFO={
   c:{t:"Practice words",tTr:"Kelime pratiği",tAr:"تدريب الكلمات",d:"Meanings + typing + listening",dTr:"Anlam + yazma + dinleme",dAr:"معاني + كتابة + استماع"},
   t:{t:"Unit test",tTr:"Ünite testi",tAr:"اختبار الوحدة",d:"Mixed test, 60%+ to pass",dTr:"Karışık test, %60+",dAr:"اختبار مختلط، 60%+"}
 };
-function stepInfo(pk,key){ return (pk==="course"?COURSE_STEP_INFO:PTH_STEP_INFO)[key]||PTH_STEP_INFO[key]||{}; }
+function stepInfo(pk,key){ const withUnits=PACKS[pk]&&PACKS[pk].units&&PACKS[pk].units.length; return ((pk==="course"||withUnits)?COURSE_STEP_INFO:PTH_STEP_INFO)[key]||PTH_STEP_INFO[key]||{}; }
 function pthState(pk){
   // İlerleme kursa göre ayrılır: İngilizce "course-en", İspanyolca "course-es".
   const key = pk==="course" ? "course-"+(S.course||"en") : pk;
@@ -4453,8 +4454,8 @@ function pthOrder(pk, words){
   return head.concat(words.filter(o=>!seen.has(o.w)));
 }
 function pthUnits(pk){
-  if(pk==="course"){
-    return ((PACKS.course&&PACKS.course.units)||[]).map((u,i)=>({i, from:0, words:u.words||[], course:u}));
+  if(PACKS[pk]&&PACKS[pk].units&&PACKS[pk].units.length){
+    return PACKS[pk].units.map((u,i)=>({i, from:0, words:u.words||[], course:u}));
   }
   const words=pthOrder(pk,(PACKS[pk]&&PACKS[pk].words)||[]);
   const out=[];
@@ -4559,7 +4560,9 @@ function renderPath(){
   const cLvlLabel=cLvls.length>2?(cLvls[0]+"–"+cLvls[cLvls.length-1]):(cLvls.join("–")||"A1");
   const subUnits = pk==="course"
     ? cLvlLabel+" · "+T("grammar, sentences, dialogues","gramer, cümle, diyalog","قواعد وجمل وحوار")
-    : T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime",PTH_UNIT+" كلمات لكل وحدة");
+    : (PACKS[pk]&&PACKS[pk].units&&PACKS[pk].units.length)
+      ? T("thematic lessons · 10 words each","tematik dersler · 10 kelime","دروس موضوعية · 10 كلمات")
+      : T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime",PTH_UNIT+" كلمات لكل وحدة");
   $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite","وحدة")} · ${subUnits}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam","خطوة مكتملة")} · ${done}/${u.length} ${T("units done","ünite bitti","وحدة مكتملة")} · ${T("60%+ and checkpoint unlock the next","%60+ ve kontrol açar","\u200e60%+ ونقطة التحقق تفتح التالي")}`;
   renderPathChips();
   let html="";
@@ -4581,6 +4584,8 @@ function renderPath(){
       if(cl && cl!==lastLvl){ lastLvl=cl; html+=`<div class="pchapter"><span><b>${cl}</b> · ${T("Course","Kurs","دورة")}</span></div>`; }
     } else if(pk==="cefr" && lvl){
       if(lvl!==lastLvl){ lastLvl=lvl; html+=`<div class="pchapter"><span><b>${lvl}</b> · ${S.lang==="ar"?(LVL_AR[lvl]||""):(LVL_NAME[lvl]||"")}</span></div>`; }
+    } else if(pk==="topics"){
+      if(x.i===0) html+=`<div class="pchapter"><span><b>${T("Topics","Temalar","الموضوعات")}</b> · ${u.length} ${T("lessons","ders","دروس")}</span></div>`;
     } else if(x.i%5===0){
       html+=`<div class="pchapter"><span><b>${T("Chapter","Bölüm","فصل")} ${Math.floor(x.i/5)+1}</b> · ${T("words","kelime","كلمة")} ${x.from+1}–${x.from+x.words.length}</span></div>`;
     }
@@ -4874,23 +4879,23 @@ function courseBuild(unit, step){
   }
   return out.filter(Boolean);
 }
-function startCourseLesson(ui, step){
-  const unit=((PACKS.course&&PACKS.course.units)||[])[ui]; if(!unit) return;
+function startCourseLesson(pk, ui, step){
+  const unit=((PACKS[pk]&&PACKS[pk].units)||[])[ui]; if(!unit) return;
   step=step||"a";
   const ex=courseBuild(unit,step); if(!ex.length) return;
   ac();
-  LES={pack:"course", unit:ui, step, ex, i:0, ok:0, hearts:3, sel:-1, answered:false, opts:[], rows:[]};
-  const info=stepInfo("course",step);
+  LES={pack:pk, unit:ui, step, ex, i:0, ok:0, hearts:3, sel:-1, answered:false, opts:[], rows:[]};
+  const info=stepInfo(pk,step);
   const lu=$("#lUnit"); if(lu) lu.textContent=(unit.title[S.lang]||unit.title.en)+" · "+T(info.t,info.tTr,info.tAr);
-  __lastLesson={pack:"course", unit:ui, step};
-  pthPack="course"; LS.set("pathPack","course");
+  __lastLesson={pack:pk, unit:ui, step};
+  pthPack=pk; LS.set("pathPack",pk);
   const f=$("#lFail"); if(f) f.classList.remove("on");
   go("lesson"); renderLesEx();
   if(M.f) ev("lesson-start");
 }
 /* ---------- ders akışı ---------- */
 function startLesson(pk, ui, step){
-  if(pk==="course") return startCourseLesson(ui, step);
+  if(PACKS[pk]&&PACKS[pk].units&&PACKS[pk].units.length) return startCourseLesson(pk, ui, step);
   const units=pthUnits(pk), u=units[ui];
   if(!u||!u.words.length) return;
   step=step||"c";
