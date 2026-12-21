@@ -1,11 +1,12 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v76"; // v76: tematik ders paketi (10 konu)
+const CACHE = "yol-v77"; // v77: C1 Studio (okuma, yazma, konuşma)
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./packs/course.json",
   "./packs/topics.json",
+  "./packs/c1.json",
   "./packs/course-es.json",
   "./packs/course-de.json",
   "./packs/stories.json",

@@ -1360,6 +1360,46 @@
   .checkpoint .cpt b{display:block;font-family:var(--disp);font-size:13px;color:var(--ink)}
   .checkpoint .cpt small{display:block;margin-top:2px;font-size:10.5px;color:var(--ink3)}
   .checkpoint .cpb{font-family:var(--disp);font-size:11px;font-weight:700;color:var(--ink2);flex:0 0 auto}
+  /* ===== v77: C1 Studio ===== */
+  .c1back{border:none;background:transparent;color:var(--ink3);font-family:inherit;font-size:12px;padding:2px 0;cursor:pointer}
+  .c1head{margin:2px 0 12px}
+  .c1head b{display:block;font-family:var(--serif);font-size:24px;line-height:1.2}
+  .c1head small{display:block;margin-top:3px;font-size:11.5px;color:var(--ink3)}
+  .c1list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .c1item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 14px;cursor:pointer;box-shadow:0 2px 0 var(--edge)}
+  .c1num{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font-family:var(--disp);font-weight:700;font-size:12px;color:var(--spark1);flex:0 0 auto}
+  .c1t{flex:1;min-width:0}
+  .c1t b{display:block;font-family:var(--disp);font-size:13.5px;color:var(--ink);direction:ltr;text-align:left}
+  .c1t small{display:block;margin-top:2px;font-size:10.5px;color:var(--ink3);direction:ltr;text-align:left}
+  .c1b{font-family:var(--disp);font-size:11px;font-weight:700;color:var(--ink2);flex:0 0 auto}
+  .c1b.ok{color:var(--mint)}
+  .c1text{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14.5px;line-height:1.65;color:var(--ink2);direction:ltr;text-align:left}
+  .c1text p{margin:0 0 12px}
+  .c1text p:last-child{margin-bottom:0}
+  .c1qs{margin-top:14px;display:flex;flex-direction:column;gap:16px}
+  .c1q{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 14px;direction:ltr;text-align:left}
+  .c1q>b{display:block;font-size:13.5px;color:var(--ink);line-height:1.45}
+  .c1opts{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+  .c1opt{border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:10px 12px;font-family:inherit;font-size:13px;color:var(--ink);cursor:pointer;text-align:left;direction:ltr}
+  .c1opt.sel{border-color:var(--ink);background:var(--card2)}
+  .c1opt.ok{border-color:rgba(60,112,76,.55);background:rgba(60,112,76,.10)}
+  .c1opt.no{border-color:rgba(168,59,50,.5);background:rgba(168,59,50,.09)}
+  .c1why{margin-top:8px;font-size:11.5px;line-height:1.5;color:var(--ink3);background:var(--card2);border-radius:9px;padding:8px 10px;direction:ltr;text-align:left}
+  .c1actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+  .c1score{font-family:var(--disp);font-size:13px;font-weight:700;color:var(--spark1)}
+  .c1prompt{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;font-size:14px;line-height:1.55;color:var(--ink);direction:ltr;text-align:left}
+  .c1checklist{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 14px;margin-top:10px;direction:ltr;text-align:left}
+  .c1checklist b{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}
+  .c1checklist ul{margin:0;padding-left:18px;color:var(--ink3);font-size:12.5px;line-height:1.55}
+  .c1ta{width:100%;min-height:150px;margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;font-family:var(--ui);font-size:14px;line-height:1.5;color:var(--ink);resize:vertical;direction:ltr;text-align:left}
+  .c1wc{font-size:11px;color:var(--ink3);margin-top:5px;text-align:right}
+  .c1model{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin-top:12px;direction:ltr;text-align:left}
+  .c1model b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+  .c1model p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+  .c1model p:last-child{margin-bottom:0}
+  .c1note{font-size:10.5px;line-height:1.5;color:var(--ink3);margin-top:12px}
+  .c1speakactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .c1audio{width:100%;margin-top:10px}
   /* ===== v70: Flashcards ===== */
   .fcbar{height:6px;background:var(--track);border-radius:99px;overflow:hidden;margin:8px 0 14px;flex:0 0 auto}
   .fcdecks{display:flex;gap:6px;overflow-x:auto;margin:0 -20px 8px;padding:0 20px 4px;scrollbar-width:none;flex:0 0 auto}
@@ -1490,6 +1530,7 @@
       <div class="daily" id="dailyCard" onclick="startDaily()"></div>
       <div class="daily" id="cardsCard" onclick="openCards()"></div>
       <div class="daily" id="storiesCard" onclick="openStories()"></div>
+      <div class="daily" id="c1Card" onclick="openC1()"></div>
       <div class="daily" id="questsCard" onclick="openQuests()"></div>
       <div class="daily" id="mistakesCard" onclick="openMistakes()"></div>
 
@@ -1534,6 +1575,12 @@
     <div class="fcdecks" id="fcDecks"></div>
     <div class="fcstage" id="fcStage"></div>
     <div class="fcbottom" id="fcBottom"></div>
+  </section>
+
+  <!-- C1 STUDIO -->
+  <section id="c1" class="screen">
+    <div class="backrow"><div class="bk" onclick="go('home');refreshHome()">‹</div><h2 id="c1Title">C1 Studio</h2></div>
+    <div class="scroll" id="c1Body"></div>
   </section>
 
   <!-- FLASH -->
@@ -2852,6 +2899,202 @@ document.addEventListener("keydown",e=>{
   if(fcRevealed && /^[1-4]$/.test(e.key)){ e.preventDefault(); fcRate(+e.key-1); }
 });
 
+/* ============ C1 STUDIO (reading · writing · speaking) ============ */
+let C1DATA=null, C1P=LS.get("c1",{}); if(!C1P||typeof C1P!=="object") C1P={}; C1P.r=C1P.r||{}; C1P.w=C1P.w||{}; C1P.s=C1P.s||{};
+let c1Tab="reading", c1Cur=null, c1Sel={}, c1Checked=false, c1ModelOn=false;
+let c1Rec=null, c1Chunks=[], c1AudioUrl=null;
+async function loadC1(){
+  if(C1DATA) return true;
+  try{ const r=await fetch("packs/c1.json"); if(!r.ok) throw new Error(r.status); C1DATA=await r.json(); return true; }
+  catch(e){ C1DATA={readings:[],writing:[],speaking:[]}; return false; }
+}
+function c1DoneCount(){
+  if(!C1DATA) return 0;
+  return C1DATA.readings.filter(x=>C1P.r[x.id]&&C1P.r[x.id].done).length
+    + C1DATA.writing.filter(x=>C1P.w[x.id]&&C1P.w[x.id].done).length
+    + C1DATA.speaking.filter(x=>C1P.s[x.id]&&C1P.s[x.id].done).length;
+}
+function renderC1Card(){
+  const el=$("#c1Card"); if(!el) return;
+  if(S.course!=="en"){ el.style.display="none"; return; }
+  el.style.display="";
+  const total=C1DATA?(C1DATA.readings.length+C1DATA.writing.length+C1DATA.speaking.length):9;
+  el.innerHTML=`<span class="emo">${YIC.cap}</span>
+    <span class="t"><b>${T("C1 Studio","C1 Atölyesi","استوديو C1")}</b>
+    <div class="d">${T("Long reading · writing · speaking","Uzun okuma · yazma · konuşma","قراءة طويلة · كتابة · تحدث")}</div></span>
+    <span class="badge">${c1DoneCount()}/${total}</span>`;
+}
+function openC1(){
+  c1Tab="reading"; c1Cur=null; c1Sel={}; c1Checked=false; c1ModelOn=false;
+  go("c1");
+  const t=$("#c1Title"); if(t) t.textContent=T("C1 Studio","C1 Atölyesi","استوديو C1");
+  if(!C1DATA){ c1Body(`<div class="faint" style="text-align:center;padding:40px 0">${T("Loading…","Yükleniyor…","جارٍ التحميل…")}</div>`); loadC1().then(()=>{ if($("#c1").classList.contains("on")) c1Home(); }); }
+  else c1Home();
+}
+function c1Body(html){ const b=$("#c1Body"); if(b) b.innerHTML=html; }
+function c1Home(){
+  c1Cur=null;
+  const tabs=[["reading",T("Reading","Okuma","القراءة")],["writing",T("Writing","Yazma","الكتابة")],["speaking",T("Speaking","Konuşma","التحدث")]];
+  const tabHtml=`<div class="seg" id="c1Tabs">${tabs.map(([k,l])=>`<button class="${k===c1Tab?'sel':''}" onclick="c1SetTab('${k}')">${l}</button>`).join("")}</div>`;
+  let list="";
+  if(!C1DATA){ c1Body(tabHtml); return; }
+  if(c1Tab==="reading"){
+    list=C1DATA.readings.map((x,i)=>{
+      const st=C1P.r[x.id]||{};
+      return `<div class="c1item" onclick="c1Open('r','${x.id}')">
+        <span class="c1num">${i+1}</span>
+        <span class="c1t"><b>${esc(x.title)}</b><small>${x.minutes} ${T("min read","dk okuma","دقائق قراءة")} · ${x.questions.length} ${T("questions","soru","أسئلة")}</small></span>
+        <span class="c1b">${st.best!=null?pctTxt(st.best):T("Read","Oku","اقرأ")}</span>
+      </div>`;
+    }).join("");
+  } else if(c1Tab==="writing"){
+    list=C1DATA.writing.map((x,i)=>{
+      const st=C1P.w[x.id]||{};
+      return `<div class="c1item" onclick="c1Open('w','${x.id}')">
+        <span class="c1num">${i+1}</span>
+        <span class="c1t"><b>${esc(x.title)}</b><small>${esc(x.genre)} · ${T("min","min","كلمة")} ${x.min}+</small></span>
+        <span class="c1b ${st.done?'ok':''}">${st.done?"✓":T("Write","Yaz","اكتب")}</span>
+      </div>`;
+    }).join("");
+  } else {
+    list=C1DATA.speaking.map((x,i)=>{
+      const st=C1P.s[x.id]||{};
+      return `<div class="c1item" onclick="c1Open('s','${x.id}')">
+        <span class="c1num">${i+1}</span>
+        <span class="c1t"><b>${esc(x.title)}</b><small>${T("2-minute monologue","2 dakikalık konuşma","حديث دقيقتين")}</small></span>
+        <span class="c1b ${st.done?'ok':''}">${st.done?"✓":T("Speak","Konuş","تحدث")}</span>
+      </div>`;
+    }).join("");
+  }
+  c1Body(tabHtml+`<div class="c1list">${list||`<p class="faint" style="text-align:center;padding:24px 0">${T("No content yet.","Henüz içerik yok.","لا يوجد محتوى بعد.")}</p>`}</div>
+    <div class="c1note">${T("Active tasks, model answers and self-assessment. Progress stays on your device.","Aktif görevler, model cevaplar ve öz değerlendirme. İlerleme cihazında kalır.","مهام نشطة وإجابات نموذجية وتقييم ذاتي. يبقى التقدم على جهازك.")}</div>`);
+}
+function c1SetTab(k){ c1Tab=k; c1Home(); }
+function c1Open(type,id){
+  if(!C1DATA) return;
+  const arr=type==="r"?C1DATA.readings:type==="w"?C1DATA.writing:C1DATA.speaking;
+  const item=arr.find(x=>x.id===id); if(!item) return;
+  c1Cur={type,item}; c1Sel={}; c1Checked=false; c1ModelOn=false;
+  c1Render();
+}
+function c1Render(){
+  if(!c1Cur) return c1Home();
+  c1Cur.type==="r"?c1RenderReading():c1Cur.type==="w"?c1RenderWriting():c1RenderSpeaking();
+}
+function c1Head(){
+  const x=c1Cur.item;
+  return `<button class="c1back" onclick="c1Home()">‹ ${T("Back to list","Listeye dön","العودة إلى القائمة")}</button>
+    <div class="c1head"><b>${esc(x.title)}</b><small>${c1Cur.type==="r"?x.minutes+" "+T("min read","dk okuma","دقائق قراءة"):c1Cur.type==="w"?esc(x.genre)+" · "+x.min+"+ "+T("words","kelime","كلمة"):T("2-minute monologue","2 dakikalık konuşma","حديث دقيقتين")}</small></div>`;
+}
+function c1RenderReading(){
+  const x=c1Cur.item;
+  const paras=x.text.split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join("");
+  let qs=x.questions.map((q,qi)=>{
+    const opts=q.opts.map((o,oi)=>{
+      let cls="c1opt";
+      if(c1Sel[qi]===oi) cls+=" sel";
+      if(c1Checked){ if(oi===q.a) cls+=" ok"; else if(c1Sel[qi]===oi) cls+=" no"; }
+      return `<button class="${cls}" onclick="c1Pick(${qi},${oi})" ${c1Checked?"disabled":""}>${String.fromCharCode(65+oi)}. ${esc(o)}</button>`;
+    }).join("");
+    const why=c1Checked?`<div class="c1why">${esc(q.why)}</div>`:"";
+    return `<div class="c1q"><b>${qi+1}. ${esc(q.q)}</b><div class="c1opts">${opts}</div>${why}</div>`;
+  }).join("");
+  const score=c1Checked?Math.round(x.questions.filter((q,qi)=>c1Sel[qi]===q.a).length/x.questions.length*100):null;
+  c1Body(c1Head()+`<div class="c1text">${paras}</div><div class="c1qs">${qs}</div>
+    <div class="c1actions">${c1Checked?`<button class="btn primary" onclick="c1Home()">${T("Back to list","Listeye dön","العودة إلى القائمة")}</button>`:`<button class="btn primary" onclick="c1Check()">${T("Check answers","Cevapları kontrol et","تحقق من الإجابات")}</button>`}
+    ${score!=null?`<span class="c1score">${T("Score","Skor","النتيجة")}: ${pctTxt(score)}</span>`:""}</div>`);
+}
+function c1Pick(qi,oi){ if(c1Checked) return; c1Sel[qi]=oi; c1RenderReading(); }
+function c1Check(){
+  const x=c1Cur.item; if(!x) return;
+  if(Object.keys(c1Sel).length<x.questions.length){ alert(T("Answer every question first.","Önce her soruyu yanıtla.","أجب عن كل سؤال أولًا.")); return; }
+  c1Checked=true;
+  const score=Math.round(x.questions.filter((q,qi)=>c1Sel[qi]===q.a).length/x.questions.length*100);
+  const prev=C1P.r[x.id]||{};
+  C1P.r[x.id]={best:Math.max(prev.best||0,score),done:1,date:today()};
+  LS.set("c1",C1P);
+  if(!prev.done) addXP(20);
+  refreshHome(); c1RenderReading();
+}
+function c1RenderWriting(){
+  const x=c1Cur.item, st=C1P.w[x.id]||{};
+  const checks=x.checklist.map(c=>`<li>${esc(c)}</li>`).join("");
+  const model=c1ModelOn?`<div class="c1model"><b>${T("Model answer","Model cevap","إجابة نموذجية")}</b><p>${esc(x.model).replace(/\n\n+/g,"</p><p>")}</p></div>`:"";
+  c1Body(c1Head()+`<div class="c1prompt">${esc(x.prompt)}</div>
+    <div class="c1checklist"><b>${T("Checklist","Kontrol listesi","قائمة التحقق")}</b><ul>${checks}</ul></div>
+    <textarea class="c1ta" id="c1Ta" dir="ltr" placeholder="${T("Write your answer here…","Cevabını buraya yaz…","اكتب إجابتك هنا…")}" oninput="c1Draft(this.value)">${esc(st.text||"")}</textarea>
+    <div class="c1wc" id="c1Wc">${(st.text||"").trim().split(/\s+/).filter(Boolean).length} / ${x.min} ${T("words","kelime","كلمة")}</div>
+    <div class="c1actions"><button class="btn ghost" onclick="c1ToggleModel()">${c1ModelOn?T("Hide model","Modeli gizle","إخفاء النموذج"):T("Show model answer","Model cevabı göster","إظهار الإجابة النموذجية")}</button>
+      <button class="btn primary" onclick="c1Complete('w','${x.id}')">${st.done?T("Completed ✓","Tamamlandı ✓","مكتمل ✓"):T("Mark complete","Tamamla","إكمال")}</button></div>${model}
+    <div class="c1note">${T("Write first, then compare with the model. The model is one possible answer, not the only one.","Önce yaz, sonra modelle karşılaştır. Model tek olası cevap değildir.","اكتب أولًا ثم قارن بالنموذج. النموذج إجابة محتملة وليس الوحيدة.")}</div>`);
+}
+function c1Draft(v){
+  if(!c1Cur) return; const x=c1Cur.item;
+  C1P.w[x.id]=Object.assign({},C1P.w[x.id]||{},{text:v}); LS.set("c1",C1P);
+  const wc=$("#c1Wc"); if(wc) wc.textContent=v.trim().split(/\s+/).filter(Boolean).length+" / "+x.min+" "+T("words","kelime","كلمة");
+}
+function c1ToggleModel(){ c1ModelOn=!c1ModelOn; const ta=$("#c1Ta"); if(ta) c1Draft(ta.value); c1RenderWriting(); }
+function c1Complete(type,id){
+  if(type==="w"){
+    const x=C1DATA.writing.find(y=>y.id===id), st=C1P.w[id]||{}, ta=$("#c1Ta");
+    const wc=(ta?ta.value:st.text||"").trim().split(/\s+/).filter(Boolean).length;
+    if(wc<x.min){ alert(T("Write at least "+x.min+" words first.","Önce en az "+x.min+" kelime yaz.","اكتب "+x.min+" كلمة على الأقل أولًا.")); return; }
+    if(ta) c1Draft(ta.value);
+  }
+  const prev=C1P[type==="w"?"w":"s"][id]||{};
+  C1P[type==="w"?"w":"s"][id]=Object.assign({},prev,{done:1,date:today()});
+  LS.set("c1",C1P);
+  if(!prev.done) addXP(20);
+  refreshHome(); c1Render();
+}
+function c1RenderSpeaking(){
+  const x=c1Cur.item, st=C1P.s[x.id]||{};
+  const prep=x.prep.map(p=>`<li>${esc(p)}</li>`).join("");
+  const follow=x.follow?`<div class="c1checklist"><b>${T("Follow-up questions","Devam soruları","أسئلة متابعة")}</b><ul>${x.follow.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>`:"";
+  const model=c1ModelOn?`<div class="c1model"><b>${T("Model answer","Model cevap","إجابة نموذجية")}</b><p>${esc(x.model).replace(/\n\n+/g,"</p><p>")}</p></div>`:"";
+  c1Body(c1Head()+`<div class="c1prompt">${esc(x.prompt)}</div>
+    <div class="c1checklist"><b>${T("Plan","Plan","خطة")}</b><ul>${prep}</ul></div>
+    <div class="c1speakactions">
+      <button class="btn primary" id="c1RecBtn" onclick="c1Record()">${c1Rec?T("Stop recording","Kaydı durdur","إيقاف التسجيل"):T("Record your answer","Cevabını kaydet","سجّل إجابتك")}</button>
+      <button class="btn ghost" onclick="c1PlayModel()">${T("Listen to model","Modeli dinle","استمع إلى النموذج")}</button>
+    </div>
+    <div id="c1Audio"></div>${follow}
+    <div class="c1actions"><button class="btn ghost" onclick="c1ToggleModel()">${c1ModelOn?T("Hide model","Modeli gizle","إخفاء النموذج"):T("Show model answer","Model cevabı göster","إظهار الإجابة النموذجية")}</button>
+      <button class="btn primary" onclick="c1Complete('s','${x.id}')">${st.done?T("Completed ✓","Tamamlandı ✓","مكتمل ✓"):T("Mark complete","Tamamla","إكمال")}</button></div>${model}
+    <div class="c1note">${T("Record, listen, then compare with the model. Audio stays on your device.","Kaydet, dinle, sonra modelle karşılaştır. Ses cihazında kalır.","سجّل واستمع ثم قارن بالنموذج. يبقى الصوت على جهازك.")}</div>`);
+}
+function c1PlayModel(){
+  if(!c1Cur) return;
+  try{ const u=new SpeechSynthesisUtterance(c1Cur.item.model); u.lang="en-US"; u.rate=.92; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
+}
+async function c1Record(){
+  const btn=$("#c1RecBtn");
+  if(c1Rec){
+    try{ c1Rec.stop(); }catch(e){}
+    return;
+  }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    c1Chunks=[]; c1Rec=new MediaRecorder(stream);
+    c1Rec.ondataavailable=e=>{ if(e.data&&e.data.size) c1Chunks.push(e.data); };
+    c1Rec.onstop=()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      c1Rec=null;
+      const blob=new Blob(c1Chunks,{type:c1Chunks[0]?c1Chunks[0].type:"audio/webm"});
+      if(c1AudioUrl) URL.revokeObjectURL(c1AudioUrl);
+      c1AudioUrl=URL.createObjectURL(blob);
+      const el=$("#c1Audio"); if(el) el.innerHTML=`<audio class="c1audio" controls src="${c1AudioUrl}"></audio>`;
+      const b=$("#c1RecBtn"); if(b) b.textContent=T("Record again","Yeniden kaydet","سجّل مرة أخرى");
+      buzz([8,20,8]);
+    };
+    c1Rec.start();
+    if(btn) btn.textContent=T("Stop recording","Kaydı durdur","إيقاف التسجيل");
+    buzz(8);
+  }catch(e){
+    if(btn) btn.textContent=T("Record your answer","Cevabını kaydet","سجّل إجابتك");
+    alert(T("Microphone is not available. You can still use the model answer.","Mikrofon kullanılamıyor. Yine de model cevabı kullanabilirsin.","الميكروفون غير متاح. يمكنك استخدام الإجابة النموذجية."));
+  }
+}
 /* ============ MODLAR ============ */
 const MODES=[
   {id:"order", emo:"⚡", t:"Recall the Order", d:"Rebuild the sequence", tTr:"Sırayı Hatırla", dTr:"Gördüğün sırayla diz"},
@@ -3026,7 +3269,7 @@ function refreshHome(){
   // v7: hedef çipi
   const gc=$("#goalChip"), gm=GOALS[S.goal];
   if(gc){ if(gm){ gc.style.display=""; let chip=T(gm.chip,gm.chipTr,gm.chipAr); if(S.course!=="en"&&gm.pack==="course"){ const cc={es:{tr:"günlük İspanyolca",ar:"الإسبانية اليومية",en:"everyday Spanish"},de:{tr:"günlük Almanca",ar:"الألمانية اليومية",en:"everyday German"}}[S.course]; if(cc) chip=cc[S.lang]||cc.en; } gc.innerHTML=YI.target+" <b>"+chip+"</b>"; } else gc.style.display="none"; }
-  renderModes(); renderPacks(); renderDaily(); renderExamCard(); renderCardsCard(); renderStoriesCard(); renderQuestsCard(); renderMistakesCard();
+  renderModes(); renderPacks(); renderDaily(); renderExamCard(); renderCardsCard(); renderStoriesCard(); renderC1Card(); renderQuestsCard(); renderMistakesCard();
 }
 /* v7: mini deneme kartı — modlardan AYRI giriş, seçili paketten 20 soruluk karışık sınav */
 function renderExamCard(){
