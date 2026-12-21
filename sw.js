@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v71"; // v71: flashcards TDZ fix + günlük limit
+const CACHE = "yol-v72"; // v72: flashcard desteleri + dört adım kilidi
 const ASSETS = [
   "./",
   "./index.html",
