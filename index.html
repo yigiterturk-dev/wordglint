@@ -2918,7 +2918,7 @@ function renderC1Card(){
   const el=$("#c1Card"); if(!el) return;
   if(S.course!=="en"){ el.style.display="none"; return; }
   el.style.display="";
-  const total=C1DATA?(C1DATA.readings.length+C1DATA.writing.length+C1DATA.speaking.length):9;
+  const total=C1DATA?(C1DATA.readings.length+C1DATA.writing.length+C1DATA.speaking.length):21;
   el.innerHTML=`<span class="emo">${YIC.cap}</span>
     <span class="t"><b>${T("C1 Studio","C1 Atölyesi","استوديو C1")}</b>
     <div class="d">${T("Long reading · writing · speaking","Uzun okuma · yazma · konuşma","قراءة طويلة · كتابة · تحدث")}</div></span>
@@ -2928,7 +2928,7 @@ function openC1(){
   c1Tab="reading"; c1Cur=null; c1Sel={}; c1Checked=false; c1ModelOn=false;
   go("c1");
   const t=$("#c1Title"); if(t) t.textContent=T("C1 Studio","C1 Atölyesi","استوديو C1");
-  if(!C1DATA){ c1Body(`<div class="faint" style="text-align:center;padding:40px 0">${T("Loading…","Yükleniyor…","جارٍ التحميل…")}</div>`); loadC1().then(()=>{ if($("#c1").classList.contains("on")) c1Home(); }); }
+  if(!C1DATA){ c1Body(`<div class="faint" style="text-align:center;padding:40px 0">${T("Loading…","Yükleniyor…","جارٍ التحميل…")}</div>`); loadC1().then(()=>{ if($("#c1").classList.contains("on")) c1Home(); renderC1Card(); }); }
   else c1Home();
 }
 function c1Body(html){ const b=$("#c1Body"); if(b) b.innerHTML=html; }
