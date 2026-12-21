@@ -2603,7 +2603,10 @@ const FC_NEW=10, FC_MAX=30, FC_DUE=60;
 function fcMetaTick(){ if(FCM.date!==today()){ FCM={date:today(),newCount:0}; LS.set("fcmeta",FCM); } }
 function fcKey(pk,w,dir){ return pk+"|"+w+"|"+dir; }
 function cardsPack(){
-  for(const pk of [pthPack,pack,"course","cefr"]){ const p=PACKS[pk]; if(p&&p.words&&p.words.length) return pk; }
+  const cand=[];
+  try{ if(typeof pthPack!=="undefined" && pthPack) cand.push(pthPack); }catch(e){}
+  cand.push(LS.get("pathPack",null),"course",pack,"cefr");
+  for(const pk of cand){ const p=PACKS[pk]; if(p&&p.words&&p.words.length) return pk; }
   return null;
 }
 function fcWords(pk){ const p=PACKS[pk]; return (p&&p.words)||[]; }
