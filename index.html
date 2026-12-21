@@ -1351,6 +1351,15 @@
   #dictSeg::-webkit-scrollbar{display:none}
   #dictSeg button{flex:0 0 auto;white-space:nowrap;padding:0 14px;height:40px;font-size:13px}
 
+  .checkpoint{width:100%;max-width:420px;margin:10px auto;display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:0 2px 0 var(--edge);cursor:pointer;position:relative;z-index:2}
+  .checkpoint.done{border-color:rgba(60,112,76,.45)}
+  .checkpoint.lock{opacity:.6;cursor:default}
+  .checkpoint .cpi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font-family:var(--disp);font-weight:700;color:var(--spark1);flex:0 0 auto}
+  .checkpoint.done .cpi{background:rgba(60,112,76,.12);color:var(--mint);border-color:rgba(60,112,76,.35)}
+  .checkpoint .cpt{flex:1;min-width:0}
+  .checkpoint .cpt b{display:block;font-family:var(--disp);font-size:13px;color:var(--ink)}
+  .checkpoint .cpt small{display:block;margin-top:2px;font-size:10.5px;color:var(--ink3)}
+  .checkpoint .cpb{font-family:var(--disp);font-size:11px;font-weight:700;color:var(--ink2);flex:0 0 auto}
   /* ===== v70: Flashcards ===== */
   .fcbar{height:6px;background:var(--track);border-radius:99px;overflow:hidden;margin:8px 0 14px;flex:0 0 auto}
   .fcdecks{display:flex;gap:6px;overflow-x:auto;margin:0 -20px 8px;padding:0 20px 4px;scrollbar-width:none;flex:0 0 auto}
@@ -1424,6 +1433,7 @@
   html[dir="rtl"] .ltype button svg{transform:scaleX(-1)}
   html[dir="rtl"] #fcPack{margin-left:0;margin-right:auto}
   html[dir="rtl"] .fcword,html[dir="rtl"] .fcex{direction:ltr}
+  html[dir="rtl"] .checkpoint .cpt{text-align:right}
   html[dir="rtl"] .fcdecks{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 26px),transparent)}
   html[dir="rtl"] .gname{direction:ltr;unicode-bidi:isolate}
   html[dir="rtl"] .qMeta{direction:ltr;unicode-bidi:isolate;text-align:right}
@@ -2061,9 +2071,10 @@ let S = {
   stories:LS.get("stories",{}), // okunan hikâyeler: {id: pct}
   quests:LS.get("quests",null), // günlük görevler
   mistakes:LS.get("mistakes",{}), // yanlış havuzu
+  chk:LS.get("chk",{}), // 5'lik blok kontrol noktaları
 };
 if(!Array.isArray(S.owned)) S.owned=[];
-function save(){ ["xp","streak","best","runs","scoreSum","lastDay","dailyDate","daily","dailyDone","dailyPct","wordsSeen","dailyRuns","haptic","seenOnb","pro","owned","sound","showMean","goal","examRuns","lang","native","course","hist","bestStreak","stories","quests","mistakes"].forEach(k=>LS.set(k,S[k])); }
+function save(){ ["xp","streak","best","runs","scoreSum","lastDay","dailyDate","daily","dailyDone","dailyPct","wordsSeen","dailyRuns","haptic","seenOnb","pro","owned","sound","showMean","goal","examRuns","lang","native","course","hist","bestStreak","stories","quests","mistakes","chk"].forEach(k=>LS.set(k,S[k])); }
 /* v7: hedef sınav (smsk_goal) — günlük tur hedefi hedefe göre: sınav=3, merak=1 */
 const GOALS={
   ielts:  {e:"\ud83c\uddec\ud83c\udde7", name:"IELTS",   chip:"IELTS \u00b7 academic vocabulary", chipTr:"IELTS \u00b7 akademik kelime", chipAr:"IELTS \u00b7 مفردات أكاديمية", goal:3, pack:"exam"},
@@ -2314,7 +2325,7 @@ if(S.course!=="en") pack="course"; // İspanyolca kursta pratik de kurs kelimele
 let rMode="order", rPack="core", rN=12, rSpeed=800;             // aktif TURUN ayarları (düello/günlük farklı olabilir)
 let sequence=[], answer=[], recog=[], recogIdx=0, recogScore=0;
 let session=0, recallLocked=false; // session: aktif tur token'ı — artınca eski timer zincirleri ölür
-function quitRun(){ session++; combo=0; updCombo(); buzz(6); go("home"); refreshHome(); }
+function quitRun(){ reviewCheck=null; session++; combo=0; updCombo(); buzz(6); go("home"); refreshHome(); }
 let diff=0; // v5: zorluk filtresi — 0=hepsi, 1=temel, 2=orta, 3=ileri (yalnız z alanı olan paketlerde görünür)
 
 /* ============ v5: SRS-lite — zayıf kelime takibi (smsk_srs) ============
@@ -3751,6 +3762,11 @@ function finish(g){
   if(g.exam) S.examRuns=(S.examRuns||0)+1; // v7
   S.wordsSeen=(S.wordsSeen||0)+(g.timed?g.rows.length:sequence.length); // v6: zamana karşı → cevaplanan kadar
   save();
+  if(reviewCheck){
+    const k=chkKey(reviewCheck.pk,reviewCheck.block), prev=S.chk[k]||{};
+    S.chk[k]={best:Math.max(prev.best||0,pct),last:pct,date:today()};
+    save(); reviewCheck=null;
+  }
   LS.set("lesDay",today()); remSync();
   LS.set("srs",SRS); // v5: tur boyunca biriken SRS dokunuşlarını tek seferde yaz
   buzz(pct>=80?[15,50,15]:20);
@@ -4370,7 +4386,7 @@ async function backupLoad(inp){
    8-10 karışık egzersiz: anlam → yazma → dinleme → cümle boşluğu.
    İlerleme wspk_path altında: {pack:{best:{unitIdx:pct}}}. */
 const PTH_PACKS=["course","cefr","core","academic","exam","mix"];
-const PTH_UNIT=8, PTH_PASS=60;
+const PTH_UNIT=8, PTH_PASS=60, CHK_PASS=70;
 let PTH=LS.get("path",{});
 if(!PTH || typeof PTH!=="object" || Array.isArray(PTH)) PTH={};
 if(PTH.course){ if(!PTH["course-en"]) PTH["course-en"]=PTH.course; delete PTH.course; pthSave(); } // eski tek-kurs ilerlemesini İngilizce'ye taşı
@@ -4445,7 +4461,11 @@ function pthStep(pk,i,key){ const st=pthState(pk); const u=st.steps[i]; return (
 function pthSet(pk,i,key,p){ const st=pthState(pk); const u=st.steps[i]||(st.steps[i]={}); u[key]=Math.max(u[key]||0,p); }
 function pthBest(pk,i){ return pthStep(pk,i,"t"); }
 function pthDone(pk,i){ return pthStep(pk,i,"t")>=PTH_PASS; }
-function pthOpenQ(pk,i){ if(i===0) return true; return PTH_STEPS.every(k=>pthStep(pk,i-1,k)>=PTH_PASS); } // v71: sonraki ünite için önceki ünitenin dört adımı da geçilmeli
+function pthOpenQ(pk,i){
+  if(i===0) return true;
+  if(pk==="course" && i>=5 && !chkPassed(pk,Math.floor(i/5)-1)) return false; // 5'lik blok kontrolü
+  return PTH_STEPS.every(k=>pthStep(pk,i-1,k)>=PTH_PASS);
+}
 function pthProg(pk,i){ return PTH_STEPS.filter(k=>pthStep(pk,i,k)>=PTH_PASS).length; }
 function pthStepOpen(pk,i,key){
   if(!pthOpenQ(pk,i)) return false;
@@ -4462,20 +4482,46 @@ function pthNext(pk){
   return -1;
 }
 
+/* ---------- 5'lik blok kontrol noktaları ---------- */
+let reviewCheck=null;
+function chkKey(pk,b){ return pk+":"+b; }
+function chkBest(pk,b){ const c=S.chk&&S.chk[chkKey(pk,b)]; return c?(c.best||0):0; }
+function chkPassed(pk,b){ return chkBest(pk,b)>=CHK_PASS; }
+function checkpointReady(pk,b){
+  if(pk!=="course") return false;
+  const u=pthUnits(pk), start=b*5;
+  for(let i=start;i<start+5;i++){ if(i>=u.length||!pthDone(pk,i)) return false; }
+  return true;
+}
+function firstPendingCheckpoint(pk){
+  if(pk!=="course") return -1;
+  const u=pthUnits(pk);
+  for(let b=0;b*5+4<u.length;b++){ if(checkpointReady(pk,b)&&!chkPassed(pk,b)) return b; }
+  return -1;
+}
+function startCheckpoint(b){
+  const pk=pthPack;
+  if(!checkpointReady(pk,b)) return;
+  const u=pthUnits(pk), words=[], seen=new Set();
+  for(let i=b*5;i<b*5+5;i++) (u[i]&&u[i].words||[]).forEach(o=>{ if(!seen.has(o.w)){ seen.add(o.w); words.push(Object.assign({},o,{p:pk})); } });
+  PACKS.review={emo:"🏁",nameEn:"Checkpoint",nameTr:"Kontrol noktası",nameAr:"نقطة تحقق",name:T("Checkpoint","Kontrol noktası","نقطة تحقق"),desc:"",words};
+  startRun({pack:"review",mode:"exam",n:20});
+  reviewCheck={pk,block:b};
+  buzz([8,30,8]);
+}
 /* ---------- home kartı ---------- */
 function renderPathCard(){
   const el=$("#pathCard"); if(!el) return;
   const pk=isUnlocked(pthPack)?pthPack:"course";
-  const u=pthUnits(pk), nxt=pthNext(pk);
+  const u=pthUnits(pk), nxt=pthNext(pk), pend=firstPendingCheckpoint(pk);
   const done=u.filter(x=>pthDone(pk,x.i)).length;
-  const w=(nxt>=0&&u[nxt])?u[nxt].words.length:0;
   const pr=nxt>=0?pthProg(pk,nxt):0;
   const nxCard=nxt>=0?u[nxt]:null;
-  const label=nxt<0?T("All units complete ✓","Tüm üniteler bitti ✓","اكتملت كل الوحدات ✓")
+  const label=nxt<0?(pend>=0?T("Checkpoint pending","Kontrol bekliyor","نقطة تحقق معلقة")+" "+(pend+1):T("All units complete ✓","Tüm üniteler bitti ✓","اكتملت كل الوحدات ✓"))
                    :(nxCard&&nxCard.course?(nxCard.course.title[S.lang]||nxCard.course.title.en):T("Unit "+(nxt+1)+" · "+pr+"/4 steps","Ünite "+(nxt+1)+" · "+pr+"/4 adım","الوحدة "+(nxt+1)+" · "+pr+"/4 خطوات"));
   el.innerHTML=`<span class="emo">${YIC.map}</span>
     <span class="t"><b>${T("Your path","Yolun","مسارك")}</b><div class="d">${label} · ${done}/${u.length} ${T("units","ünite","وحدة")}</div></span>
-    <span class="badge">${nxt<0?"✓":T("Continue","Devam","متابعة")}</span>`;
+    <span class="badge">${nxt<0?(pend>=0?"!":"✓"):T("Continue","Devam","متابعة")}</span>`;
 }
 
 /* ---------- yol haritası ---------- */
@@ -4510,7 +4556,7 @@ function renderPath(){
   const subUnits = pk==="course"
     ? cLvlLabel+" · "+T("grammar, sentences, dialogues","gramer, cümle, diyalog","قواعد وجمل وحوار")
     : T(PTH_UNIT+" words each","her ünite "+PTH_UNIT+" kelime",PTH_UNIT+" كلمات لكل وحدة");
-  $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite","وحدة")} · ${subUnits}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam","خطوة مكتملة")} · ${done}/${u.length} ${T("units done","ünite bitti","وحدة مكتملة")} · ${T("60%+ unlocks the next","%60+ açar","\u200e60%+ يفتح التالي")}`;
+  $("#pathSub").innerHTML=`${esc(PACKS[pk].name)} · ${u.length} ${T("units","ünite","وحدة")} · ${subUnits}<br>${stepsDone}/${u.length*4} ${T("steps done","adım tamam","خطوة مكتملة")} · ${done}/${u.length} ${T("units done","ünite bitti","وحدة مكتملة")} · ${T("60%+ and checkpoint unlock the next","%60+ ve kontrol açar","\u200e60%+ ونقطة التحقق تفتح التالي")}`;
   renderPathChips();
   let html="";
   const weak=weakList();
@@ -4550,16 +4596,29 @@ function renderPath(){
       </button>
       <div class="plabel ${(x.i%2)?"labL":"labR"}"><b>${esc(uTitle)}</b><div class="pw">${esc(uSub)}</div></div>
     </div>`;
+    if(pk==="course" && (x.i+1)%5===0 && x.i+1<u.length){
+      const b=(x.i+1)/5-1, ready=checkpointReady(pk,b), pass=chkPassed(pk,b), best=chkBest(pk,b);
+      const a0=b*5+1, z0=b*5+5;
+      html+=`<div class="checkpoint ${pass?'done':''}${ready?'':' lock'}" onclick="startCheckpoint(${b})">
+        <span class="cpi">${pass?"✓":(ready?"◎":"🔒")}</span>
+        <span class="cpt"><b>${T("Checkpoint","Kontrol noktası","نقطة تحقق")} ${b+1}</b><small>${T("Units","Üniteler","الوحدات")} ${a0}–${z0} · ${T("mixed review","karışık tekrar","مراجعة مختلطة")}</small></span>
+        <span class="cpb">${pass?pctTxt(best):(ready?T("Start","Başla","ابدأ"):T("Locked","Kilitli","مقفل"))}</span>
+      </div>`;
+    }
   });
   const cbtn=$("#pathCtaBtn");
   if(cbtn){
-    if(nxt<0){ cbtn.textContent=T("All units complete","Tüm üniteler bitti","اكتملت كل الوحدات"); cbtn.disabled=true; }
+    if(nxt<0){
+      const pend=firstPendingCheckpoint(pk);
+      if(pend>=0){ cbtn.textContent=T("Start checkpoint","Kontrolü başlat","ابدأ نقطة التحقق")+" "+(pend+1); cbtn.disabled=false; cbtn.onclick=()=>startCheckpoint(pend); }
+      else { cbtn.textContent=T("All units complete","Tüm üniteler bitti","اكتملت كل الوحدات"); cbtn.disabled=true; cbtn.onclick=continuePath; }
+    }
     else {
       const key=pthNextStep(pk,nxt), info=stepInfo(pk,key);
       const nx=u[nxt]||{};
       const nm=nx.course?(nx.course.title[S.lang]||nx.course.title.en):(T("Unit","Ünite","الوحدة")+" "+(nxt+1));
       cbtn.innerHTML=esc(T("Continue","Devam et","متابعة")+" · "+T(info.t||"",info.tTr||"",info.tAr||""))+"<small>"+esc(nm)+"</small>";
-      cbtn.disabled=false;
+      cbtn.disabled=false; cbtn.onclick=continuePath;
     }
   }
   $("#pathMap").innerHTML='<svg class="ptrail" id="pathTrail" aria-hidden="true"></svg>'+html;

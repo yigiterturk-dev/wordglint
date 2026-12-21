@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v73"; // v73: tematik flashcard desteleri + dört adım kilidi
+const CACHE = "yol-v74"; // v74: 5 ünite blok kontrol noktaları
 const ASSETS = [
   "./",
   "./index.html",
