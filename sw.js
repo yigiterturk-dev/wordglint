@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v74"; // v74: 5 ünite blok kontrol noktaları
+const CACHE = "yol-v75"; // v75: yemek/para/ev/eğitim tematik desteleri
 const ASSETS = [
   "./",
   "./index.html",
