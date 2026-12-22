@@ -1393,6 +1393,19 @@
   .c1checklist ul{margin:0;padding-left:18px;color:var(--ink3);font-size:12.5px;line-height:1.55}
   .c1ta{width:100%;min-height:150px;margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;font-family:var(--ui);font-size:14px;line-height:1.5;color:var(--ink);resize:vertical;direction:ltr;text-align:left}
   .c1wc{font-size:11px;color:var(--ink3);margin-top:5px;text-align:right}
+  .c1analysis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin-top:12px;direction:ltr;text-align:left}
+  .c1analysis>b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+  .c1sigs{display:flex;flex-wrap:wrap;gap:6px}
+  .c1sig{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:4px 9px;background:var(--bg);color:var(--ink3)}
+  .c1sig.ok{border-color:rgba(60,112,76,.4);color:var(--mint);background:rgba(60,112,76,.08)}
+  .c1sig.warn{border-color:rgba(168,59,50,.4);color:var(--miss);background:rgba(168,59,50,.07)}
+  .c1recs{margin:9px 0 0;padding-left:18px;font-size:12px;line-height:1.5;color:var(--ink2)}
+  .c1recok{margin-top:9px;font-size:12px;color:var(--mint)}
+  .c1self{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+  .c1self>b{display:block;font-size:11px;color:var(--ink3);margin-bottom:5px}
+  .c1chk{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;line-height:1.45;color:var(--ink2);margin-top:4px}
+  .c1chk input{margin-top:2px}
+  .c1caveat{margin-top:9px;font-size:10px;line-height:1.45;color:var(--ink3)}
   .c1model{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin-top:12px;direction:ltr;text-align:left}
   .c1model b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
   .c1model p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
@@ -2902,7 +2915,7 @@ document.addEventListener("keydown",e=>{
 /* ============ C1 STUDIO (reading · writing · speaking) ============ */
 let C1DATA=null, C1P=LS.get("c1",{}); if(!C1P||typeof C1P!=="object") C1P={}; C1P.r=C1P.r||{}; C1P.w=C1P.w||{}; C1P.s=C1P.s||{};
 let c1Tab="reading", c1Cur=null, c1Sel={}, c1Checked=false, c1ModelOn=false;
-let c1Rec=null, c1Chunks=[], c1AudioUrl=null;
+let c1Rec=null, c1Chunks=[], c1AudioUrl=null, c1Analysis=null;
 async function loadC1(){
   if(C1DATA) return true;
   try{ const r=await fetch("packs/c1.json"); if(!r.ok) throw new Error(r.status); C1DATA=await r.json(); return true; }
@@ -2974,7 +2987,7 @@ function c1Open(type,id){
   if(!C1DATA) return;
   const arr=type==="r"?C1DATA.readings:type==="w"?C1DATA.writing:C1DATA.speaking;
   const item=arr.find(x=>x.id===id); if(!item) return;
-  c1Cur={type,item}; c1Sel={}; c1Checked=false; c1ModelOn=false;
+  c1Cur={type,item}; c1Sel={}; c1Checked=false; c1ModelOn=false; c1Analysis=null;
   c1Render();
 }
 function c1Render(){
@@ -3016,6 +3029,59 @@ function c1Check(){
   if(!prev.done) addXP(20);
   refreshHome(); c1RenderReading();
 }
+const C1_LINKERS=["however","therefore","although","though","moreover","furthermore","in contrast","on the other hand","as a result","consequently","nevertheless","whereas","despite","in addition","for example","for instance","in conclusion","firstly","secondly","finally","because","while","unless","provided that"];
+const C1_STOP=new Set("the a an and or but if then that this these those of to in on at for with from by as is are was were be been being it its their his her our your my we they he she you i not no do does did have has had will would can could should may might must about into over under between among during before after above below more most less least very too also just only other some any each every all both few many much such own same so than there here when where why how what which who whom whose".split(" "));
+function c1Analyze(){
+  if(!c1Cur||c1Cur.type!=="w") return;
+  const x=c1Cur.item, ta=$("#c1Ta"), text=ta?ta.value:(C1P.w[x.id]||{}).text||"";
+  c1Draft(text);
+  const words=text.trim().split(/\s+/).filter(Boolean), wc=words.length;
+  const paras=text.trim().split(/\n\s*\n/).filter(p=>p.trim()).length;
+  const sents=text.replace(/\n+/g," ").split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+  const slen=sents.map(s=>s.split(/\s+/).filter(Boolean).length);
+  const avg=slen.length?Math.round(slen.reduce((a,b)=>a+b,0)/slen.length):0;
+  const longS=slen.filter(n=>n>32).length;
+  const low=words.map(w=>w.toLowerCase().replace(/[^a-z']/g,"")).filter(Boolean);
+  const uniq=new Set(low).size, ratio=low.length?uniq/low.length:0;
+  const lower=text.toLowerCase();
+  const linkers=C1_LINKERS.filter(l=>lower.includes(l));
+  const content=low.filter(w=>!C1_STOP.has(w)&&w.length>4);
+  const freq={}; content.forEach(w=>freq[w]=(freq[w]||0)+1);
+  const top=Object.entries(freq).sort((a,b)=>b[1]-a[1])[0]||["",0];
+  c1Analysis={wc,min:x.min,paras,avg,longS,ratio,linkers,top};
+  c1RenderWriting();
+}
+function c1CheckItem(i,v){
+  if(!c1Cur) return; const id=c1Cur.item.id;
+  const st=C1P.w[id]=Object.assign({},C1P.w[id]||{});
+  st.checks=st.checks||{}; st.checks[i]=!!v; LS.set("c1",C1P);
+}
+function c1AnalysisHtml(){
+  const a=c1Analysis; if(!a) return "";
+  const sig=(ok,label)=>`<span class="c1sig ${ok?'ok':'warn'}">${ok?'✓':'!'} ${esc(label)}</span>`;
+  const recs=[];
+  if(a.wc<a.min) recs.push(T("Add "+(a.min-a.wc)+" more words.",""+(a.min-a.wc)+" kelime daha ekle.","أضف "+(a.min-a.wc)+" كلمة."));
+  if(a.paras<3) recs.push(T("Use 3–5 paragraphs.","3–5 paragraf kullan.","استخدم 3–5 فقرات."));
+  if(a.linkers.length<3) recs.push(T("Add linking words (however, therefore, although…).","Bağlaç ekle (however, therefore, although…).","أضف روابط (however, therefore, although…)."));
+  if(a.ratio<0.45) recs.push(T("Vary your vocabulary; too many repeated words.","Kelimeleri çeşitlendir; çok tekrar var.","نوّع المفردات؛ هناك تكرار كثير."));
+  if(a.longS) recs.push(T("Split "+a.longS+" very long sentence(s).","Çok uzun "+a.longS+" cümleyi böl.","قسّم "+a.longS+" جملة طويلة."));
+  if(a.top[1]>4) recs.push(T("“"+a.top[0]+"” appears "+a.top[1]+" times; use a synonym.","“"+a.top[0]+"” "+a.top[1]+" kez geçiyor; eş anlamlı kullan.","“"+a.top[0]+"” تكررت "+a.top[1]+" مرات؛ استخدم مرادفًا."));
+  const checks=c1Cur.item.checklist.map((c,i)=>{
+    const on=!!((C1P.w[c1Cur.item.id]||{}).checks||{})[i];
+    return `<label class="c1chk"><input type="checkbox" ${on?'checked':''} onchange="c1CheckItem(${i},this.checked)"><span>${esc(c)}</span></label>`;
+  }).join("");
+  return `<div class="c1analysis"><b>${T("Draft signals","Taslak sinyalleri","إشارات المسودة")}</b>
+    <div class="c1sigs">${sig(a.wc>=a.min,T("Length","Uzunluk","الطول")+" "+a.wc+"/"+a.min)}
+      ${sig(a.paras>=3,T("Paragraphs","Paragraf","الفقرات")+" "+a.paras)}
+      ${sig(a.linkers.length>=3,T("Linkers","Bağlaçlar","الروابط")+" "+a.linkers.length)}
+      ${sig(a.ratio>=0.45,T("Variety","Çeşitlilik","التنوع")+" "+Math.round(a.ratio*100)+"%")}
+      ${sig(a.longS===0,T("Sentence length","Cümle uzunluğu","طول الجملة")+" ~"+a.avg)}
+      ${sig(a.top[1]<=4,T("Repetition","Tekrar","التكرار")+" "+a.top[1])}
+    </div>
+    ${recs.length?`<ul class="c1recs">${recs.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<div class="c1recok">${T("No obvious mechanical issues. Check the content against the model.","Belirgin mekanik sorun yok. İçeriği modelle karşılaştır.","لا مشكلات ميكانيكية واضحة. قارن المحتوى بالنموذج.")}</div>`}
+    <div class="c1self"><b>${T("Self-check","Öz kontrol","التحقق الذاتي")}</b>${checks}</div>
+    <div class="c1caveat">${T("This is not a grammar grade. Use it with the model answer and, ideally, a teacher or peer.","Bu bir dilbilgisi notu değil. Model cevap ve mümkünse bir öğretmen/arkadaşla birlikte kullan.","هذا ليس تقييمًا للنحو. استخدمه مع الإجابة النموذجية ومع مدرّس أو زميل إن أمكن.")}</div></div>`;
+}
 function c1RenderWriting(){
   const x=c1Cur.item, st=C1P.w[x.id]||{};
   const checks=x.checklist.map(c=>`<li>${esc(c)}</li>`).join("");
@@ -3024,12 +3090,13 @@ function c1RenderWriting(){
     <div class="c1checklist"><b>${T("Checklist","Kontrol listesi","قائمة التحقق")}</b><ul>${checks}</ul></div>
     <textarea class="c1ta" id="c1Ta" dir="ltr" placeholder="${T("Write your answer here…","Cevabını buraya yaz…","اكتب إجابتك هنا…")}" oninput="c1Draft(this.value)">${esc(st.text||"")}</textarea>
     <div class="c1wc" id="c1Wc">${(st.text||"").trim().split(/\s+/).filter(Boolean).length} / ${x.min} ${T("words","kelime","كلمة")}</div>
-    <div class="c1actions"><button class="btn ghost" onclick="c1ToggleModel()">${c1ModelOn?T("Hide model","Modeli gizle","إخفاء النموذج"):T("Show model answer","Model cevabı göster","إظهار الإجابة النموذجية")}</button>
-      <button class="btn primary" onclick="c1Complete('w','${x.id}')">${st.done?T("Completed ✓","Tamamlandı ✓","مكتمل ✓"):T("Mark complete","Tamamla","إكمال")}</button></div>${model}
+    <div class="c1actions"><button class="btn ghost" onclick="c1Analyze()">${T("Analyze draft","Taslağı analiz et","تحليل المسودة")}</button>
+      <button class="btn ghost" onclick="c1ToggleModel()">${c1ModelOn?T("Hide model","Modeli gizle","إخفاء النموذج"):T("Show model answer","Model cevabı göster","إظهار الإجابة النموذجية")}</button>
+      <button class="btn primary" onclick="c1Complete('w','${x.id}')">${st.done?T("Completed ✓","Tamamlandı ✓","مكتمل ✓"):T("Mark complete","Tamamla","إكمال")}</button></div>${c1AnalysisHtml()}${model}
     <div class="c1note">${T("Write first, then compare with the model. The model is one possible answer, not the only one.","Önce yaz, sonra modelle karşılaştır. Model tek olası cevap değildir.","اكتب أولًا ثم قارن بالنموذج. النموذج إجابة محتملة وليس الوحيدة.")}</div>`);
 }
 function c1Draft(v){
-  if(!c1Cur) return; const x=c1Cur.item;
+  if(!c1Cur) return; const x=c1Cur.item; c1Analysis=null;
   C1P.w[x.id]=Object.assign({},C1P.w[x.id]||{},{text:v}); LS.set("c1",C1P);
   const wc=$("#c1Wc"); if(wc) wc.textContent=v.trim().split(/\s+/).filter(Boolean).length+" / "+x.min+" "+T("words","kelime","كلمة");
 }

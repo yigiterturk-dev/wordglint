@@ -1,5 +1,5 @@
 /* Wordglint service worker — offline-first (works with no connection at all) */
-const CACHE = "yol-v79"; // v79: C1 Studio 21 görev + kart sayacı
+const CACHE = "yol-v80"; // v80: C1 yazma taslak analizi (sinyaller, öz kontrol)
 const ASSETS = [
   "./",
   "./index.html",
